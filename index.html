@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MF ENTERPRISE | ডিজিটাল পস ও ম্যানেজমেন্ট</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Hind Siliguri & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            mfNavy: '#0F2B6B',
+            mfBlue: '#0066CC',
+            mfCyan: '#00B4D8',
+            iosBlue: '#007AFF',
+            iosIndigo: '#5856D6',
+            iosGreen: '#34C759',
+            iosOrange: '#FF9500',
+            iosRed: '#FF3B30',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --mf-navy: #0F2B6B;
+      --mf-blue: #0066CC;
+      --mf-cyan: #00B4D8;
+    }
+    body {
+      font-family: 'Hind Siliguri', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+    .dark .glass {
+      background: rgba(28, 28, 30, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-sidebar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    .dark .glass-sidebar {
+      background: rgba(18, 20, 26, 0.94);
+    }
+    .ios-shadow {
+      box-shadow: 0 8px 30px rgba(0, 102, 204, 0.06);
+    }
+    .dark .ios-shadow {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.42);
+    }
+    /* Brand-Matched Login Gradient */
+    .mf-login-bg {
+      background: radial-gradient(circle at 12% 18%, var(--mf-cyan), transparent 42%),
+                  radial-gradient(circle at 88% 82%, var(--mf-blue), transparent 45%),
+                  linear-gradient(145deg, #071940 0%, var(--mf-navy) 48%, var(--mf-blue) 100%);
+    }
+    .mf-hero-bg {
+      background: linear-gradient(135deg, var(--mf-navy) 0%, var(--mf-blue) 52%, var(--mf-cyan) 100%);
+    }
+    .mf-btn-primary {
+      background: linear-gradient(135deg, var(--mf-blue), var(--mf-cyan));
+      color: #ffffff;
+    }
+    .hero-watermark {
+      position: absolute;
+      right: -10px;
+      bottom: -10px;
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .hero-watermark { width: 150px; height: 150px; right: -16px; opacity: 0.16; }
+    }
+    /* Service Card Watermark */
+    .service-watermark {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      opacity: 0.13;
+      pointer-events: none;
+      filter: grayscale(15%);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .dark .service-watermark { opacity: 0.12; filter: brightness(1.3) grayscale(15%); }
+    .service-card:hover .service-watermark { transform: scale(1.08); opacity: 0.2; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(142, 142, 147, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-[#F2F5FA] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 min-h-screen flex transition-colors duration-300">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       LOGIN SCREEN (Logo-Matched Blue/Cyan/Navy Glass Interface)
+  ========================================================== -->
+  <div id="loginScreen" class="fixed inset-0 z-[70] mf-login-bg flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white/12 backdrop-blur-2xl border border-white/25 rounded-[32px] p-6 sm:p-8 shadow-2xl text-white flex flex-col gap-5">
+      <!-- Brand Logo Block -->
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="w-24 h-24 rounded-3xl bg-white/95 shadow-xl flex items-center justify-center p-2.5 overflow-hidden">
+          <img id="loginLogoImg" src="" alt="MF ENTERPRISE" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">MF ENTERPRISE</h1>
+          <p class="text-[11px] font-semibold tracking-widest text-cyan-200 mt-0.5">IT SERVICES • TRAVELS • DIGITAL SOLUTIONS</p>
+        </div>
+      </div>
+
+      <!-- Role Selection Tabs -->
+      <div class="bg-black/25 p-1 rounded-2xl grid grid-cols-2 gap-1">
+        <button id="loginTabOwner" type="button" class="py-2.5 rounded-xl text-xs font-bold bg-white text-[#0F2B6B] shadow transition-all flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-crown text-amber-500"></i> মালিক লগইন
+        </button>
+        <button id="loginTabStaff" type="button" class="py-2.5 rounded-xl text-xs font-bold text-white/85 hover:text-white transition-all flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-user-tie text-cyan-300"></i> স্টাফ লগইন
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="flex flex-col gap-3.5">
+        <div id="loginStaffSelectWrap" class="hidden flex flex-col gap-1">
+          <label class="text-[11px] font-semibold text-cyan-100 px-1">আপনার নাম নির্বাচন করুন</label>
+          <select id="loginStaffSelect" class="w-full px-4 py-3 rounded-2xl bg-white/15 border border-white/25 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-300">
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-[11px] font-semibold text-cyan-100 px-1">মোবাইল নম্বর / ইউজারনেম</label>
+          <div class="relative">
+            <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-cyan-200 text-xs"></i>
+            <input id="loginUsername" type="text" value="01621861631" placeholder="মোবাইল নম্বর লিখুন" class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/15 border border-white/25 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-300" />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-[11px] font-semibold text-cyan-100 px-1">পাসওয়ার্ড / পিন</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-cyan-200 text-xs"></i>
+            <input id="loginPassword" type="password" value="1234" placeholder="পিন লিখুন (ডিফল্ট: 1234)" class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/15 border border-white/25 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-300" />
+          </div>
+        </div>
+
+        <button type="submit" class="mt-1 w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#00B4D8] to-[#2563EB] hover:from-[#06b6d4] hover:to-[#1d4ed8] text-white font-bold text-sm shadow-lg shadow-cyan-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i> লগইন করুন
+        </button>
+
+        <p class="text-[11px] text-center text-white/75">ডেমো পিন: <strong class="text-cyan-200">1234</strong> · যেকোনো পিনেও তাৎক্ষণিক প্রবেশ করা যাবে</p>
+      </form>
+
+      <div class="text-center text-[10px] text-white/70 border-t border-white/15 pt-3">
+        প্রোপ্রাইটর: মোঃ ফারুক · 01621-861631, 01325-958484<br />টেনপুর, টনকী, বাঙ্গরা, কুমিল্লা।
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+  <!-- Responsive iOS Sidebar -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-72 glass-sidebar border-r border-slate-200/70 dark:border-white/10 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between">
+    <div class="p-4 flex flex-col gap-3.5 overflow-y-auto">
+      <!-- Brand Header -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="sidebarLogoWrap" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0066CC] via-[#00B4D8] to-[#0F2B6B] flex items-center justify-center shadow-md shrink-0 overflow-hidden"></div>
+          <div class="min-w-0">
+            <h1 class="font-bold text-base leading-tight tracking-tight truncate">MF ENTERPRISE</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">IT • TRAVELS • DIGITAL</p>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" type="button" class="lg:hidden w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Role Switcher (Owner vs Staff) -->
+      <div class="bg-slate-200/70 dark:bg-white/10 p-1 rounded-2xl flex items-center gap-1">
+        <button id="roleOwnerBtn" type="button" data-role="owner" class="flex-1 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-crown text-amber-500"></i> মালিক
+        </button>
+        <button id="roleStaffBtn" type="button" data-role="staff" class="flex-1 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-user-tie text-blue-500"></i> স্টাফ
+        </button>
+      </div>
+
+      <div id="roleStatusBadge" class="rounded-2xl px-3 py-2 text-xs font-medium flex items-center gap-2 border"></div>
+
+      <!-- Navigation Links -->
+      <nav id="navMenu" class="flex flex-col gap-1 mt-1">
+        <button type="button" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+          <span class="w-8 h-8 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center"><i class="fa-solid fa-chart-pie"></i></span>
+          <span>ড্যাশবোর্ড</span>
+        </button>
+
+        <button type="button" data-nav="pos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+          <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-cash-register"></i></span>
+          <span>নতুন বিল (POS)</span>
+        </button>
+
+        <button type="button" data-nav="jobs" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span>
+          <span class="flex-1 text-left">কাজের তালিকা</span>
+          <span id="sidebarPendingBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">0</span>
+        </button>
+
+        <button type="button" data-nav="customers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+          <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-users"></i></span>
+          <span>গ্রাহক তালিকা</span>
+        </button>
+
+        <button type="button" data-nav="finance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+          <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-scale-balanced"></i></span>
+          <span>খরচ ও লাভ-ক্ষতি</span>
+        </button>
+
+        <button type="button" data-nav="staff" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+          <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center"><i class="fa-solid fa-fingerprint"></i></span>
+          <span>স্টাফ ও হাজিরা</span>
+        </button>
+
+        <button type="button" data-nav="messaging" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+          <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-comments"></i></span>
+          <span>মেসেজিং</span>
+        </button>
+
+        <button type="button" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+          <span class="w-8 h-8 rounded-xl bg-slate-500/15 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i class="fa-solid fa-gear"></i></span>
+          <span class="flex-1 text-left">মালিক প্যানেল / সেটিংস</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">মালিক</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Theme Switcher & Logout -->
+    <div class="p-4 border-t border-slate-200/70 dark:border-white/10 flex flex-col gap-2">
+      <div class="bg-slate-200/70 dark:bg-white/10 p-1 rounded-2xl grid grid-cols-3 gap-1">
+        <button type="button" data-theme="light" class="theme-btn py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1">
+          <i class="fa-solid fa-sun text-amber-500"></i> লাইট
+        </button>
+        <button type="button" data-theme="dark" class="theme-btn py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1">
+          <i class="fa-solid fa-moon text-indigo-400"></i> ডার্ক
+        </button>
+        <button type="button" data-theme="auto" class="theme-btn py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1">
+          <i class="fa-solid fa-rotate text-emerald-500"></i> অটো
+        </button>
+      </div>
+      <p id="autoThemeHint" class="text-[10px] text-center text-slate-500 dark:text-slate-400">ডে-নাইট অটো মোড সক্রিয়</p>
+      <button id="sidebarLogoutBtn" type="button" class="w-full py-2 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+        <i class="fa-solid fa-right-from-bracket"></i> লগআউট
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0 pb-16 lg:pb-0">
+    <!-- Global Sticky Header -->
+    <header class="sticky top-0 z-20 glass border-b border-slate-200/60 dark:border-white/10 px-4 lg:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- Mobile Menu Button -->
+        <button id="openSidebarBtn" type="button" class="lg:hidden w-9 h-9 rounded-2xl bg-slate-200/70 dark:bg-white/10 flex items-center justify-center shrink-0" title="মেনু">
+          <i class="fa-solid fa-bars text-sm"></i>
+        </button>
+        <div class="min-w-0">
+          <h2 id="pageTitle" class="text-base sm:text-lg font-bold tracking-tight truncate">ড্যাশবোর্ড</h2>
+          <p id="pageSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">MF ENTERPRISE — হিসাব-নিকাশ ও ব্যবস্থাপনা</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- 4-5 Day Warning Bell -->
+        <button id="warningBellBtn" type="button" class="relative w-9 h-9 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-300 flex items-center justify-center transition-all" title="৪+ দিনের অসমাপ্ত ফাইলের সতর্কবার্তা">
+          <i class="fa-solid fa-bell text-sm"></i>
+          <span id="warningBellBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <!-- Theme Quick Cycle -->
+        <button id="headerThemeBtn" type="button" class="w-9 h-9 rounded-2xl bg-slate-200/70 dark:bg-white/10 hover:bg-slate-300/60 dark:hover:bg-white/20 flex items-center justify-center transition-all" title="থিম পরিবর্তন">
+          <i id="headerThemeIcon" class="fa-solid fa-circle-half-stroke text-sm text-indigo-500"></i>
+        </button>
+        <!-- Privacy Toggle -->
+        <button id="headerPrivacyBtn" type="button" class="py-2 px-2.5 sm:px-3 rounded-2xl bg-slate-200/70 dark:bg-white/10 hover:bg-slate-300/60 dark:hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition-all" title="হিসাব লুকান / দেখান">
+          <i id="headerPrivacyIcon" class="fa-solid fa-eye text-iosBlue"></i>
+          <span id="headerPrivacyLabel" class="hidden sm:inline">লুকান</span>
+        </button>
+        <!-- Logout Icon -->
+        <button id="headerLogoutBtn" type="button" class="w-9 h-9 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center transition-all" title="লগআউট">
+          <i class="fa-solid fa-right-from-bracket text-sm"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Views Container -->
+    <main class="flex-1 p-4 lg:p-6 max-w-7xl w-full mx-auto">
+
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view-section">
+        <div class="flex flex-col gap-5">
+          <!-- Hero Banner Card (Logo-Matched Blue/Cyan Gradient + Right-Side Watermark + Auto Greeting) -->
+          <div class="rounded-[28px] p-5 sm:p-7 bg-gradient-to-br from-[#0F2B6B] via-[#0066CC] to-[#00B4D8] text-white shadow-xl relative overflow-hidden">
+            <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+            <img id="heroWatermarkImg" src="" alt="MF Watermark" class="hero-watermark" />
+
+            <div class="relative z-10 flex flex-col gap-4 max-w-2xl">
+              <div class="inline-flex items-center self-start gap-1.5 text-[11px] sm:text-xs font-semibold bg-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full">
+                প্রিমিয়াম হিসাব-নিকাশ ড্যাশবোর্ড
+              </div>
+
+              <div>
+                <h3 id="heroGreetingTitle" class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">আসসালামু আলাইকুম, মোঃ ফারুক</h3>
+                <p id="heroGreetingSub" class="text-xs sm:text-sm text-white/90 mt-1">MF ENTERPRISE — আপনার ব্যবসার আজকের, সাপ্তাহিক ও মাসিক চিত্র</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <div class="bg-white/20 backdrop-blur-md p-1 rounded-full inline-flex items-center gap-1">
+                  <button type="button" data-range="today" class="dash-range-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">দৈনিক</button>
+                  <button type="button" data-range="week" class="dash-range-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">সাপ্তাহিক</button>
+                  <button type="button" data-range="month" class="dash-range-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">মাসিক</button>
+                  <button type="button" data-range="all" class="dash-range-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">সকল</button>
+                </div>
+
+                <button id="heroPrivacyBtn" type="button" class="px-4 py-2 rounded-full bg-white text-[#0F2B6B] hover:bg-blue-50 text-xs font-bold shadow-md flex items-center gap-1.5 transition-all active:scale-95">
+                  <i id="heroPrivacyIcon" class="fa-solid fa-eye"></i>
+                  <span id="heroPrivacyText">হিসাব লুকান</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Cards Grid -->
+          <div id="dashboardKpis" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+          <!-- Quick Action Row -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" data-nav="pos" class="px-4 py-2.5 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all active:scale-95">
+              <i class="fa-solid fa-plus"></i> নতুন বিল তৈরি
+            </button>
+            <button id="openAddExpenseBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all active:scale-95">
+              <i class="fa-solid fa-minus-circle"></i> + খরচ যোগ করুন
+            </button>
+            <button type="button" data-nav="jobs" class="px-4 py-2.5 rounded-2xl glass ios-shadow text-xs font-bold flex items-center gap-1.5 hover:bg-white/90 dark:hover:bg-white/10 transition-all">
+              <i class="fa-solid fa-list-check text-amber-500"></i> কাজের তালিকা
+            </button>
+            <button type="button" data-nav="settings" class="px-4 py-2.5 rounded-2xl glass ios-shadow text-xs font-bold flex items-center gap-1.5 hover:bg-white/90 dark:hover:bg-white/10 transition-all">
+              <i class="fa-solid fa-image text-cyan-500"></i> জলচাপ লোগো সেট করুন
+            </button>
+          </div>
+
+          <!-- Status Summary + Recent Jobs -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 glass rounded-3xl p-5 ios-shadow flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-chart-simple text-mfBlue"></i> কাজের স্ট্যাটাস সারসংক্ষেপ</h4>
+                <button type="button" data-nav="jobs" class="text-xs font-semibold text-mfBlue hover:underline">সব দেখুন</button>
+              </div>
+              <div id="dashStatusSummary" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div class="lg:col-span-6 glass rounded-3xl p-5 ios-shadow flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-amber-500"></i> সাম্প্রতিক কাজসমূহ</h4>
+                <span class="text-[11px] text-slate-400">নামে ট্যাপ করে সকল কাজ দেখুন</span>
+              </div>
+              <div id="dashRecentJobs" class="flex flex-col gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. POS VIEW -->
+      <section id="view-pos" class="view-section hidden">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base">সেবা ও পণ্য নির্বাচন করুন</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">কার্ডে ট্যাপ করলে ওই সেবার কাজসমূহ দেখাবে • <strong>+</strong> বাটনে নতুন বিল</p>
+            </div>
+            <button id="openNewBillBtn" type="button" class="px-4 py-2 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> নতুন বিল
+            </button>
+          </div>
+          <div id="posServiceGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- 2B. DEDICATED SERVICE DETAIL VIEW -->
+      <section id="view-service-detail" class="view-section hidden">
+        <div class="flex flex-col gap-4">
+          <div id="serviceDetailHero" class="glass rounded-3xl p-5 ios-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="serviceDetailTabs" class="flex overflow-x-auto gap-1.5 glass rounded-2xl p-1 ios-shadow"></div>
+            <button id="serviceDetailAddBtn" type="button" class="px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> এই সেবার নতুন বিল
+            </button>
+          </div>
+          <div id="serviceDetailJobsList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- 3. WORK / ORDER LIST VIEW -->
+      <section id="view-jobs" class="view-section hidden">
+        <div class="flex flex-col gap-4">
+          <div class="glass rounded-3xl p-3.5 ios-shadow flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input id="jobSearchInput" type="text" placeholder="গ্রাহকের নাম, মোবাইল বা সেবা দিয়ে খুঁজুন..." class="w-full pl-9 pr-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+              </div>
+              <button id="jobsAddBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-plus"></i> নতুন কাজ
+              </button>
+            </div>
+            <div id="jobStatusTabs" class="flex overflow-x-auto gap-1.5 pb-1"></div>
+          </div>
+          <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- 4. CUSTOMERS LIST VIEW -->
+      <section id="view-customers" class="view-section hidden">
+        <div class="flex flex-col gap-4">
+          <div class="glass rounded-3xl p-4 ios-shadow flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input id="customerSearchInput" type="text" placeholder="গ্রাহকের নাম বা মোবাইল নম্বর দিয়ে খুঁজুন..." class="w-full pl-9 pr-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400 self-center">নামে ট্যাপ করলে সকল কাজ ধারাবাহিকভাবে দেখবেন</span>
+          </div>
+          <div id="customersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- 5. EXPENSE & PROFIT/LOSS VIEW -->
+      <section id="view-finance" class="view-section hidden">
+        <div class="flex flex-col gap-4">
+          <div id="financeSummaryCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-receipt text-rose-500"></i> খরচের তালিকা</h3>
+              <button id="financeAddExpenseBtn" type="button" class="px-4 py-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
+                <i class="fa-solid fa-plus"></i> খরচ যোগ করুন
+              </button>
+            </div>
+            <div id="expensesList" class="flex flex-col gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. STAFF & ATTENDANCE VIEW -->
+      <section id="view-staff" class="view-section hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-4">
+            <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-fingerprint text-purple-500"></i> স্টাফ হাজিরা (Check-In / Out)</h3>
+            <div class="flex flex-col items-center justify-center py-5 px-4 rounded-3xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/20 text-center gap-3">
+              <button id="checkInCircleBtn" type="button" class="w-20 h-20 rounded-full bg-gradient-to-br from-[#0F2B6B] via-[#0066CC] to-[#00B4D8] text-white shadow-lg flex items-center justify-center text-3xl hover:scale-105 active:scale-95 transition-transform">
+                <i class="fa-solid fa-fingerprint"></i>
+              </button>
+              <p class="text-xs text-slate-600 dark:text-slate-300">ফিঙ্গারপ্রিন্ট বাটনে ট্যাপ করে হাজিরা দিন</p>
+              <div class="flex gap-2">
+                <button id="checkInBtn" type="button" class="px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm">চেক-ইন</button>
+                <button id="checkOutBtn" type="button" class="px-4 py-2 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm">চেক-আউট</button>
+              </div>
+            </div>
+            <div id="attendanceList" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-users-gear text-mfBlue"></i> স্টাফ তালিকা</h3>
+              <button id="openAddStaffBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
+                <i class="fa-solid fa-user-plus"></i> স্টাফ যোগ
+              </button>
+            </div>
+            <div id="staffList" class="flex flex-col gap-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MESSAGING VIEW -->
+      <section id="view-messaging" class="view-section hidden">
+        <div class="glass rounded-3xl p-4 sm:p-5 ios-shadow flex flex-col gap-3 max-w-4xl mx-auto h-[560px]">
+          <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-white/10 pb-3 gap-2">
+            <div class="min-w-0">
+              <h3 class="font-bold text-base flex items-center gap-2 truncate"><i class="fa-solid fa-comments text-mfBlue"></i> <span id="activeThreadTitle">সকল স্টাফ (গ্রুপ)</span></h3>
+              <p id="activeThreadSubtitle" class="text-[11px] text-slate-500 truncate">মালিক ও সকল স্টাফের গ্রুপ চ্যানেল</p>
+            </div>
+            <span class="text-[11px] font-semibold text-emerald-500 flex items-center gap-1.5 shrink-0"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> সক্রিয়</span>
+          </div>
+
+          <div id="chatThreadTabs" class="flex overflow-x-auto gap-1.5 pb-1 shrink-0"></div>
+          <div id="chatMessages" class="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-1"></div>
+
+          <div id="voiceRecBar" class="hidden px-3.5 py-2 rounded-2xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+              <span id="voiceRecTimer">রেকর্ড হচ্ছে... 00:00</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="cancelVoiceBtn" type="button" class="px-2.5 py-1 rounded-xl bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-200 font-bold">বাতিল</button>
+              <button id="stopVoiceBtn" type="button" class="px-3 py-1 rounded-xl bg-rose-500 text-white font-bold">পাঠান</button>
+            </div>
+          </div>
+
+          <div id="chatImgPreviewBar" class="hidden px-3 py-2 rounded-2xl bg-slate-100/90 dark:bg-white/10 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img id="chatImgPreview" src="" alt="Preview" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+              <span class="text-xs font-semibold truncate">ছবি পাঠানোর জন্য প্রস্তুত</span>
+            </div>
+            <button id="clearChatImgBtn" type="button" class="w-7 h-7 rounded-full bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark text-xs"></i></button>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 pt-2 border-t border-slate-200/70 dark:border-white/10">
+            <label title="ছবি পাঠান" class="cursor-pointer w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200/80 dark:hover:bg-white/20 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 transition-colors">
+              <i class="fa-solid fa-image text-sm"></i>
+              <input id="chatImageInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="startVoiceBtn" type="button" title="ভয়েস মেসেজ রেকর্ড করুন" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 dark:bg-white/10 hover:bg-rose-500/15 text-slate-600 dark:text-slate-300 hover:text-rose-500 flex items-center justify-center shrink-0 transition-colors">
+              <i class="fa-solid fa-microphone text-sm"></i>
+            </button>
+            <input id="chatInput" type="text" placeholder="মেসেজ লিখুন..." class="flex-1 min-w-0 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+            <button id="sendChatBtn" type="button" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white flex items-center justify-center shadow-sm shrink-0">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. OWNER PANEL / SETTINGS VIEW -->
+      <section id="view-settings" class="view-section hidden">
+        <div id="settingsOwnerPanel" class="flex flex-col gap-5">
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-4 border border-blue-500/25">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-mfBlue"></i> ড্যাশবোর্ড হিরো জলচাপ লোগো</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">আপনার দোকানের লোগো ড্যাশবোর্ডের নীল ব্যানারের ডানপাশে প্রিমিয়াম জলচাপ হিসেবে দেখাবে</p>
+              </div>
+              <button id="resetHeroWatermarkBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 text-xs font-bold">ডিফল্ট MF লোগো</button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-br from-[#0F2B6B] via-[#0066CC] to-[#00B4D8] rounded-3xl p-5 relative overflow-hidden text-white">
+              <img id="settingsHeroPreviewImg" src="" alt="Preview" class="hero-watermark" style="width:140px;height:140px;right:4px;" />
+              <div class="relative z-10 flex flex-col gap-2">
+                <p class="text-sm font-bold">প্রিভিউ: হিরো ব্যানার জলচাপ</p>
+                <label class="cursor-pointer self-start px-4 py-2 rounded-2xl bg-white text-[#0F2B6B] hover:bg-blue-50 text-xs font-bold shadow">
+                  <i class="fa-solid fa-upload mr-1"></i> লোগো আপলোড করুন
+                  <input id="heroWatermarkInput" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3">
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-shop text-emerald-500"></i> গ্লোবাল শপ লোগো</h3>
+              <p class="text-xs text-slate-500">লগইন স্ক্রিন, সাইডবার ও সকল সেবার ডিফল্ট জলচাপ হিসেবে ব্যবহৃত হবে</p>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="cursor-pointer px-4 py-2.5 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold">
+                  <i class="fa-solid fa-upload mr-1"></i> গ্লোবাল লোগো আপলোড
+                  <input id="globalLogoInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="resetGlobalLogoBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-slate-200/80 dark:bg-white/10 text-xs font-bold">রিসেট</button>
+              </div>
+            </div>
+
+            <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-database text-cyan-500"></i> Supabase ক্লাউড সেটিংস</h3>
+                <span id="sbBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">লোকাল মোড</span>
+              </div>
+              <input id="sbUrlInput" type="url" placeholder="https://your-project.supabase.co" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+              <input id="sbKeyInput" type="password" placeholder="Supabase Anon Key" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+              <button id="saveSupabaseBtn" type="button" class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">কনফিগ সেভ ও টেস্ট করুন</button>
+            </div>
+          </div>
+
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3">
+            <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-droplet text-purple-500"></i> সেবাভিত্তিক জলচাপ লোগো ম্যানেজার</h3>
+            <div id="serviceWatermarkGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-4 border border-purple-500/25">
+            <div>
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-user-clock text-purple-500"></i> স্টাফ হাজিরা, ছুটি, ওভার টাইম ও হাদিয়া/বোনাস (Owner Only)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">প্রতিটি স্টাফের ছুটি, ওভারটাইম ও হাদিয়া/বোনাসের হিসাব এখান থেকে পরিচালনা করুন</p>
+            </div>
+            <div id="ownerStaffHrGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3 border border-emerald-500/25">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-file-export text-emerald-500"></i> রিপোর্ট সেন্টার (Owner Only)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">বাকি, মোট আয়, ব্যয় ও সম্পূর্ণ কাজের রিপোর্ট জেনারেট, ডাউনলোড ও শেয়ার করুন</p>
+              </div>
+              <select id="reportTypeSelect" class="px-3 py-2 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs font-bold focus:outline-none">
+                <option value="all">সম্পূর্ণ ব্যবসার রিপোর্ট</option>
+                <option value="due">শুধু বাকি (Due) রিপোর্ট</option>
+                <option value="finance">আয়-ব্যয় ও লাভ-ক্ষতি</option>
+                <option value="assigned">কাজ অ্যাসাইনমেন্ট রিপোর্ট</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="generateReportBtn" type="button" class="px-4 py-2 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles"></i> রিপোর্ট তৈরি</button>
+              <button id="downloadReportBtn" type="button" class="px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i> ডাউনলোড (.txt)</button>
+              <button id="shareReportBtn" type="button" class="px-4 py-2 rounded-2xl bg-purple-500 hover:bg-purple-600 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i> শেয়ার / কপি</button>
+            </div>
+            <textarea id="reportPreviewBox" rows="7" readonly placeholder="রিপোর্ট তৈরি বাটনে ট্যাপ করলে এখানে রিপোর্ট দেখাবে..." class="w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs font-medium leading-relaxed focus:outline-none"></textarea>
+          </div>
+
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-shield-halved text-rose-500"></i> অ্যাক্টিভিটি লগ (Owner Only)</h3>
+              <button id="clearLogsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 text-xs font-bold">লগ পরিষ্কার</button>
+            </div>
+            <div id="activityLogsList" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <div id="settingsLockedNotice" class="hidden glass rounded-3xl p-10 text-center ios-shadow max-w-md mx-auto mt-6">
+          <div class="w-16 h-16 rounded-full bg-rose-500/15 text-rose-500 mx-auto flex items-center justify-center text-2xl mb-3"><i class="fa-solid fa-lock"></i></div>
+          <h3 class="font-bold text-lg">শুধুমাত্র মালিকের জন্য সংরক্ষিত</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">লোগো জলচাপ, Supabase সেটিংস ও অ্যাক্টিভিটি লগ শুধুমাত্র মালিক পরিবর্তন করতে পারবেন।</p>
+          <button id="unlockOwnerBtn" type="button" class="mt-4 px-5 py-2.5 rounded-2xl bg-mfBlue text-white text-xs font-bold">মালিক মোডে সুইচ করুন</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Branded Footer -->
+    <footer class="mt-auto px-4 lg:px-6 py-4 border-t border-slate-200/70 dark:border-white/10 glass text-center text-xs text-slate-600 dark:text-slate-400">
+      <p class="font-bold text-slate-800 dark:text-slate-200">MF ENTERPRISE</p>
+      <p class="mt-0.5">প্রোপ্রাইটর: মোঃ ফারুক · 01621-861631, 01325-958484 · টেনপুর, টনকী, বাঙ্গরা, কুমিল্লা।</p>
+    </footer>
+  </div>
+
+  <!-- FIXED 5-BUTTON BOTTOM NAVIGATION BAR (Mobile & Tablet) -->
+  <nav id="bottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-slate-200/80 dark:border-white/10 px-2 py-1.5 grid grid-cols-5 gap-1">
+    <button type="button" data-nav="dashboard" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition-colors">
+      <i class="fa-solid fa-chart-pie text-base"></i><span>ড্যাশবোর্ড</span>
+    </button>
+    <button type="button" data-nav="pos" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition-colors">
+      <i class="fa-solid fa-cash-register text-base"></i><span>নতুন বিল</span>
+    </button>
+    <button type="button" data-nav="jobs" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition-colors">
+      <i class="fa-solid fa-list-check text-base"></i><span>কাজ</span>
+    </button>
+    <button type="button" data-nav="customers" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition-colors">
+      <i class="fa-solid fa-users text-base"></i><span>কাস্টমার</span>
+    </button>
+    <button type="button" data-nav="messaging" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition-colors">
+      <i class="fa-solid fa-comments text-base"></i><span>মেসেজ</span>
+    </button>
+  </nav>
+
+  <!-- FLOATING ACTION BUTTONS (Bottom-Right) -->
+  <div id="fabContainer" class="fixed right-4 bottom-20 lg:bottom-6 z-40 flex flex-col items-center gap-3">
+    <button id="fabChatBtn" type="button" title="টিম ও ডাইরেক্ট মেসেজিং" class="relative w-12 h-12 rounded-full glass ios-shadow text-mfBlue border border-white/70 dark:border-white/15 flex items-center justify-center text-lg hover:scale-105 active:scale-95 transition-transform">
+      <i class="fa-solid fa-comments"></i>
+      <span id="fabUnreadBadge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+    </button>
+    <button id="fabAddBtn" type="button" title="নতুন অর্ডার / বিক্রি / পণ্য যোগ করুন" class="w-14 h-14 rounded-full bg-gradient-to-br from-[#0F2B6B] via-[#0066CC] to-[#00B4D8] text-white shadow-xl flex items-center justify-center text-2xl hover:scale-105 active:scale-95 transition-transform">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+  </div>
+
+  <!-- MODAL: New Job / Bill -->
+  <div id="newJobModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-md shadow-2xl flex flex-col gap-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-file-invoice text-mfBlue"></i> নতুন বিল / কাজ তৈরি</h3>
+        <button type="button" data-close-modal="newJobModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <select id="njService" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-semibold focus:outline-none"></select>
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="njCustomer" type="text" placeholder="গ্রাহকের নাম" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none" />
+        <input id="njPhone" type="tel" placeholder="মোবাইল নম্বর" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[10px] text-slate-500 px-1">পরিমাণ</label>
+          <input id="njQty" type="number" min="1" value="1" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-500 px-1">মোট টাকা (৳)</label>
+          <input id="njAmount" type="number" min="0" value="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[10px] text-slate-500 px-1">কাজের স্ট্যাটাস</label>
+          <select id="njStatus" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-semibold focus:outline-none"></select>
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-500 px-1">পেমেন্ট স্ট্যাটাস</label>
+          <select id="njPayment" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-semibold focus:outline-none">
+            <option value="পরিশোধিত">পরিশোধিত</option>
+            <option value="বাকি">বাকি</option>
+          </select>
+        </div>
+      </div>
+      <input id="njNote" type="text" placeholder="নোট / মন্তব্য (ঐচ্ছিক)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none" />
+      <button id="saveNewJobBtn" type="button" class="w-full py-3 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white font-bold text-sm shadow-sm">বিল সংরক্ষণ করুন</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Custom Service / Product -->
+  <div id="newProductModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 id="npModalTitle" class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-box-open text-emerald-500"></i> নতুন সেবা / পণ্য</h3>
+        <button data-close-modal="newProductModal" type="button" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input id="npEditId" type="hidden" />
+      <input id="npName" type="text" placeholder="সেবা বা পণ্যের নাম (যেমন: ল্যামিনেশন)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <input id="npPrice" type="number" min="0" placeholder="একক মূল্য (৳)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <button id="saveNewProductBtn" type="button" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Quick Add Menu -->
+  <div id="quickAddModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">কুইক যোগ করুন</h3>
+        <button data-close-modal="quickAddModal" type="button" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <button id="qaNewOrderBtn" type="button" class="p-3.5 rounded-2xl bg-mfBlue/10 hover:bg-mfBlue/20 border border-mfBlue/20 flex items-center gap-3 text-left transition-all">
+        <span class="w-11 h-11 rounded-2xl bg-mfBlue text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-receipt"></i></span>
+        <div>
+          <p class="font-bold text-sm text-mfBlue">নতুন অর্ডার / বিল / বিক্রি</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">গ্রাহকের জন্য নতুন কাজ ও বিল তৈরি করুন</p>
+        </div>
+      </button>
+      <button id="qaNewProductBtn" type="button" class="p-3.5 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 flex items-center gap-3 text-left transition-all">
+        <span class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-box-open"></i></span>
+        <div>
+          <p class="font-bold text-sm text-emerald-600 dark:text-emerald-400">নতুন কাস্টম সেবা / পণ্য</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">পস (POS) তালিকায় নতুন আইটেম যোগ করুন</p>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Expense -->
+  <div id="expenseModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-minus-circle text-rose-500"></i> নতুন খরচ যোগ করুন</h3>
+        <button type="button" data-close-modal="expenseModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input id="expTitle" type="text" placeholder="খরচের বিবরণ (যেমন: কাগজ, কালি)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+      <input id="expAmount" type="number" min="1" placeholder="টাকার পরিমাণ (৳)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+      <button id="saveExpenseBtn" type="button" class="w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm">খরচ সংরক্ষণ করুন</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Customer Sequential Timeline -->
+  <div id="customerTimelineModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-lg shadow-2xl flex flex-col gap-3 max-h-[85vh]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="ctTitle" class="font-bold text-lg">গ্রাহকের সকল কাজ</h3>
+          <p id="ctSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" data-close-modal="customerTimelineModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="ctList" class="overflow-y-auto flex flex-col gap-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Staff Add/Edit -->
+  <div id="staffModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 id="staffModalTitle" class="font-bold text-base">নতুন স্টাফ যোগ করুন</h3>
+        <button type="button" data-close-modal="staffModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input id="stEditId" type="hidden" />
+      <input id="stName" type="text" placeholder="স্টাফের নাম" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none" />
+      <input id="stPhone" type="tel" placeholder="মোবাইল নম্বর" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none" />
+      <input id="stRole" type="text" placeholder="পদবী (যেমন: কম্পিউটার অপারেটর)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none" />
+      <button id="saveStaffBtn" type="button" class="w-full py-3 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white font-bold text-sm">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+
+  <!-- MODAL: 4-5 Day Incomplete File Warning Popup -->
+  <div id="warningModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-md shadow-2xl flex flex-col gap-3 border border-amber-500/40">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-600 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-amber-600 dark:text-amber-400">বকেয়া / অসমাপ্ত ফাইলের সতর্কবার্তা!</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">৪ দিন বা তার বেশি সময় ধরে অসম্পন্ন ফাইলসমূহ</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="warningModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="warningList" class="max-h-64 overflow-y-auto flex flex-col gap-2 pr-1"></div>
+      <button type="button" data-close-modal="warningModal" class="w-full py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs">বুঝেছি, পরে দেখব</button>
+    </div>
+  </div>
+
+  <!-- MODAL: KPI Detail List -->
+  <div id="kpiDetailModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-lg shadow-2xl flex flex-col gap-3 max-h-[85vh]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="kpiDetailTitle" class="font-bold text-lg">বিস্তারিত তালিকা</h3>
+          <p id="kpiDetailSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" data-close-modal="kpiDetailModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="kpiDetailList" class="overflow-y-auto flex flex-col gap-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Assign Worker (Owner Only) -->
+  <div id="assignModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-user-check text-purple-500"></i> কাজ কাকে করাচ্ছি (মালিক)</h3>
+        <button type="button" data-close-modal="assignModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input id="assignJobId" type="hidden" />
+      <p id="assignJobLabel" class="text-xs text-slate-500 dark:text-slate-400"></p>
+      <input id="assignToInput" type="text" placeholder="স্টাফ / ব্যক্তির নাম লিখুন (যেমন: মোঃ আরিফ হোসেন)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500" />
+      <div class="flex gap-2">
+        <button id="saveAssignBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-purple-500 hover:bg-purple-600 text-white font-bold text-xs">সেভ করুন</button>
+        <button id="removeAssignBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 font-bold text-xs">রিমুভ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'mf_enterprise_clean_v6';
+      const DEFAULT_SUPABASE_URL = 'https://txiviipavebsqrdsrvfv.supabase.co';
+      const DEFAULT_SUPABASE_KEY = 'sb_publishable_FIWXDNMuL1Mkuv_vICpuYQ_Yw1tTS9Z';
+      const WORK_STATUSES = ['পেন্ডিং', 'হাতে আছে', 'জমা দিয়েছি', 'রিজেক্ট', 'সম্পন্ন', 'ডেলিভারড'];
+      const STATUS_STYLES = {
+        'পেন্ডিং': 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+        'হাতে আছে': 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+        'জমা দিয়েছি': 'bg-purple-500/15 text-purple-700 dark:text-purple-300',
+        'রিজেক্ট': 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
+        'সম্পন্ন': 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+        'ডেলিভারড': 'bg-slate-500/15 text-slate-700 dark:text-slate-300'
+      };
+
+      /* Brand MF Logo SVG (Matches blue/cyan/navy arrow mark) */
+      const DEFAULT_BRAND_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0%" stop-color="#00B4D8"/><stop offset="55%" stop-color="#0066CC"/><stop offset="100%" stop-color="#0F2B6B"/></linearGradient></defs>' +
+        '<path d="M18 86V32L44 62L70 32V86" stroke="url(#g)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M72 34H104M72 58H96" stroke="#0F2B6B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M44 84C52 68 74 52 100 48" stroke="#00B4D8" stroke-width="8" stroke-linecap="round"/>' +
+        '<path d="M90 36L106 48L92 60" stroke="#00B4D8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>'
+      );
+
+      const DEFAULT_HERO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">' +
+        '<circle cx="60" cy="60" r="54" stroke="white" stroke-width="4" stroke-opacity="0.7"/>' +
+        '<path d="M22 80V40L44 65L66 40V80" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M68 40H96M68 60H90" stroke="#7CE8FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M84 26L102 40L84 54" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>'
+      );
+
+      const DEFAULT_SERVICES = [
+        { id: 's1', name: 'এনআইডি অনলাইন কপি', price: 150, icon: 'fa-id-card', color: 'bg-blue-500/15 text-blue-600', watermark: '' },
+        { id: 's2', name: 'এনআইডি সংশোধন', price: 300, icon: 'fa-user-pen', color: 'bg-indigo-500/15 text-indigo-600', watermark: '' },
+        { id: 's3', name: 'জন্ম নিবন্ধন আবেদন', price: 150, icon: 'fa-file-signature', color: 'bg-emerald-500/15 text-emerald-600', watermark: '' },
+        { id: 's4', name: 'ই-পাসপোর্ট আবেদন', price: 200, icon: 'fa-passport', color: 'bg-purple-500/15 text-purple-600', watermark: '' },
+        { id: 's5', name: 'ইউনিয়ন পরিষদ সনদ', price: 100, icon: 'fa-landmark', color: 'bg-amber-500/15 text-amber-600', watermark: '' },
+        { id: 's6', name: 'বিকাশ সার্ভিস চার্জ', price: 20, icon: 'fa-wallet', color: 'bg-pink-500/15 text-pink-600', watermark: '' },
+        { id: 's7', name: 'চাকরি/ভর্তি আবেদন', price: 80, icon: 'fa-laptop-file', color: 'bg-cyan-500/15 text-cyan-600', watermark: '' },
+        { id: 's8', name: 'ফটোকপি / প্রিন্ট', price: 5, icon: 'fa-print', color: 'bg-slate-500/15 text-slate-600', watermark: '' },
+        { id: 's9', name: 'কালার প্রিন্ট', price: 15, icon: 'fa-palette', color: 'bg-rose-500/15 text-rose-600', watermark: '' },
+        { id: 's10', name: 'স্টেশনারি সামগ্রী', price: 50, icon: 'fa-pen-ruler', color: 'bg-teal-500/15 text-teal-600', watermark: '' }
+      ];
+
+      const VIEW_META = {
+        dashboard: { title: 'ড্যাশবোর্ড', subtitle: 'MF ENTERPRISE — হিসাব-নিকাশ ও সার্বিক চিত্র' },
+        pos: { title: 'নতুন বিল (POS)', subtitle: 'সেবা নির্বাচন করুন বা নতুন বিল তৈরি করুন' },
+        'service-detail': { title: 'সেবার বিস্তারিত', subtitle: 'এই সেবার সকল কাজ ও স্ট্যাটাস' },
+        jobs: { title: 'কাজের তালিকা', subtitle: 'পেন্ডিং, হাতে আছে, জমা দিয়েছি, রিজেক্ট ও সম্পন্ন' },
+        customers: { title: 'গ্রাহক তালিকা', subtitle: 'একই গ্রাহকের একাধিক কাজ ধারাবাহিকভাবে দেখুন' },
+        finance: { title: 'খরচ ও লাভ-ক্ষতি', subtitle: 'মোট বিক্রি, খরচ ও নিট লাভ/ক্ষতি হিসাব' },
+        staff: { title: 'স্টাফ ও হাজিরা', subtitle: 'চেক-ইন/আউট ও স্টাফ ডিরেক্টরি' },
+        messaging: { title: 'মেসেজিং', subtitle: 'মালিক ও স্টাফের অভ্যন্তরীণ যোগাযোগ' },
+        settings: { title: 'মালিক প্যানেল / সেটিংস', subtitle: 'হিরো জলচাপ লোগো, স্টাফ, ক্লাউড ও লগ' }
+      };
+
+      let navHistory = [];
+      let activeThreadId = 'group';
+      let currentStaffUserId = 'st1';
+      let loginSelectedRole = 'owner';
+      let pendingChatImage = '';
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let voiceTimerInterval = null;
+      let voiceSeconds = 0;
+
+      let state = {
+        isLoggedIn: false,
+        role: 'owner',
+        themeMode: 'auto',
+        hideFigures: false,
+        dashRange: 'month',
+        currentView: 'dashboard',
+        selectedServiceId: 's1',
+        serviceStatusFilter: 'সব',
+        jobFilter: 'সব',
+        heroWatermarkDataUrl: '',
+        globalLogoDataUrl: '',
+        supabaseUrl: DEFAULT_SUPABASE_URL,
+        supabaseKey: DEFAULT_SUPABASE_KEY,
+        services: JSON.parse(JSON.stringify(DEFAULT_SERVICES)),
+        jobs: [],
+        expenses: [],
+        staff: [],
+        attendance: [],
+        messages: [],
+        logs: []
+      };
+
+      function seedDefaults() {
+        const now = Date.now();
+        state.jobs = [
+          { id: 'j1', billNo: 'MF-1001', serviceId: 's2', serviceName: 'এনআইডি সংশোধন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 300, paymentStatus: 'বাকি', status: 'পেন্ডিং', note: 'নামের বানান সংশোধন', createdAt: new Date(now - 5 * 86400000).toISOString() },
+          { id: 'j2', billNo: 'MF-1002', serviceId: 's3', serviceName: 'জন্ম নিবন্ধন আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 150, paymentStatus: 'পরিশোধিত', status: 'জমা দিয়েছি', note: 'ইউনিয়ন পরিষদে জমা', createdAt: new Date(now - 3 * 86400000).toISOString() },
+          { id: 'j3', billNo: 'MF-1003', serviceId: 's4', serviceName: 'ই-পাসপোর্ট আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 200, paymentStatus: 'পরিশোধিত', status: 'সম্পন্ন', note: 'ফর্ম প্রিন্ট রেডি', createdAt: new Date(now - 1 * 86400000).toISOString() },
+          { id: 'j4', billNo: 'MF-1004', serviceId: 's1', serviceName: 'এনআইডি অনলাইন কপি', customer: 'সুমাইয়া আক্তার', phone: '01812-334455', qty: 2, amount: 300, paymentStatus: 'পরিশোধিত', status: 'ডেলিভারড', note: '', createdAt: new Date(now).toISOString() },
+          { id: 'j5', billNo: 'MF-1005', serviceId: 's5', serviceName: 'ইউনিয়ন পরিষদ সনদ', customer: 'জাহিদুল ইসলাম', phone: '01722-556677', qty: 1, amount: 100, paymentStatus: 'পরিশোধিত', status: 'রিজেক্ট', note: 'কাগজপত্র অস্পষ্ট', createdAt: new Date(now - 4 * 86400000).toISOString() },
+          { id: 'j6', billNo: 'MF-1006', serviceId: 's7', serviceName: 'চাকরি/ভর্তি আবেদন', customer: 'মেহেদী হাসান', phone: '01777-445533', qty: 2, amount: 160, paymentStatus: 'বাকি', status: 'হাতে আছে', note: '', createdAt: new Date(now).toISOString() }
+        ];
+        state.expenses = [
+          { id: 'e1', title: 'A4 কাগজ ও প্রিন্টার কালি', amount: 350, createdAt: new Date(now - 2 * 86400000).toISOString() },
+          { id: 'e2', title: 'দোকান বিদ্যুৎ বিল', amount: 200, createdAt: new Date(now).toISOString() }
+        ];
+        state.staff = [
+          { id: 'st1', name: 'মোঃ আরিফ হোসেন', phone: '01712-345678', role: 'কম্পিউটার অপারেটর' },
+          { id: 'st2', name: 'নাজমুল ইসলাম', phone: '01819-876543', role: 'অনলাইন সার্ভিস অ্যাসিস্ট্যান্ট' }
+        ];
+        state.attendance = [
+          { id: 'a1', name: 'মোঃ আরিফ হোসেন', type: 'চেক-ইন', time: new Date(now - 3 * 3600000).toLocaleString('bn-BD') }
+        ];
+        state.messages = [
+          { id: 'm1', threadId: 'group', senderId: 'owner', sender: 'মালিক (মোঃ ফারুক)', type: 'text', text: 'সবাইকে শুভ সকাল! আজকের পেন্ডিং ফাইলগুলো আগে শেষ করবেন।', time: '09:30 AM', read: false }
+        ];
+        state.logs = [
+          { id: 'l1', action: 'সিস্টেমে প্রারম্ভিক বাংলা স্যাম্পল ডেটা লোড হয়েছে', role: 'সিস্টেম', time: new Date().toLocaleString('bn-BD') }
+        ];
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            state = Object.assign({}, state, JSON.parse(raw));
+          } else {
+            seedDefaults();
+          }
+        } catch (e) {
+          seedDefaults();
+        }
+        if (!Array.isArray(state.services) || state.services.length === 0) {
+          state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('স্টোরেজ সেভ করা যায়নি (স্থান পূর্ণ হতে পারে)', 'error');
+        }
+        scheduleSupabaseSync();
+      }
+
+      let syncTimer = null;
+      function scheduleSupabaseSync() {
+        if (!state.supabaseUrl || !state.supabaseKey) return;
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(function () { pushToSupabase(); }, 1000);
+      }
+
+      function pushToSupabase() {
+        const url = (state.supabaseUrl || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
+        const key = state.supabaseKey || DEFAULT_SUPABASE_KEY;
+        if (!url || !key) return;
+        const badge = document.getElementById('sbBadge');
+        fetch(url + '/rest/v1/mf_app_state', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': key,
+            'Authorization': 'Bearer ' + key,
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify({
+            id: 'main_state',
+            data: state,
+            updated_at: new Date().toISOString()
+          })
+        }).then(function (res) {
+          if (badge) {
+            if (res.ok) {
+              badge.textContent = 'ক্লাউড সিঙ্কড';
+              badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+            } else {
+              badge.textContent = 'সিঙ্ক এরর';
+              badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300';
+            }
+          }
+        }).catch(function () {
+          if (badge) {
+            badge.textContent = 'অফলাইন মোড';
+            badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300';
+          }
+        });
+      }
+
+      function pullFromSupabase() {
+        const url = (state.supabaseUrl || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
+        const key = state.supabaseKey || DEFAULT_SUPABASE_KEY;
+        if (!url || !key) return;
+        fetch(url + '/rest/v1/mf_app_state?id=eq.main_state&select=data', {
+          headers: {
+            'apikey': key,
+            'Authorization': 'Bearer ' + key
+          }
+        }).then(function (res) {
+          if (!res.ok) return null;
+          return res.json();
+        }).then(function (rows) {
+          if (rows && rows.length > 0 && rows[0].data) {
+            const wasLoggedIn = state.isLoggedIn;
+            const currentRole = state.role;
+            state = Object.assign({}, state, rows[0].data);
+            state.supabaseUrl = state.supabaseUrl || DEFAULT_SUPABASE_URL;
+            state.supabaseKey = state.supabaseKey || DEFAULT_SUPABASE_KEY;
+            state.isLoggedIn = wasLoggedIn;
+            state.role = currentRole;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            applyLogos();
+            applyPrivacyUI();
+            updateBadges();
+            renderCurrentView();
+          } else {
+            pushToSupabase();
+          }
+          const badge = document.getElementById('sbBadge');
+          if (badge) {
+            badge.textContent = 'ক্লাউড সিঙ্কড';
+            badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+          }
+        }).catch(function () {});
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toBn(val) {
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(val == null ? '' : val).replace(/\d/g, function (d) { return bnDigits[Number(d)]; });
+      }
+
+      function formatMoney(num) {
+        if (state.hideFigures) return '•••••';
+        return '৳' + toBn(Number(num || 0).toLocaleString('en-IN'));
+      }
+
+      function daysAgo(iso) {
+        if (!iso) return 0;
+        const diff = Date.now() - new Date(iso).getTime();
+        return Math.max(0, Math.floor(diff / 86400000));
+      }
+
+      function isInRange(iso, range) {
+        if (range === 'all' || !iso) return true;
+        const d = new Date(iso).getTime();
+        const now = Date.now();
+        const diffDays = (now - d) / 86400000;
+        if (range === 'today') return new Date(iso).toDateString() === new Date().toDateString();
+        if (range === 'week') return diffDays <= 7;
+        if (range === 'month') return diffDays <= 30;
+        return true;
+      }
+
+      function getOverdueJobs() {
+        return state.jobs.filter(function (j) {
+          return j.status !== 'সম্পন্ন' && j.status !== 'ডেলিভারড' && daysAgo(j.createdAt) >= 4;
+        });
+      }
+
+      function compressAndReadImage(file, maxW, callback) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL('image/png', 0.85));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function showToast(msg, type) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        const bg = type === 'error' ? 'bg-rose-500 text-white' : type === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-900 text-white dark:bg-white dark:text-slate-900';
+        el.className = 'px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300 ' + bg;
+        el.innerHTML = '<i class="fa-solid ' + (type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check') + '"></i><span>' + esc(msg) + '</span>';
+        container.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          setTimeout(function () { el.remove(); }, 250);
+        }, 2600);
+      }
+
+      function addLog(action) {
+        state.logs.unshift({
+          id: 'l_' + Date.now(),
+          action: action,
+          role: state.role === 'owner' ? 'মালিক' : 'স্টাফ',
+          time: new Date().toLocaleString('bn-BD')
+        });
+        if (state.logs.length > 60) state.logs = state.logs.slice(0, 60);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function toggleSidebar(show) {
+        const sb = document.getElementById('sidebar');
+        const ov = document.getElementById('sidebarOverlay');
+        if (!sb || !ov) return;
+        if (show) {
+          sb.classList.remove('-translate-x-full');
+          ov.classList.remove('hidden');
+        } else {
+          sb.classList.add('-translate-x-full');
+          ov.classList.add('hidden');
+        }
+      }
+
+      function applyTheme() {
+        const html = document.documentElement;
+        let isDark = false;
+        if (state.themeMode === 'dark') isDark = true;
+        else if (state.themeMode === 'auto') {
+          const hour = new Date().getHours();
+          isDark = hour < 6 || hour >= 18;
+        }
+        html.classList.toggle('dark', isDark);
+        document.querySelectorAll('.theme-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-theme') === state.themeMode;
+          btn.className = 'theme-btn py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 ' + (active ? 'bg-white dark:bg-slate-800 shadow text-mfBlue' : 'text-slate-500');
+        });
+        const hint = document.getElementById('autoThemeHint');
+        if (hint) {
+          hint.textContent = state.themeMode === 'auto'
+            ? (isDark ? 'অটো মোড: রাত (ডার্ক)' : 'অটো মোড: দিন (লাইট)')
+            : (state.themeMode === 'dark' ? 'ডার্ক মোড চালু' : 'লাইট মোড চালু');
+        }
+      }
+
+      function getCurrentActorId() {
+        if (state.role === 'owner') return 'owner';
+        if (state.staff.some(function (s) { return s.id === currentStaffUserId; })) return currentStaffUserId;
+        return state.staff[0] ? state.staff[0].id : 'staff_default';
+      }
+
+      function getCurrentActorName() {
+        if (state.role === 'owner') return 'মোঃ ফারুক';
+        const st = state.staff.find(function (s) { return s.id === getCurrentActorId(); });
+        return st ? st.name : 'স্টাফ';
+      }
+
+      function getTimeGreeting() {
+        const h = new Date().getHours();
+        if (h < 12) return 'শুভ সকাল! আজকের কাজ শুরু হোক।';
+        if (h < 17) return 'শুভ দুপুর! কেমন আছেন?';
+        if (h < 20) return 'শুভ সন্ধ্যা! আজকের হিসাব দেখে নিন।';
+        return 'শুভ রাত্রি! দিনের সারসংক্ষেপ দেখুন।';
+      }
+
+      function updateGreetingUI() {
+        const t = document.getElementById('heroGreetingTitle');
+        const s = document.getElementById('heroGreetingSub');
+        if (t) t.textContent = 'আসসালামু আলাইকুম, ' + getCurrentActorName();
+        if (s) s.textContent = getTimeGreeting() + ' · MF ENTERPRISE';
+      }
+
+      function applyRoleUI() {
+        const isOwner = state.role === 'owner';
+        const ownerBtn = document.getElementById('roleOwnerBtn');
+        const staffBtn = document.getElementById('roleStaffBtn');
+        if (ownerBtn && staffBtn) {
+          ownerBtn.className = 'flex-1 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ' + (isOwner ? 'bg-white dark:bg-slate-800 shadow text-slate-900 dark:text-white' : 'text-slate-500');
+          staffBtn.className = 'flex-1 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ' + (!isOwner ? 'bg-white dark:bg-slate-800 shadow text-slate-900 dark:text-white' : 'text-slate-500');
+        }
+        const badge = document.getElementById('roleStatusBadge');
+        if (badge) {
+          badge.className = 'rounded-2xl px-3 py-2 text-xs font-medium flex items-center gap-2 border ' + (isOwner
+            ? 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-300'
+            : 'bg-blue-500/10 border-blue-500/25 text-blue-700 dark:text-blue-300');
+          badge.innerHTML = isOwner
+            ? '<i class="fa-solid fa-shield-halved"></i> মালিক মোড: পূর্ণ নিয়ন্ত্রণ'
+            : '<i class="fa-solid fa-user-check"></i> স্টাফ মোড: ডিলেট ও সেটিংস লকড';
+        }
+        const financeNav = document.querySelector('[data-nav="finance"]');
+        if (financeNav) financeNav.classList.toggle('hidden', !isOwner);
+        const settingsPanel = document.getElementById('settingsOwnerPanel');
+        const settingsLocked = document.getElementById('settingsLockedNotice');
+        if (settingsPanel && settingsLocked) {
+          settingsPanel.classList.toggle('hidden', !isOwner);
+          settingsLocked.classList.toggle('hidden', isOwner);
+        }
+        const addStaffBtn = document.getElementById('openAddStaffBtn');
+        if (addStaffBtn) addStaffBtn.classList.toggle('hidden', !isOwner);
+        updateGreetingUI();
+      }
+
+      function applyPrivacyUI() {
+        const hidden = state.hideFigures;
+        const hIcon = document.getElementById('headerPrivacyIcon');
+        const hLabel = document.getElementById('headerPrivacyLabel');
+        const pIcon = document.getElementById('heroPrivacyIcon');
+        const pText = document.getElementById('heroPrivacyText');
+        if (hIcon) hIcon.className = 'fa-solid ' + (hidden ? 'fa-eye-slash text-rose-500' : 'fa-eye text-iosBlue');
+        if (hLabel) hLabel.textContent = hidden ? 'দেখান' : 'লুকান';
+        if (pIcon) pIcon.className = 'fa-solid ' + (hidden ? 'fa-eye-slash' : 'fa-eye');
+        if (pText) pText.textContent = hidden ? 'হিসাব দেখান' : 'হিসাব লুকান';
+      }
+
+      function getHeroWatermarkSrc() {
+        return state.heroWatermarkDataUrl || state.globalLogoDataUrl || DEFAULT_HERO_SVG;
+      }
+
+      function getServiceWatermarkSrc(srv) {
+        if (srv && srv.watermark) return srv.watermark;
+        return state.globalLogoDataUrl || DEFAULT_BRAND_SVG;
+      }
+
+      function applyLogos() {
+        const loginImg = document.getElementById('loginLogoImg');
+        if (loginImg) loginImg.src = state.globalLogoDataUrl || state.heroWatermarkDataUrl || DEFAULT_BRAND_SVG;
+
+        const sbLogo = document.getElementById('sidebarLogoWrap');
+        if (sbLogo) {
+          if (state.globalLogoDataUrl || state.heroWatermarkDataUrl) {
+            sbLogo.innerHTML = '<img src="' + (state.globalLogoDataUrl || state.heroWatermarkDataUrl) + '" alt="MF" class="w-full h-full object-cover" />';
+          } else {
+            sbLogo.innerHTML = '<svg viewBox="0 0 64 64" class="w-7 h-7" fill="none"><path d="M10 46V18L24 34L38 18V46" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 18H54M38 31H50" stroke="#7CE8FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          }
+        }
+        const heroSrc = getHeroWatermarkSrc();
+        const heroImg = document.getElementById('heroWatermarkImg');
+        const previewImg = document.getElementById('settingsHeroPreviewImg');
+        if (heroImg) heroImg.src = heroSrc;
+        if (previewImg) previewImg.src = heroSrc;
+      }
+
+      function populateLoginStaff() {
+        const sel = document.getElementById('loginStaffSelect');
+        if (!sel) return;
+        sel.innerHTML = state.staff.map(function (st) {
+          return '<option class="text-slate-900" value="' + esc(st.id) + '">' + esc(st.name) + ' (' + esc(st.role || 'স্টাফ') + ')</option>';
+        }).join('');
+      }
+
+      function applyLoginVisibility() {
+        const scr = document.getElementById('loginScreen');
+        if (!scr) return;
+        scr.classList.toggle('hidden', !!state.isLoggedIn);
+        populateLoginStaff();
+      }
+
+      function updateBadges() {
+        const incomplete = state.jobs.filter(function (j) { return j.status !== 'সম্পন্ন' && j.status !== 'ডেলিভারড'; });
+        const sbBadge = document.getElementById('sidebarPendingBadge');
+        if (sbBadge) sbBadge.textContent = toBn(incomplete.length);
+
+        const overdue = getOverdueJobs();
+        const bellBadge = document.getElementById('warningBellBadge');
+        if (bellBadge) {
+          bellBadge.textContent = toBn(overdue.length);
+          bellBadge.classList.toggle('hidden', overdue.length === 0);
+        }
+
+        const unread = getUnreadCount();
+        const fabBadge = document.getElementById('fabUnreadBadge');
+        if (fabBadge) {
+          fabBadge.textContent = toBn(unread);
+          fabBadge.classList.toggle('hidden', unread === 0);
+        }
+      }
+
+      function navigate(view, skipHistory) {
+        if (!VIEW_META[view]) view = 'dashboard';
+        if (!skipHistory && state.currentView && state.currentView !== view) {
+          navHistory.push(state.currentView);
+          try {
+            window.history.pushState({ view: view }, '');
+          } catch (e) {}
+        }
+        state.currentView = view;
+        document.querySelectorAll('.view-section').forEach(function (sec) {
+          sec.classList.toggle('hidden', sec.id !== 'view-' + view);
+        });
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-nav') === view;
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all ' + (active ? 'bg-mfBlue/12 text-mfBlue dark:text-cyan-300 shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-white/5');
+        });
+        document.querySelectorAll('.bnav-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-nav') === view;
+          btn.className = 'bnav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold transition-colors ' + (active ? 'text-mfBlue bg-mfBlue/10' : 'text-slate-500 dark:text-slate-400');
+        });
+        const meta = VIEW_META[view];
+        document.getElementById('pageTitle').textContent = meta.title;
+        document.getElementById('pageSubtitle').textContent = meta.subtitle;
+        toggleSidebar(false);
+        renderCurrentView();
+      }
+
+      function renderCurrentView() {
+        switch (state.currentView) {
+          case 'dashboard': renderDashboard(); break;
+          case 'pos': renderPos(); break;
+          case 'service-detail': renderServiceDetail(); break;
+          case 'jobs': renderJobs(); break;
+          case 'customers': renderCustomers(); break;
+          case 'finance': renderFinance(); break;
+          case 'staff': renderStaff(); break;
+          case 'messaging': renderMessages(); break;
+          case 'settings': renderSettings(); break;
+        }
+      }
+
+      function renderDashboard() {
+        updateGreetingUI();
+        const isOwner = state.role === 'owner';
+        const rangeWrap = document.querySelector('.dash-range-btn') ? document.querySelector('.dash-range-btn').parentElement : null;
+        if (rangeWrap) rangeWrap.classList.toggle('hidden', !isOwner);
+        const addExpBtn = document.getElementById('openAddExpenseBtn');
+        if (addExpBtn) addExpBtn.classList.toggle('hidden', !isOwner);
+
+        if (isOwner) {
+          document.querySelectorAll('.dash-range-btn').forEach(function (btn) {
+            const active = btn.getAttribute('data-range') === state.dashRange;
+            btn.className = 'dash-range-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ' + (active ? 'bg-white text-[#0F2B6B] shadow' : 'text-white/90 hover:bg-white/15');
+          });
+          const jobs = state.jobs.filter(function (j) { return isInRange(j.createdAt, state.dashRange); });
+          const exps = state.expenses.filter(function (e) { return isInRange(e.createdAt, state.dashRange); });
+          const totalSales = jobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+          const totalPaid = jobs.filter(function (j) { return j.paymentStatus === 'পরিশোধিত'; }).reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+          const totalDue = totalSales - totalPaid;
+          const totalExp = exps.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+          const netProfit = totalPaid - totalExp;
+
+          const kpis = [
+            { key: 'sales', label: 'মোট বিক্রি', val: formatMoney(totalSales), icon: 'fa-sack-dollar', color: 'text-mfBlue bg-blue-500/15' },
+            { key: 'paid', label: 'পরিশোধিত', val: formatMoney(totalPaid), icon: 'fa-circle-check', color: 'text-emerald-600 bg-emerald-500/15' },
+            { key: 'due', label: 'মোট বাকি', val: formatMoney(totalDue), icon: 'fa-clock', color: 'text-amber-600 bg-amber-500/15' },
+            { key: 'expense', label: 'মোট খরচ', val: formatMoney(totalExp), icon: 'fa-receipt', color: 'text-rose-600 bg-rose-500/15' },
+            { key: 'profit', label: netProfit >= 0 ? 'নিট লাভ' : 'নিট ক্ষতি', val: formatMoney(netProfit), icon: 'fa-chart-line', color: netProfit >= 0 ? 'text-emerald-600 bg-emerald-500/15' : 'text-rose-600 bg-rose-500/15' }
+          ];
+          document.getElementById('dashboardKpis').innerHTML = kpis.map(function (k) {
+            return '<button type="button" data-kpi-detail="' + k.key + '" class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-2 text-left hover:-translate-y-0.5 active:scale-[0.98] transition-all">' +
+              '<span class="w-9 h-9 rounded-2xl flex items-center justify-center ' + k.color + '"><i class="fa-solid ' + k.icon + '"></i></span>' +
+              '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">' + k.label + '</p>' +
+              '<p class="text-lg font-bold tracking-tight">' + k.val + '</p>' +
+            '</button>';
+          }).join('');
+        } else {
+          // Staff sees ONLY daily orders received and daily sales amount
+          const todayJobs = state.jobs.filter(function (j) { return isInRange(j.createdAt, 'today'); });
+          const todaySales = todayJobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+          const staffKpis = [
+            { key: 'today_orders', label: 'আজকের অর্ডার রিসিভ', val: toBn(todayJobs.length) + 'টি', icon: 'fa-box-archive', color: 'text-mfBlue bg-blue-500/15' },
+            { key: 'today_sales', label: 'আজকের বিক্রির পরিমাণ', val: formatMoney(todaySales), icon: 'fa-sack-dollar', color: 'text-emerald-600 bg-emerald-500/15' }
+          ];
+          document.getElementById('dashboardKpis').innerHTML = staffKpis.map(function (k) {
+            return '<div class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-2 text-left">' +
+              '<span class="w-9 h-9 rounded-2xl flex items-center justify-center ' + k.color + '"><i class="fa-solid ' + k.icon + '"></i></span>' +
+              '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">' + k.label + '</p>' +
+              '<p class="text-lg font-bold tracking-tight">' + k.val + '</p>' +
+            '</div>';
+          }).join('');
+        }
+
+        document.getElementById('dashStatusSummary').innerHTML = WORK_STATUSES.map(function (st) {
+          const count = state.jobs.filter(function (j) { return j.status === st; }).length;
+          return '<button type="button" data-jump-status="' + esc(st) + '" class="p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 hover:bg-mfBlue/10 transition-all text-left">' +
+            '<p class="text-[11px] font-semibold text-slate-500">' + esc(st) + '</p>' +
+            '<p class="text-xl font-bold mt-0.5">' + toBn(count) + '</p>' +
+          '</button>';
+        }).join('');
+
+        const recent = state.jobs.slice(0, 5);
+        document.getElementById('dashRecentJobs').innerHTML = recent.map(function (j) {
+          return '<div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-100/70 dark:bg-white/5">' +
+            '<div class="min-w-0">' +
+              '<button type="button" data-customer-timeline="' + esc(j.customer) + '" class="font-bold text-xs text-mfBlue hover:underline truncate block text-left">' + esc(j.customer) + '</button>' +
+              '<p class="text-[11px] text-slate-500 truncate">' + esc(j.serviceName) + ' • ' + esc(j.billNo) + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+              '<span class="text-xs font-bold">' + formatMoney(j.amount) + '</span>' +
+              '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (STATUS_STYLES[j.status] || '') + '">' + esc(j.status) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('') || '<p class="text-xs text-slate-400 py-4 text-center">কোনো কাজ নেই</p>';
+      }
+
+      function renderPos() {
+        document.getElementById('posServiceGrid').innerHTML = state.services.map(function (srv) {
+          const count = state.jobs.filter(function (j) { return j.serviceId === srv.id; }).length;
+          return '<div data-open-service="' + esc(srv.id) + '" class="service-card relative overflow-hidden glass rounded-3xl p-4 ios-shadow cursor-pointer flex flex-col justify-between gap-3 hover:-translate-y-0.5 transition-all">' +
+            '<img src="' + getServiceWatermarkSrc(srv) + '" alt="" class="service-watermark" />' +
+            '<div class="flex items-start justify-between relative z-10">' +
+              '<span class="w-10 h-10 rounded-2xl flex items-center justify-center ' + srv.color + '"><i class="fa-solid ' + srv.icon + '"></i></span>' +
+              '<button type="button" data-quick-bill="' + esc(srv.id) + '" class="w-7 h-7 rounded-full bg-mfBlue text-white text-xs flex items-center justify-center shadow" title="নতুন বিল"><i class="fa-solid fa-plus"></i></button>' +
+            '</div>' +
+            '<div class="relative z-10">' +
+              '<h4 class="font-bold text-xs sm:text-sm leading-snug">' + esc(srv.name) + '</h4>' +
+              '<div class="flex items-center justify-between mt-1">' +
+                '<span class="text-xs font-bold text-mfBlue">' + formatMoney(srv.price) + '</span>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-white/10 font-semibold">' + toBn(count) + 'টি</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderJobCard(j) {
+        const opts = WORK_STATUSES.map(function (st) {
+          return '<option value="' + esc(st) + '"' + (j.status === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+        }).join('');
+        const dAgo = daysAgo(j.createdAt);
+        const delBtn = state.role === 'owner'
+          ? '<button type="button" data-delete-job="' + esc(j.id) + '" class="w-7 h-7 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 flex items-center justify-center text-xs" title="ডিলেট"><i class="fa-solid fa-trash"></i></button>'
+          : '';
+        const receiptBtn = '<button type="button" data-receipt-job="' + esc(j.id) + '" class="w-7 h-7 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 flex items-center justify-center text-xs" title="প্রিমিয়াম রসিদ"><i class="fa-solid fa-receipt"></i></button>';
+        const assignRow = state.role === 'owner'
+          ? '<div class="flex items-center justify-between gap-2 text-[11px] pt-1">' +
+              '<span class="text-slate-500 truncate"><i class="fa-solid fa-user-check text-purple-500 mr-1"></i>' + (j.assignedTo ? 'দায়িত্ব: <strong class="text-purple-600 dark:text-purple-300">' + esc(j.assignedTo) + '</strong>' : 'কাউকে অ্যাসাইন করা হয়নি') + '</span>' +
+              '<button type="button" data-assign-job="' + esc(j.id) + '" class="px-2 py-0.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-300 font-bold shrink-0">' + (j.assignedTo ? 'এডিট' : 'সেট') + '</button>' +
+            '</div>'
+          : '';
+        return '<div class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-2.5">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="min-w-0">' +
+              '<button type="button" data-customer-timeline="' + esc(j.customer) + '" class="font-bold text-sm text-mfBlue hover:underline truncate block text-left">' + esc(j.customer) + '</button>' +
+              '<p class="text-[11px] text-slate-500">' + esc(toBn(j.phone)) + ' • ' + esc(toBn(j.billNo)) + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' + receiptBtn + delBtn + '</div>' +
+          '</div>' +
+          '<div class="flex items-center justify-between text-xs">' +
+            '<span class="font-semibold truncate">' + esc(j.serviceName) + ' (×' + toBn(j.qty) + ')</span>' +
+            '<span class="font-bold text-mfBlue">' + formatMoney(j.amount) + '</span>' +
+          '</div>' +
+          assignRow +
+          '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-white/10">' +
+            '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (j.paymentStatus === 'পরিশোধিত' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300') + '">' + esc(j.paymentStatus) + (dAgo > 0 ? ' • ' + toBn(dAgo) + ' দিন' : ' • আজ') + '</span>' +
+            '<select data-job-status-id="' + esc(j.id) + '" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-white/10 focus:outline-none">' + opts + '</select>' +
+          '</div>' +
+        '</div>';
+      }
+
+      /* Auto Extract Dominant Brand Colors from Uploaded Logo */
+      function extractAndApplyThemeFromLogo(dataUrl) {
+        if (!dataUrl) {
+          document.documentElement.style.setProperty('--mf-navy', '#0F2B6B');
+          document.documentElement.style.setProperty('--mf-blue', '#0066CC');
+          document.documentElement.style.setProperty('--mf-cyan', '#00B4D8');
+          return;
+        }
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+          try {
+            const c = document.createElement('canvas');
+            const ctx = c.getContext('2d');
+            c.width = 48; c.height = 48;
+            ctx.drawImage(img, 0, 0, 48, 48);
+            const data = ctx.getImageData(0, 0, 48, 48).data;
+            let rSum = 0, gSum = 0, bSum = 0, count = 0;
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+              const lum = (r + g + b) / 3;
+              if (a > 120 && lum > 30 && lum < 235) {
+                rSum += r; gSum += g; bSum += b; count++;
+              }
+            }
+            if (count > 0) {
+              const r = Math.round(rSum / count), g = Math.round(gSum / count), b = Math.round(bSum / count);
+              const navy = 'rgb(' + Math.max(0, Math.round(r * 0.48)) + ',' + Math.max(0, Math.round(g * 0.48)) + ',' + Math.max(0, Math.round(b * 0.58)) + ')';
+              const blue = 'rgb(' + r + ',' + g + ',' + b + ')';
+              const cyan = 'rgb(' + Math.min(255, Math.round(r * 1.15 + 15)) + ',' + Math.min(255, Math.round(g * 1.25 + 20)) + ',' + Math.min(255, Math.round(b * 1.2 + 25)) + ')';
+              document.documentElement.style.setProperty('--mf-navy', navy);
+              document.documentElement.style.setProperty('--mf-blue', blue);
+              document.documentElement.style.setProperty('--mf-cyan', cyan);
+            }
+          } catch (e) {}
+        };
+        img.src = dataUrl;
+      }
+
+      /* Open Premium Printable POS Receipt */
+      function openReceiptPopup(jobId) {
+        const j = state.jobs.find(function (x) { return x.id === jobId; });
+        if (!j) return;
+        const logo = state.globalLogoDataUrl || state.heroWatermarkDataUrl || DEFAULT_BRAND_SVG;
+        const win = window.open('', '_blank', 'width=420,height=640');
+        if (!win) { showToast('পপআপ ব্লক করা আছে, অনুগ্রহ করে Allow করুন', 'error'); return; }
+        win.document.write('<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>রসিদ - ' + esc(j.billNo) + '</title>' +
+          '<style>body{font-family:sans-serif;background:#f4f7fb;padding:20px;color:#111}' +
+          '.card{background:#fff;border-radius:18px;padding:22px;max-width:360px;margin:auto;box-shadow:0 10px 30px rgba(0,0,0,.08);border-top:5px solid #0066CC}' +
+          '.head{text-align:center;border-bottom:1px dashed #cbd5e1;padding-bottom:14px;margin-bottom:14px}' +
+          '.head img{max-height:58px;margin-bottom:6px;object-fit:contain}' +
+          '.row{display:flex;justify-content:space-between;font-size:13px;margin:8px 0}' +
+          '.total{font-size:16px;font-weight:bold;border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px;color:#0F2B6B}' +
+          '.btn{width:100%;margin-top:16px;padding:10px;border:none;border-radius:10px;background:#0066CC;color:#fff;font-weight:bold;cursor:pointer}' +
+          '@media print{.btn{display:none}body{background:#fff;padding:0}.card{box-shadow:none}}</style></head><body>' +
+          '<div class="card"><div class="head"><img src="' + logo + '" alt="MF"><h2 style="margin:0;font-size:18px">MF ENTERPRISE</h2>' +
+          '<p style="margin:2px 0;font-size:11px;color:#475569">IT SERVICES • TRAVELS • DIGITAL SOLUTIONS</p>' +
+          '<p style="margin:2px 0;font-size:10px;color:#64748b">টেনপুর, টনকী, বাঙ্গরা, কুমিল্লা | ০১৬২১-৮৬১৬৩১</p></div>' +
+          '<div class="row"><span>বিল নং:</span><strong>' + esc(toBn(j.billNo)) + '</strong></div>' +
+          '<div class="row"><span>গ্রাহক:</span><strong>' + esc(j.customer) + '</strong></div>' +
+          '<div class="row"><span>মোবাইল:</span><span>' + esc(toBn(j.phone)) + '</span></div>' +
+          '<div class="row"><span>সেবা:</span><span>' + esc(j.serviceName) + ' (×' + toBn(j.qty) + ')</span></div>' +
+          '<div class="row"><span>স্ট্যাটাস:</span><span>' + esc(j.status) + '</span></div>' +
+          '<div class="row"><span>পেমেন্ট:</span><span>' + esc(j.paymentStatus) + '</span></div>' +
+          '<div class="row total"><span>সর্বমোট বিল:</span><span>৳' + toBn(j.amount) + '</span></div>' +
+          '<p style="text-align:center;font-size:11px;color:#64748b;margin-top:14px">আমাদের সাথে থাকার জন্য ধন্যবাদ!</p>' +
+          '<button class="btn" onclick="window.print()">প্রিন্ট করুন</button></div></body></html>');
+        win.document.close();
+      }
+
+      function openKpiDetail(key) {
+        const jobs = state.jobs.filter(function (j) { return isInRange(j.createdAt, state.dashRange); });
+        const exps = state.expenses.filter(function (e) { return isInRange(e.createdAt, state.dashRange); });
+        const titleEl = document.getElementById('kpiDetailTitle');
+        const subEl = document.getElementById('kpiDetailSubtitle');
+        const listEl = document.getElementById('kpiDetailList');
+
+        if (key === 'expense') {
+          titleEl.textContent = 'মোট খরচের তালিকা';
+          subEl.textContent = 'মোট ' + toBn(exps.length) + 'টি খরচ';
+          listEl.innerHTML = exps.map(function (e) {
+            return '<div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 flex items-center justify-between gap-2"><div><p class="font-bold text-xs">' + esc(e.title) + '</p><p class="text-[10px] text-slate-500">' + new Date(e.createdAt).toLocaleDateString('bn-BD') + '</p></div><span class="font-bold text-xs text-rose-600">' + formatMoney(e.amount) + '</span></div>';
+          }).join('') || '<p class="text-xs text-slate-400 text-center py-4">কোনো খরচ নেই</p>';
+        } else {
+          let filtered = jobs;
+          let title = 'মোট বিক্রির তালিকা';
+          if (key === 'paid') { filtered = jobs.filter(function (j) { return j.paymentStatus === 'পরিশোধিত'; }); title = 'পরিশোধিত কাজের তালিকা'; }
+          if (key === 'due') { filtered = jobs.filter(function (j) { return j.paymentStatus !== 'পরিশোধিত'; }); title = 'বাকি কাজের তালিকা'; }
+          if (key === 'profit') { title = 'আয়-ব্যয় ও নিট লাভ/ক্ষতি সারসংক্ষেপ'; }
+          titleEl.textContent = title;
+          subEl.textContent = 'মোট ' + toBn(filtered.length) + 'টি কাজ';
+          listEl.innerHTML = filtered.map(function (j) {
+            return '<button type="button" data-customer-timeline="' + esc(j.customer) + '" class="w-full p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 hover:bg-mfBlue/10 flex items-center justify-between gap-2 text-left transition-all">' +
+              '<div class="min-w-0"><p class="font-bold text-xs text-mfBlue truncate">' + esc(j.customer) + ' — ' + esc(j.serviceName) + '</p><p class="text-[10px] text-slate-500">' + esc(toBn(j.billNo)) + ' • ' + esc(j.paymentStatus) + '</p></div>' +
+              '<span class="font-bold text-xs text-mfBlue shrink-0">' + formatMoney(j.amount) + '</span>' +
+            '</button>';
+          }).join('') || '<p class="text-xs text-slate-400 text-center py-4">কোনো কাজ নেই</p>';
+        }
+        openModal('kpiDetailModal');
+      }
+
+      function generateReportText(type) {
+        const nowStr = new Date().toLocaleString('bn-BD');
+        const totalSales = state.jobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+        const totalPaid = state.jobs.filter(function (j) { return j.paymentStatus === 'পরিশোধিত'; }).reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+        const totalDue = totalSales - totalPaid;
+        const totalExp = state.expenses.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+        const net = totalPaid - totalExp;
+        const lines = [
+          '==============================',
+          'MF ENTERPRISE — রিপোর্ট',
+          'তারিখ: ' + nowStr,
+          '=============================='
+        ];
+        if (type === 'finance' || type === 'all') {
+          lines.push('মোট বিক্রি: ৳' + toBn(totalSales));
+          lines.push('মোট পরিশোধিত: ৳' + toBn(totalPaid));
+          lines.push('মোট বাকি: ৳' + toBn(totalDue));
+          lines.push('মোট খরচ: ৳' + toBn(totalExp));
+          lines.push((net >= 0 ? 'নিট লাভ: ৳' : 'নিট ক্ষতি: ৳') + toBn(net));
+          lines.push('------------------------------');
+        }
+        if (type === 'due') {
+          lines.push('বাকি (Due) কাজের তালিকা:');
+          state.jobs.filter(function (j) { return j.paymentStatus !== 'পরিশোধিত'; }).forEach(function (j, i) {
+            lines.push(toBn(i + 1) + '. ' + j.customer + ' (' + toBn(j.phone) + ') - ' + j.serviceName + ' - ৳' + toBn(j.amount));
+          });
+        } else if (type === 'assigned') {
+          lines.push('কাজ অ্যাসাইনমেন্ট তালিকা:');
+          state.jobs.forEach(function (j, i) {
+            lines.push(toBn(i + 1) + '. ' + j.customer + ' - ' + j.serviceName + ' | দায়িত্ব: ' + (j.assignedTo || 'অনির্ধারিত') + ' | ' + j.status);
+          });
+        } else if (type === 'all') {
+          lines.push('সকল কাজের তালিকা (' + toBn(state.jobs.length) + 'টি):');
+          state.jobs.forEach(function (j, i) {
+            lines.push(toBn(i + 1) + '. ' + j.customer + ' - ' + j.serviceName + ' - ৳' + toBn(j.amount) + ' (' + j.paymentStatus + ', ' + j.status + ')');
+          });
+        }
+        return lines.join('\n');
+      }
+
+      function renderJobCard(j) {
+        const opts = WORK_STATUSES.map(function (st) {
+          return '<option value="' + esc(st) + '"' + (j.status === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+        }).join('');
+        const dAgo = daysAgo(j.createdAt);
+        const delBtn = state.role === 'owner'
+          ? '<button type="button" data-delete-job="' + esc(j.id) + '" class="w-7 h-7 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>'
+          : '';
+        return '<div class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-2.5">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="min-w-0">' +
+              '<button type="button" data-customer-timeline="' + esc(j.customer) + '" class="font-bold text-sm text-mfBlue hover:underline truncate block text-left">' + esc(j.customer) + '</button>' +
+              '<p class="text-[11px] text-slate-500">' + esc(j.phone) + ' • ' + esc(j.billNo) + '</p>' +
+            '</div>' +
+            delBtn +
+          '</div>' +
+          '<div class="flex items-center justify-between text-xs">' +
+            '<span class="font-semibold truncate">' + esc(j.serviceName) + ' (×' + j.qty + ')</span>' +
+            '<span class="font-bold text-mfBlue">' + formatMoney(j.amount) + '</span>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-white/10">' +
+            '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (j.paymentStatus === 'পরিশোধিত' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300') + '">' + esc(j.paymentStatus) + (dAgo > 0 ? ' • ' + dAgo + ' দিন' : ' • আজ') + '</span>' +
+            '<select data-job-status-id="' + esc(j.id) + '" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-white/10 focus:outline-none">' + opts + '</select>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderServiceDetail() {
+        const srv = state.services.find(function (s) { return s.id === state.selectedServiceId; }) || state.services[0];
+        const allSrvJobs = state.jobs.filter(function (j) { return j.serviceId === srv.id; });
+        document.getElementById('serviceDetailHero').innerHTML =
+          '<img src="' + getServiceWatermarkSrc(srv) + '" alt="" class="service-watermark" style="width:110px;height:110px;right:8px;bottom:-10px;" />' +
+          '<div class="flex items-center gap-3 relative z-10">' +
+            '<span class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ' + srv.color + '"><i class="fa-solid ' + srv.icon + '"></i></span>' +
+            '<div><h3 class="font-bold text-lg">' + esc(srv.name) + '</h3><p class="text-xs text-slate-500">একক মূল্য: ' + formatMoney(srv.price) + ' • মোট কাজ: ' + allSrvJobs.length + 'টি</p></div>' +
+          '</div>';
+        const tabs = ['সব'].concat(WORK_STATUSES);
+        document.getElementById('serviceDetailTabs').innerHTML = tabs.map(function (t) {
+          const active = state.serviceStatusFilter === t;
+          return '<button type="button" data-sd-tab="' + esc(t) + '" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ' + (active ? 'bg-mfBlue text-white shadow' : 'text-slate-600 dark:text-slate-300') + '">' + esc(t) + '</button>';
+        }).join('');
+        const filtered = state.serviceStatusFilter === 'সব' ? allSrvJobs : allSrvJobs.filter(function (j) { return j.status === state.serviceStatusFilter; });
+        document.getElementById('serviceDetailJobsList').innerHTML = filtered.map(renderJobCard).join('') || '<div class="col-span-full text-center py-10 text-xs text-slate-400 glass rounded-3xl">এই স্ট্যাটাসে কোনো কাজ নেই</div>';
+      }
+
+      function renderJobs() {
+        const tabs = ['সব'].concat(WORK_STATUSES);
+        document.getElementById('jobStatusTabs').innerHTML = tabs.map(function (t) {
+          const active = state.jobFilter === t;
+          return '<button type="button" data-job-tab="' + esc(t) + '" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ' + (active ? 'bg-mfBlue text-white shadow' : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300') + '">' + esc(t) + '</button>';
+        }).join('');
+        const q = (document.getElementById('jobSearchInput').value || '').trim().toLowerCase();
+        const filtered = state.jobs.filter(function (j) {
+          const matchStatus = state.jobFilter === 'সব' || j.status === state.jobFilter;
+          const matchQ = !q || (j.customer + ' ' + j.phone + ' ' + j.serviceName + ' ' + j.billNo).toLowerCase().indexOf(q) !== -1;
+          return matchStatus && matchQ;
+        });
+        document.getElementById('jobsGrid').innerHTML = filtered.map(renderJobCard).join('') || '<div class="col-span-full text-center py-10 text-xs text-slate-400 glass rounded-3xl">কোনো কাজ পাওয়া যায়নি</div>';
+      }
+
+      function renderCustomers() {
+        const map = {};
+        state.jobs.forEach(function (j) {
+          if (!map[j.customer]) map[j.customer] = { name: j.customer, phone: j.phone, jobs: [] };
+          map[j.customer].jobs.push(j);
+        });
+        const q = (document.getElementById('customerSearchInput').value || '').trim().toLowerCase();
+        const list = Object.values(map).filter(function (c) {
+          return !q || (c.name + ' ' + c.phone).toLowerCase().indexOf(q) !== -1;
+        });
+        document.getElementById('customersGrid').innerHTML = list.map(function (c) {
+          const total = c.jobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+          return '<button type="button" data-customer-timeline="' + esc(c.name) + '" class="glass rounded-3xl p-4 ios-shadow text-left flex flex-col gap-2 hover:-translate-y-0.5 transition-all">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<h4 class="font-bold text-sm text-mfBlue">' + esc(c.name) + '</h4>' +
+              '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mfBlue/15 text-mfBlue">' + c.jobs.length + 'টি কাজ</span>' +
+            '</div>' +
+            '<p class="text-[11px] text-slate-500">' + esc(c.phone) + '</p>' +
+            '<p class="text-xs font-bold mt-1">মোট বিল: ' + formatMoney(total) + '</p>' +
+          '</button>';
+        }).join('') || '<div class="col-span-full text-center py-10 text-xs text-slate-400 glass rounded-3xl">কোনো গ্রাহক পাওয়া যায়নি</div>';
+      }
+
+      function openCustomerTimeline(customerName) {
+        const jobs = state.jobs.filter(function (j) { return j.customer === customerName; });
+        document.getElementById('ctTitle').textContent = customerName + ' — সকল কাজ';
+        document.getElementById('ctSubtitle').textContent = 'মোট ' + jobs.length + 'টি কাজ ধারাবাহিকভাবে দেখানো হচ্ছে';
+        document.getElementById('ctList').innerHTML = jobs.map(function (j) {
+          const opts = WORK_STATUSES.map(function (st) {
+            return '<option value="' + esc(st) + '"' + (j.status === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+          }).join('');
+          return '<div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 flex flex-col gap-2">' +
+            '<div class="flex items-center justify-between gap-2"><span class="font-bold text-xs">' + esc(j.serviceName) + '</span><span class="text-xs font-bold text-mfBlue">' + formatMoney(j.amount) + '</span></div>' +
+            '<div class="flex items-center justify-between gap-2"><span class="text-[10px] text-slate-500">' + esc(j.billNo) + ' • ' + daysAgo(j.createdAt) + ' দিন আগে</span><select data-job-status-id="' + esc(j.id) + '" class="text-[11px] font-bold px-2 py-1 rounded-xl bg-white dark:bg-slate-800">' + opts + '</select></div>' +
+          '</div>';
+        }).join('');
+        openModal('customerTimelineModal');
+      }
+
+      function renderFinance() {
+        const totalSales = state.jobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+        const totalPaid = state.jobs.filter(function (j) { return j.paymentStatus === 'পরিশোধিত'; }).reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+        const totalExp = state.expenses.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+        const net = totalPaid - totalExp;
+        const cards = [
+          { label: 'মোট বিক্রি', val: formatMoney(totalSales), cls: 'text-mfBlue' },
+          { label: 'মোট পরিশোধিত', val: formatMoney(totalPaid), cls: 'text-emerald-600' },
+          { label: 'মোট খরচ', val: formatMoney(totalExp), cls: 'text-rose-600' },
+          { label: net >= 0 ? 'নিট লাভ' : 'নিট ক্ষতি', val: formatMoney(net), cls: net >= 0 ? 'text-emerald-600' : 'text-rose-600' }
+        ];
+        document.getElementById('financeSummaryCards').innerHTML = cards.map(function (c) {
+          return '<div class="glass rounded-3xl p-4 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">' + c.label + '</p><p class="text-xl font-bold mt-1 ' + c.cls + '">' + c.val + '</p></div>';
+        }).join('');
+        document.getElementById('expensesList').innerHTML = state.expenses.map(function (e) {
+          const del = state.role === 'owner' ? '<button type="button" data-delete-expense="' + esc(e.id) + '" class="w-7 h-7 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>' : '';
+          return '<div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100/70 dark:bg-white/5"><div><p class="font-bold text-xs">' + esc(e.title) + '</p><p class="text-[10px] text-slate-500">' + new Date(e.createdAt).toLocaleDateString('bn-BD') + '</p></div><div class="flex items-center gap-2"><span class="font-bold text-xs text-rose-600">' + formatMoney(e.amount) + '</span>' + del + '</div></div>';
+        }).join('') || '<p class="text-xs text-slate-400 text-center py-4">কোনো খরচ নেই</p>';
+      }
+
+      function renderStaff() {
+        document.getElementById('attendanceList').innerHTML = state.attendance.map(function (a) {
+          return '<div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-100/70 dark:bg-white/5 text-xs"><span class="font-bold">' + esc(a.name) + '</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + (a.type === 'চেক-ইন' ? 'bg-emerald-500/15 text-emerald-700' : 'bg-orange-500/15 text-orange-700') + '">' + esc(a.type) + ' • ' + esc(a.time) + '</span></div>';
+        }).join('') || '<p class="text-xs text-slate-400 text-center py-3">কোনো হাজিরা নেই</p>';
+
+        document.getElementById('staffList').innerHTML = state.staff.map(function (st) {
+          const actions = state.role === 'owner'
+            ? '<div class="flex gap-1.5"><button type="button" data-edit-staff="' + esc(st.id) + '" class="w-7 h-7 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center text-xs"><i class="fa-solid fa-pen"></i></button><button type="button" data-delete-staff="' + esc(st.id) + '" class="w-7 h-7 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button></div>'
+            : '';
+          return '<div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100/70 dark:bg-white/5"><div><p class="font-bold text-xs">' + esc(st.name) + '</p><p class="text-[11px] text-slate-500">' + esc(st.role) + ' • ' + esc(st.phone) + '</p></div>' + actions + '</div>';
+        }).join('') || '<p class="text-xs text-slate-400 text-center py-3">কোনো স্টাফ নেই</p>';
+      }
+
+      function renderSettings() {
+        document.getElementById('sbUrlInput').value = state.supabaseUrl || '';
+        document.getElementById('sbKeyInput').value = state.supabaseKey || '';
+        document.getElementById('serviceWatermarkGrid').innerHTML = state.services.map(function (srv) {
+          return '<div class="p-3 rounded-2xl bg-slate-100/70 dark:bg-white/5 flex flex-col gap-2">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<img src="' + getServiceWatermarkSrc(srv) + '" alt="" class="w-8 h-8 rounded-lg object-contain bg-white/80 p-0.5 shrink-0" />' +
+                '<div class="min-w-0"><p class="text-xs font-bold truncate">' + esc(srv.name) + '</p><p class="text-[10px] text-mfBlue font-semibold">' + formatMoney(srv.price) + '</p></div>' +
+              '</div>' +
+              '<label class="cursor-pointer px-2.5 py-1 rounded-xl bg-mfBlue text-white text-[10px] font-bold shrink-0">আপলোড<input type="file" accept="image/*" data-service-wm-input="' + esc(srv.id) + '" class="hidden" /></label>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 pt-1 border-t border-slate-200/60 dark:border-white/10">' +
+              '<button type="button" data-edit-service="' + esc(srv.id) + '" class="flex-1 py-1.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-300 text-[10px] font-bold flex items-center justify-center gap-1"><i class="fa-solid fa-pen"></i> এডিট</button>' +
+              '<button type="button" data-delete-service="' + esc(srv.id) + '" class="flex-1 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-300 text-[10px] font-bold flex items-center justify-center gap-1"><i class="fa-solid fa-trash"></i> রিমুভ</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        const hrGrid = document.getElementById('ownerStaffHrGrid');
+        if (hrGrid) {
+          hrGrid.innerHTML = state.staff.map(function (st) {
+            const leaves = Number(st.leaves || 0);
+            const otHours = Number(st.overtimeHours || 0);
+            const bonus = Number(st.bonus || 0);
+            const attCount = state.attendance.filter(function (a) { return a.name === st.name && a.type === 'চেক-ইন'; }).length;
+            return '<div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/5 flex flex-col gap-2.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div><p class="font-bold text-xs">' + esc(st.name) + '</p><p class="text-[10px] text-slate-500">' + esc(st.role || 'স্টাফ') + ' • হাজিরা: ' + toBn(attCount) + ' দিন</p></div>' +
+                '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300">বোনাস: ' + formatMoney(bonus) + '</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">' +
+                '<div class="p-1.5 rounded-xl bg-white/70 dark:bg-slate-800/70"><p class="text-slate-500">ছুটি</p><p class="font-bold text-xs mt-0.5">' + toBn(leaves) + ' দিন</p></div>' +
+                '<div class="p-1.5 rounded-xl bg-white/70 dark:bg-slate-800/70"><p class="text-slate-500">ওভারটাইম</p><p class="font-bold text-xs mt-0.5">' + toBn(otHours) + ' ঘ.</p></div>' +
+                '<div class="p-1.5 rounded-xl bg-white/70 dark:bg-slate-800/70"><p class="text-slate-500">হাদিয়া/বোনাস</p><p class="font-bold text-xs mt-0.5">' + formatMoney(bonus) + '</p></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-3 gap-1.5">' +
+                '<button type="button" data-hr-leave="' + esc(st.id) + '" class="py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-[10px] font-bold">+ ছুটি</button>' +
+                '<button type="button" data-hr-ot="' + esc(st.id) + '" class="py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-[10px] font-bold">+ ওভারটাইম</button>' +
+                '<button type="button" data-hr-bonus="' + esc(st.id) + '" class="py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">+ বোনাস</button>' +
+              '</div>' +
+            '</div>';
+          }).join('') || '<p class="text-xs text-slate-400">কোনো স্টাফ নেই</p>';
+        }
+
+        document.getElementById('activityLogsList').innerHTML = state.logs.map(function (l) {
+          return '<div class="p-2.5 rounded-2xl bg-slate-100/70 dark:bg-white/5 text-xs flex items-center justify-between gap-2"><span class="truncate">' + esc(l.action) + '</span><span class="text-[10px] text-slate-500 shrink-0">' + esc(l.role) + ' • ' + esc(l.time) + '</span></div>';
+        }).join('') || '<p class="text-xs text-slate-400 text-center py-4">কোনো লগ নেই</p>';
+      }
+
+      function openNewJobModal(defaultServiceId) {
+        const srvSel = document.getElementById('njService');
+        srvSel.innerHTML = state.services.map(function (s) {
+          return '<option value="' + esc(s.id) + '"' + (s.id === defaultServiceId ? ' selected' : '') + '>' + esc(s.name) + ' (৳' + s.price + ')</option>';
+        }).join('');
+        document.getElementById('njStatus').innerHTML = WORK_STATUSES.map(function (st) {
+          return '<option value="' + esc(st) + '">' + esc(st) + '</option>';
+        }).join('');
+        const srv = state.services.find(function (s) { return s.id === defaultServiceId; }) || state.services[0];
+        document.getElementById('njQty').value = 1;
+        document.getElementById('njAmount').value = srv ? srv.price : 0;
+        document.getElementById('njCustomer').value = '';
+        document.getElementById('njPhone').value = '';
+        document.getElementById('njNote').value = '';
+        openModal('newJobModal');
+      }
+
+      function showWarningPopup() {
+        const list = getOverdueJobs();
+        document.getElementById('warningList').innerHTML = list.map(function (j) {
+          return '<button type="button" data-customer-timeline="' + esc(j.customer) + '" class="p-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-left flex items-center justify-between gap-2">' +
+            '<div><p class="font-bold text-xs">' + esc(j.customer) + ' — ' + esc(j.serviceName) + '</p><p class="text-[10px] text-slate-500">' + esc(j.billNo) + ' • ' + esc(j.status) + '</p></div>' +
+            '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white shrink-0">' + daysAgo(j.createdAt) + ' দিন</span>' +
+          '</button>';
+        }).join('') || '<p class="text-xs text-slate-400 text-center py-4">কোনো অসমাপ্ত পুরাতন ফাইল নেই!</p>';
+        openModal('warningModal');
+      }
+
+      function makeDirectThreadId(idA, idB) {
+        return 'dm_' + [idA, idB].sort().join('_');
+      }
+
+      function getAvailableThreads() {
+        const me = getCurrentActorId();
+        const threads = [
+          { id: 'group', label: 'সকল স্টাফ (গ্রুপ)', subtitle: 'মালিক ও সকল স্টাফের গ্রুপ চ্যানেল', icon: 'fa-users' }
+        ];
+        if (me !== 'owner') {
+          threads.push({ id: makeDirectThreadId(me, 'owner'), label: 'মালিক (মোঃ ফারুক)', subtitle: 'মালিকের সাথে ব্যক্তিগত মেসেজিং', icon: 'fa-crown' });
+        }
+        state.staff.forEach(function (st) {
+          if (st.id === me) return;
+          threads.push({ id: makeDirectThreadId(me, st.id), label: st.name, subtitle: (st.role || 'স্টাফ') + ' • ব্যক্তিগত থ্রেড', icon: 'fa-user-tie' });
+        });
+        return threads;
+      }
+
+      function getUnreadCount() {
+        const me = getCurrentActorId();
+        const validIds = getAvailableThreads().map(function (t) { return t.id; });
+        return state.messages.filter(function (m) {
+          const tid = m.threadId || 'group';
+          return validIds.indexOf(tid) !== -1 && m.senderId !== me && m.read === false;
+        }).length;
+      }
+
+      function renderMessages() {
+        const threads = getAvailableThreads();
+        if (!threads.some(function (t) { return t.id === activeThreadId; })) activeThreadId = 'group';
+        const activeThread = threads.find(function (t) { return t.id === activeThreadId; }) || threads[0];
+
+        document.getElementById('activeThreadTitle').textContent = activeThread.label;
+        document.getElementById('activeThreadSubtitle').textContent = activeThread.subtitle;
+
+        const me = getCurrentActorId();
+        let markedRead = false;
+        state.messages.forEach(function (m) {
+          if ((m.threadId || 'group') === activeThreadId && m.senderId !== me && m.read === false) {
+            m.read = true; markedRead = true;
+          }
+        });
+        if (markedRead) { saveState(); updateBadges(); }
+
+        document.getElementById('chatThreadTabs').innerHTML = threads.map(function (t) {
+          const active = t.id === activeThreadId;
+          const unread = state.messages.filter(function (m) {
+            return (m.threadId || 'group') === t.id && m.senderId !== me && m.read === false;
+          }).length;
+          return '<button type="button" data-thread-id="' + esc(t.id) + '" class="px-3.5 py-2 rounded-2xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 transition-all ' + (active ? 'bg-mfBlue text-white shadow' : 'bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200') + '">' +
+            '<i class="fa-solid ' + t.icon + ' text-[11px]"></i><span>' + esc(t.label) + '</span>' +
+            (unread > 0 ? '<span class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">' + unread + '</span>' : '') +
+          '</button>';
+        }).join('');
+
+        const box = document.getElementById('chatMessages');
+        const list = state.messages.filter(function (m) { return (m.threadId || 'group') === activeThreadId; });
+        if (list.length === 0) {
+          box.innerHTML = '<div class="flex-1 flex flex-col items-center justify-center text-center text-xs text-slate-400 py-10 gap-2"><i class="fa-solid fa-comments text-2xl opacity-40"></i><p>এই থ্রেডে এখনো কোনো মেসেজ নেই।</p></div>';
+          return;
+        }
+        box.innerHTML = list.map(function (m) {
+          const mine = m.senderId === me;
+          let content = '';
+          if (m.imageData) content += '<img src="' + m.imageData + '" alt="Shared" class="max-w-[210px] rounded-xl mb-1.5 border border-white/20" />';
+          if (m.audioData) content += '<audio controls src="' + m.audioData + '" class="h-8 max-w-[220px] mb-1"></audio>';
+          if (m.text) content += '<p class="leading-relaxed whitespace-pre-wrap">' + esc(m.text) + '</p>';
+          return '<div class="flex flex-col ' + (mine ? 'items-end' : 'items-start') + '">' +
+            '<span class="text-[10px] text-slate-400 mb-0.5 px-1">' + esc(m.sender) + ' • ' + esc(m.time) + '</span>' +
+            '<div class="max-w-[82%] px-3.5 py-2 rounded-2xl text-xs font-medium ' + (mine ? 'bg-mfBlue text-white rounded-br-sm' : 'bg-slate-200/80 dark:bg-white/10 rounded-bl-sm') + '">' + content + '</div>' +
+          '</div>';
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function init() {
+        loadState();
+        state.supabaseUrl = state.supabaseUrl || DEFAULT_SUPABASE_URL;
+        state.supabaseKey = state.supabaseKey || DEFAULT_SUPABASE_KEY;
+        applyTheme();
+        applyRoleUI();
+        applyPrivacyUI();
+        applyLogos();
+        applyLoginVisibility();
+        updateBadges();
+        navigate(state.currentView || 'dashboard', true);
+        pullFromSupabase();
+        const tabOwner = document.getElementById('loginTabOwner');
+        const tabStaff = document.getElementById('loginTabStaff');
+        const staffWrap = document.getElementById('loginStaffSelectWrap');
+        tabOwner.addEventListener('click', function () {
+          loginSelectedRole = 'owner';
+          tabOwner.className = 'py-2.5 rounded-xl text-xs font-bold bg-white text-[#0F2B6B] shadow transition-all flex items-center justify-center gap-1.5';
+          tabStaff.className = 'py-2.5 rounded-xl text-xs font-bold text-white/85 hover:text-white transition-all flex items-center justify-center gap-1.5';
+          staffWrap.classList.add('hidden');
+          document.getElementById('loginUsername').value = '01621861631';
+        });
+        tabStaff.addEventListener('click', function () {
+          loginSelectedRole = 'staff';
+          tabStaff.className = 'py-2.5 rounded-xl text-xs font-bold bg-white text-[#0F2B6B] shadow transition-all flex items-center justify-center gap-1.5';
+          tabOwner.className = 'py-2.5 rounded-xl text-xs font-bold text-white/85 hover:text-white transition-all flex items-center justify-center gap-1.5';
+          staffWrap.classList.remove('hidden');
+          const sel = document.getElementById('loginStaffSelect');
+          const st = state.staff.find(function (x) { return x.id === sel.value; });
+          if (st) document.getElementById('loginUsername').value = st.phone;
+        });
+        document.getElementById('loginStaffSelect').addEventListener('change', function (e) {
+          const st = state.staff.find(function (x) { return x.id === e.target.value; });
+          if (st) document.getElementById('loginUsername').value = st.phone;
+        });
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.isLoggedIn = true;
+          state.role = loginSelectedRole;
+          if (loginSelectedRole === 'staff') {
+            currentStaffUserId = document.getElementById('loginStaffSelect').value || (state.staff[0] && state.staff[0].id) || 'st1';
+          }
+          addLog('লগইন: ' + getCurrentActorName());
+          saveState();
+          applyLoginVisibility();
+          applyRoleUI();
+          updateBadges();
+          navigate('dashboard', true);
+          showToast('স্বাগতম, ' + getCurrentActorName() + '!', 'success');
+        });
+
+        function doLogout() {
+          state.isLoggedIn = false;
+          saveState();
+          applyLoginVisibility();
+          toggleSidebar(false);
+          showToast('সফলভাবে লগআউট হয়েছে');
+        }
+        document.getElementById('sidebarLogoutBtn').addEventListener('click', doLogout);
+        document.getElementById('headerLogoutBtn').addEventListener('click', doLogout);
+
+        /* Sidebar & Header Controls */
+        document.getElementById('openSidebarBtn').addEventListener('click', function () { toggleSidebar(true); });
+        document.getElementById('closeSidebarBtn').addEventListener('click', function () { toggleSidebar(false); });
+        document.getElementById('sidebarOverlay').addEventListener('click', function () { toggleSidebar(false); });
+
+        /* Browser / Hardware Back Button Support */
+        try {
+          window.history.replaceState({ view: state.currentView || 'dashboard' }, '');
+        } catch (e) {}
+        window.addEventListener('popstate', function () {
+          const openModals = Array.from(document.querySelectorAll('[id$="Modal"]')).filter(function (m) {
+            return !m.classList.contains('hidden');
+          });
+          if (openModals.length > 0) {
+            openModals[openModals.length - 1].classList.add('hidden');
+            try { window.history.pushState({ view: state.currentView }, ''); } catch (e) {}
+            return;
+          }
+          if (navHistory.length > 0) {
+            navigate(navHistory.pop(), true);
+          } else if (state.currentView !== 'dashboard') {
+            navigate('dashboard', true);
+          }
+        });
+        document.getElementById('warningBellBtn').addEventListener('click', showWarningPopup);
+        document.getElementById('headerThemeBtn').addEventListener('click', function () {
+          const order = ['light', 'dark', 'auto'];
+          state.themeMode = order[(order.indexOf(state.themeMode) + 1) % order.length];
+          saveState(); applyTheme();
+        });
+
+        /* Messaging */
+        function pushChatMessage(payload) {
+          state.messages.push(Object.assign({
+            id: 'm_' + Date.now(),
+            threadId: activeThreadId,
+            senderId: getCurrentActorId(),
+            sender: getCurrentActorName(),
+            time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }),
+            read: false
+          }, payload));
+          saveState(); updateBadges(); renderMessages();
+        }
+        function sendChat() {
+          const inp = document.getElementById('chatInput');
+          const text = inp.value.trim();
+          if (!text && !pendingChatImage) return;
+          pushChatMessage({ type: pendingChatImage ? 'image' : 'text', text: text, imageData: pendingChatImage });
+          inp.value = ''; pendingChatImage = '';
+          document.getElementById('chatImgPreviewBar').classList.add('hidden');
+          document.getElementById('chatImageInput').value = '';
+        }
+        document.getElementById('sendChatBtn').addEventListener('click', sendChat);
+        document.getElementById('chatInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendChat(); });
+        document.getElementById('chatImageInput').addEventListener('change', function (e) {
+          compressAndReadImage(e.target.files[0], 640, function (dataUrl) {
+            pendingChatImage = dataUrl;
+            document.getElementById('chatImgPreview').src = dataUrl;
+            document.getElementById('chatImgPreviewBar').classList.remove('hidden');
+          });
+        });
+        document.getElementById('clearChatImgBtn').addEventListener('click', function () {
+          pendingChatImage = '';
+          document.getElementById('chatImgPreviewBar').classList.add('hidden');
+          document.getElementById('chatImageInput').value = '';
+        });
+
+        function stopVoiceTimer() {
+          if (voiceTimerInterval) { clearInterval(voiceTimerInterval); voiceTimerInterval = null; }
+          document.getElementById('voiceRecBar').classList.add('hidden');
+        }
+        document.getElementById('startVoiceBtn').addEventListener('click', function () {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+            showToast('এই ব্রাউজারে ভয়েস রেকর্ডিং সমর্থিত নয়', 'error'); return;
+          }
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            audioChunks = [];
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) audioChunks.push(ev.data); };
+            mediaRecorder.start();
+            voiceSeconds = 0;
+            document.getElementById('voiceRecTimer').textContent = 'রেকর্ড হচ্ছে... 00:00';
+            document.getElementById('voiceRecBar').classList.remove('hidden');
+            voiceTimerInterval = setInterval(function () {
+              voiceSeconds++;
+              const mm = String(Math.floor(voiceSeconds / 60)).padStart(2, '0');
+              const ss = String(voiceSeconds % 60).padStart(2, '0');
+              document.getElementById('voiceRecTimer').textContent = 'রেকর্ড হচ্ছে... ' + mm + ':' + ss;
+            }, 1000);
+          }).catch(function () { showToast('মাইক্রোফোন অনুমতি পাওয়া যায়নি', 'error'); });
+        });
+        document.getElementById('cancelVoiceBtn').addEventListener('click', function () {
+          if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            mediaRecorder.onstop = function () { mediaRecorder.stream.getTracks().forEach(function (t) { t.stop(); }); };
+            mediaRecorder.stop();
+          }
+          audioChunks = []; stopVoiceTimer();
+        });
+        document.getElementById('stopVoiceBtn').addEventListener('click', function () {
+          if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+          const recorder = mediaRecorder;
+          recorder.onstop = function () {
+            recorder.stream.getTracks().forEach(function (t) { t.stop(); });
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              pushChatMessage({ type: 'audio', text: 'ভয়েস মেসেজ (' + voiceSeconds + ' সে.)', audioData: ev.target.result });
+            };
+            reader.readAsDataURL(blob);
+            audioChunks = [];
+          };
+          recorder.stop(); stopVoiceTimer();
+        });
+
+        /* FABs & Quick Add */
+        document.getElementById('fabAddBtn').addEventListener('click', function () { openModal('quickAddModal'); });
+        document.getElementById('fabChatBtn').addEventListener('click', function () { navigate('messaging'); });
+        document.getElementById('qaNewOrderBtn').addEventListener('click', function () { closeModal('quickAddModal'); openNewJobModal(state.services[0].id); });
+        document.getElementById('qaNewProductBtn').addEventListener('click', function () {
+          closeModal('quickAddModal');
+          document.getElementById('npEditId').value = '';
+          document.getElementById('npModalTitle').innerHTML = '<i class="fa-solid fa-box-open text-emerald-500"></i> নতুন সেবা / পণ্য';
+          document.getElementById('npName').value = ''; document.getElementById('npPrice').value = '';
+          openModal('newProductModal');
+        });
+        document.getElementById('saveNewProductBtn').addEventListener('click', function () {
+          const editId = document.getElementById('npEditId').value;
+          const name = document.getElementById('npName').value.trim();
+          const price = Number(document.getElementById('npPrice').value);
+          if (!name || isNaN(price) || price < 0) { showToast('সঠিক নাম ও মূল্য দিন', 'error'); return; }
+          if (editId) {
+            const srv = state.services.find(function (s) { return s.id === editId; });
+            if (srv) { srv.name = name; srv.price = price; }
+            addLog('সেবা/পণ্য এডিট: ' + name + ' (৳' + price + ')');
+            showToast('"' + name + '" আপডেট হয়েছে!', 'success');
+          } else {
+            state.services.push({ id: 's_' + Date.now(), name: name, price: price, icon: 'fa-box', color: 'bg-emerald-500/15 text-emerald-600', watermark: '' });
+            addLog('নতুন সেবা/পণ্য যোগ: ' + name + ' (৳' + price + ')');
+            showToast('"' + name + '" তালিকায় যোগ হয়েছে!', 'success');
+          }
+          saveState(); closeModal('newProductModal'); renderCurrentView();
+        });
+
+        /* Privacy Toggle */
+        function togglePrivacy() {
+          state.hideFigures = !state.hideFigures; saveState(); applyPrivacyUI(); renderCurrentView();
+        }
+        document.getElementById('headerPrivacyBtn').addEventListener('click', togglePrivacy);
+        document.getElementById('heroPrivacyBtn').addEventListener('click', togglePrivacy);
+
+        /* Role Switcher */
+        document.getElementById('roleOwnerBtn').addEventListener('click', function () {
+          state.role = 'owner'; saveState(); applyRoleUI(); renderCurrentView(); showToast('মালিক মোড সক্রিয়', 'success');
+        });
+        document.getElementById('roleStaffBtn').addEventListener('click', function () {
+          state.role = 'staff'; saveState(); applyRoleUI(); renderCurrentView(); showToast('স্টাফ মোড সক্রিয়');
+        });
+        document.getElementById('unlockOwnerBtn').addEventListener('click', function () {
+          state.role = 'owner'; saveState(); applyRoleUI(); renderCurrentView(); showToast('মালিক মোড সক্রিয়', 'success');
+        });
+
+        /* Action Buttons */
+        document.getElementById('openNewBillBtn').addEventListener('click', function () { openNewJobModal(state.services[0].id); });
+        document.getElementById('jobsAddBtn').addEventListener('click', function () { openNewJobModal(state.services[0].id); });
+        document.getElementById('serviceDetailAddBtn').addEventListener('click', function () { openNewJobModal(state.selectedServiceId); });
+        document.getElementById('openAddExpenseBtn').addEventListener('click', function () { openModal('expenseModal'); });
+        document.getElementById('financeAddExpenseBtn').addEventListener('click', function () { openModal('expenseModal'); });
+        document.getElementById('openAddStaffBtn').addEventListener('click', function () {
+          document.getElementById('stEditId').value = '';
+          document.getElementById('stName').value = '';
+          document.getElementById('stPhone').value = '';
+          document.getElementById('stRole').value = 'কম্পিউটার অপারেটর';
+          document.getElementById('staffModalTitle').textContent = 'নতুন স্টাফ যোগ করুন';
+          openModal('staffModal');
+        });
+
+        function recalcNewJobAmount() {
+          const srv = state.services.find(function (s) { return s.id === document.getElementById('njService').value; });
+          const qty = Math.max(1, Number(document.getElementById('njQty').value) || 1);
+          if (srv) document.getElementById('njAmount').value = srv.price * qty;
+        }
+        document.getElementById('njService').addEventListener('change', recalcNewJobAmount);
+        document.getElementById('njQty').addEventListener('input', recalcNewJobAmount);
+
+        document.getElementById('saveNewJobBtn').addEventListener('click', function () {
+          const srvId = document.getElementById('njService').value;
+          const srv = state.services.find(function (s) { return s.id === srvId; }) || state.services[0];
+          const customer = document.getElementById('njCustomer').value.trim() || 'সাধারণ গ্রাহক';
+          const phone = document.getElementById('njPhone').value.trim() || 'নম্বর নেই';
+          const qty = Math.max(1, Number(document.getElementById('njQty').value) || 1);
+          const amount = Math.max(0, Number(document.getElementById('njAmount').value) || 0);
+          const status = document.getElementById('njStatus').value;
+          const paymentStatus = document.getElementById('njPayment').value;
+          const note = document.getElementById('njNote').value.trim();
+          const billNo = 'MF-' + String(Date.now()).slice(-4);
+          state.jobs.unshift({
+            id: 'j_' + Date.now(), billNo: billNo, serviceId: srv.id, serviceName: srv.name,
+            customer: customer, phone: phone, qty: qty, amount: amount,
+            paymentStatus: paymentStatus, status: status, note: note, createdAt: new Date().toISOString()
+          });
+          addLog('নতুন বিল যোগ: ' + billNo + ' (' + customer + ' - ৳' + amount + ')');
+          saveState(); updateBadges(); closeModal('newJobModal'); renderCurrentView();
+          showToast('নতুন বিল সফলভাবে সেভ হয়েছে!', 'success');
+        });
+
+        document.getElementById('saveExpenseBtn').addEventListener('click', function () {
+          const title = document.getElementById('expTitle').value.trim();
+          const amount = Number(document.getElementById('expAmount').value);
+          if (!title || !amount || amount <= 0) { showToast('সঠিক বিবরণ ও টাকা দিন', 'error'); return; }
+          state.expenses.unshift({ id: 'e_' + Date.now(), title: title, amount: amount, createdAt: new Date().toISOString() });
+          addLog('খরচ যোগ: ' + title + ' (৳' + amount + ')');
+          document.getElementById('expTitle').value = ''; document.getElementById('expAmount').value = '';
+          saveState(); closeModal('expenseModal'); renderCurrentView(); showToast('খরচ সংরক্ষিত হয়েছে', 'success');
+        });
+
+        document.getElementById('saveStaffBtn').addEventListener('click', function () {
+          if (state.role !== 'owner') return;
+          const editId = document.getElementById('stEditId').value;
+          const name = document.getElementById('stName').value.trim();
+          const phone = document.getElementById('stPhone').value.trim();
+          const role = document.getElementById('stRole').value.trim() || 'স্টাফ';
+          if (!name || !phone) { showToast('নাম ও মোবাইল নম্বর দিন', 'error'); return; }
+          if (editId) {
+            const st = state.staff.find(function (x) { return x.id === editId; });
+            if (st) { st.name = name; st.phone = phone; st.role = role; }
+            addLog('স্টাফ এডিট: ' + name);
+          } else {
+            state.staff.push({ id: 'st_' + Date.now(), name: name, phone: phone, role: role });
+            addLog('নতুন স্টাফ যোগ: ' + name);
+          }
+          saveState(); populateLoginStaff(); closeModal('staffModal'); renderStaff(); showToast('স্টাফ তথ্য সংরক্ষিত হয়েছে', 'success');
+        });
+
+        function recordAttendance(type) {
+          const who = getCurrentActorName();
+          state.attendance.unshift({ id: 'a_' + Date.now(), name: who, type: type, time: new Date().toLocaleString('bn-BD') });
+          addLog('হাজিরা: ' + who + ' (' + type + ')');
+          saveState(); renderStaff(); showToast(type + ' সফলভাবে রেকর্ড হয়েছে', 'success');
+        }
+        document.getElementById('checkInCircleBtn').addEventListener('click', function () { recordAttendance('চেক-ইন'); });
+        document.getElementById('checkInBtn').addEventListener('click', function () { recordAttendance('চেক-ইন'); });
+        document.getElementById('checkOutBtn').addEventListener('click', function () { recordAttendance('চেক-আউট'); });
+
+        document.getElementById('jobSearchInput').addEventListener('input', renderJobs);
+        document.getElementById('customerSearchInput').addEventListener('input', renderCustomers);
+
+        document.getElementById('heroWatermarkInput').addEventListener('change', function (e) {
+          compressAndReadImage(e.target.files[0], 500, function (dataUrl) {
+            state.heroWatermarkDataUrl = dataUrl;
+            addLog('ড্যাশবোর্ড হিরো জলচাপ লোগো আপডেট করা হয়েছে');
+            saveState(); applyLogos(); showToast('হিরো ব্যানারের জলচাপ লোগো আপডেট হয়েছে!', 'success');
+          });
+        });
+        document.getElementById('resetHeroWatermarkBtn').addEventListener('click', function () {
+          state.heroWatermarkDataUrl = ''; saveState(); applyLogos(); showToast('ডিফল্ট MF লোগো ফিরিয়ে আনা হয়েছে');
+        });
+        document.getElementById('globalLogoInput').addEventListener('change', function (e) {
+          compressAndReadImage(e.target.files[0], 400, function (dataUrl) {
+            state.globalLogoDataUrl = dataUrl;
+            addLog('গ্লোবাল শপ লোগো আপডেট করা হয়েছে');
+            saveState(); applyLogos();
+            if (state.currentView === 'settings') renderSettings();
+            showToast('গ্লোবাল লোগো সেভ হয়েছে!', 'success');
+          });
+        });
+        document.getElementById('resetGlobalLogoBtn').addEventListener('click', function () {
+          state.globalLogoDataUrl = ''; saveState(); applyLogos();
+          if (state.currentView === 'settings') renderSettings();
+          showToast('গ্লোবাল লোগো রিসেট হয়েছে');
+        });
+        document.getElementById('saveSupabaseBtn').addEventListener('click', function () {
+          state.supabaseUrl = document.getElementById('sbUrlInput').value.trim();
+          state.supabaseKey = document.getElementById('sbKeyInput').value.trim();
+          saveState();
+          const badge = document.getElementById('sbBadge');
+          if (state.supabaseUrl && state.supabaseKey) {
+            badge.textContent = 'সিঙ্ক হচ্ছে...';
+            badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300';
+            pushToSupabase();
+            showToast('Supabase কনফিগ সেভ ও সিঙ্ক শুরু হয়েছে!', 'success');
+          } else {
+            badge.textContent = 'লোকাল মোড'; showToast('লোকাল মোডে ডেটা সংরক্ষিত হচ্ছে');
+          }
+        });
+        document.getElementById('clearLogsBtn').addEventListener('click', function () {
+          if (state.role !== 'owner') return;
+          state.logs = []; saveState(); renderSettings(); showToast('অ্যাক্টিভিটি লগ পরিষ্কার করা হয়েছে');
+        });
+
+        /* Report Center (Owner Only) */
+        document.getElementById('generateReportBtn').addEventListener('click', function () {
+          if (state.role !== 'owner') return;
+          const type = document.getElementById('reportTypeSelect').value;
+          document.getElementById('reportPreviewBox').value = generateReportText(type);
+          showToast('রিপোর্ট তৈরি হয়েছে!', 'success');
+        });
+        document.getElementById('downloadReportBtn').addEventListener('click', function () {
+          if (state.role !== 'owner') return;
+          const box = document.getElementById('reportPreviewBox');
+          if (!box.value.trim()) box.value = generateReportText(document.getElementById('reportTypeSelect').value);
+          const blob = new Blob([box.value], { type: 'text/plain;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'MF_ENTERPRISE_Report.txt';
+          a.click();
+          showToast('রিপোর্ট ডাউনলোড হয়েছে!', 'success');
+        });
+        document.getElementById('shareReportBtn').addEventListener('click', function () {
+          if (state.role !== 'owner') return;
+          const box = document.getElementById('reportPreviewBox');
+          if (!box.value.trim()) box.value = generateReportText(document.getElementById('reportTypeSelect').value);
+          if (navigator.share) {
+            navigator.share({ title: 'MF ENTERPRISE রিপোর্ট', text: box.value }).catch(function () {});
+          } else {
+            box.select();
+            document.execCommand('copy');
+            showToast('রিপোর্ট ক্লিপবোর্ডে কপি হয়েছে!', 'success');
+          }
+        });
+
+        /* Assign Job Save / Remove (Owner Only) */
+        document.getElementById('saveAssignBtn').addEventListener('click', function () {
+          if (state.role !== 'owner') return;
+          const id = document.getElementById('assignJobId').value;
+          const name = document.getElementById('assignToInput').value.trim();
+          const job = state.jobs.find(function (j) { return j.id === id; });
+          if (job && name) {
+            job.assignedTo = name;
+            addLog('কাজ অ্যাসাইন (' + job.billNo + '): ' + name);
+            saveState(); closeModal('assignModal'); renderCurrentView(); showToast('অ্যাসাইন সংরক্ষিত হয়েছে!', 'success');
+          }
+        });
+        document.getElementById('removeAssignBtn').addEventListener('click', function () {
+          if (state.role !== 'owner') return;
+          const id = document.getElementById('assignJobId').value;
+          const job = state.jobs.find(function (j) { return j.id === id; });
+          if (job) {
+            job.assignedTo = '';
+            addLog('কাজের অ্যাসাইন রিমুভ (' + job.billNo + ')');
+            saveState(); closeModal('assignModal'); renderCurrentView(); showToast('অ্যাসাইন রিমুভ করা হয়েছে');
+          }
+        });
+
+        /* Global Event Delegation */
+        document.body.addEventListener('click', function (e) {
+          const closeBtn = e.target.closest('[data-close-modal]');
+          if (closeBtn) { closeModal(closeBtn.getAttribute('data-close-modal')); return; }
+
+          const navBtn = e.target.closest('[data-nav]');
+          if (navBtn) { navigate(navBtn.getAttribute('data-nav')); return; }
+
+          const themeBtn = e.target.closest('[data-theme]');
+          if (themeBtn) {
+            state.themeMode = themeBtn.getAttribute('data-theme');
+            saveState(); applyTheme(); return;
+          }
+
+          const rangeBtn = e.target.closest('[data-range]');
+          if (rangeBtn) {
+            state.dashRange = rangeBtn.getAttribute('data-range');
+            saveState(); renderDashboard(); return;
+          }
+
+          const jumpStatus = e.target.closest('[data-jump-status]');
+          if (jumpStatus) {
+            state.jobFilter = jumpStatus.getAttribute('data-jump-status');
+            navigate('jobs'); return;
+          }
+
+          const quickBill = e.target.closest('[data-quick-bill]');
+          if (quickBill) {
+            e.stopPropagation();
+            openNewJobModal(quickBill.getAttribute('data-quick-bill')); return;
+          }
+
+          const openSrv = e.target.closest('[data-open-service]');
+          if (openSrv) {
+            state.selectedServiceId = openSrv.getAttribute('data-open-service');
+            state.serviceStatusFilter = 'সব';
+            navigate('service-detail'); return;
+          }
+
+          const sdTab = e.target.closest('[data-sd-tab]');
+          if (sdTab) {
+            state.serviceStatusFilter = sdTab.getAttribute('data-sd-tab');
+            renderServiceDetail(); return;
+          }
+
+          const jobTab = e.target.closest('[data-job-tab]');
+          if (jobTab) {
+            state.jobFilter = jobTab.getAttribute('data-job-tab');
+            renderJobs(); return;
+          }
+
+          const ctBtn = e.target.closest('[data-customer-timeline]');
+          if (ctBtn) {
+            closeModal('kpiDetailModal');
+            closeModal('warningModal');
+            openCustomerTimeline(ctBtn.getAttribute('data-customer-timeline')); return;
+          }
+
+          const hrLeave = e.target.closest('[data-hr-leave]');
+          if (hrLeave && state.role === 'owner') {
+            const st = state.staff.find(function (x) { return x.id === hrLeave.getAttribute('data-hr-leave'); });
+            if (st) {
+              st.leaves = Number(st.leaves || 0) + 1;
+              addLog('ছুটি যোগ (' + st.name + '): মোট ' + st.leaves + ' দিন');
+              saveState(); renderSettings(); showToast(st.name + '-এর ছুটি আপডেট হয়েছে', 'success');
+            }
+            return;
+          }
+
+          const hrOt = e.target.closest('[data-hr-ot]');
+          if (hrOt && state.role === 'owner') {
+            const st = state.staff.find(function (x) { return x.id === hrOt.getAttribute('data-hr-ot'); });
+            if (st) {
+              st.overtimeHours = Number(st.overtimeHours || 0) + 1;
+              addLog('ওভারটাইম যোগ (' + st.name + '): মোট ' + st.overtimeHours + ' ঘণ্টা');
+              saveState(); renderSettings(); showToast(st.name + '-এর ওভারটাইম ১ ঘণ্টা যোগ হয়েছে', 'success');
+            }
+            return;
+          }
+
+          const hrBonus = e.target.closest('[data-hr-bonus]');
+          if (hrBonus && state.role === 'owner') {
+            const st = state.staff.find(function (x) { return x.id === hrBonus.getAttribute('data-hr-bonus'); });
+            if (st) {
+              st.bonus = Number(st.bonus || 0) + 500;
+              addLog('হাদিয়া/বোনাস প্রদান (' + st.name + '): ৳500');
+              saveState(); renderSettings(); showToast(st.name + '-কে ৳৫০০ হাদিয়া/বোনাস যোগ হয়েছে', 'success');
+            }
+            return;
+          }
+
+          const threadBtn = e.target.closest('[data-thread-id]');
+          if (threadBtn) {
+            activeThreadId = threadBtn.getAttribute('data-thread-id');
+            renderMessages(); return;
+          }
+
+          const kpiBtn = e.target.closest('[data-kpi-detail]');
+          if (kpiBtn) { openKpiDetail(kpiBtn.getAttribute('data-kpi-detail')); return; }
+
+          const assignBtn = e.target.closest('[data-assign-job]');
+          if (assignBtn && state.role === 'owner') {
+            const job = state.jobs.find(function (j) { return j.id === assignBtn.getAttribute('data-assign-job'); });
+            if (job) {
+              document.getElementById('assignJobId').value = job.id;
+              document.getElementById('assignJobLabel').textContent = job.customer + ' — ' + job.serviceName + ' (' + toBn(job.billNo) + ')';
+              document.getElementById('assignToInput').value = job.assignedTo || '';
+              openModal('assignModal');
+            }
+            return;
+          }
+
+          const delSt = e.target.closest('[data-delete-staff]');
+          if (delSt && state.role === 'owner') {
+            const id = delSt.getAttribute('data-delete-staff');
+            state.staff = state.staff.filter(function (x) { return x.id !== id; });
+            addLog('স্টাফ রিমুভ করা হয়েছে'); saveState(); populateLoginStaff(); renderStaff(); showToast('স্টাফ রিমুভ হয়েছে'); return;
+          }
+
+          const editSrv = e.target.closest('[data-edit-service]');
+          if (editSrv && state.role === 'owner') {
+            const srv = state.services.find(function (s) { return s.id === editSrv.getAttribute('data-edit-service'); });
+            if (srv) {
+              document.getElementById('npEditId').value = srv.id;
+              document.getElementById('npModalTitle').innerHTML = '<i class="fa-solid fa-pen text-mfBlue"></i> সেবা / পণ্য এডিট';
+              document.getElementById('npName').value = srv.name;
+              document.getElementById('npPrice').value = srv.price;
+              openModal('newProductModal');
+            }
+            return;
+          }
+
+          const delSrv = e.target.closest('[data-delete-service]');
+          if (delSrv && state.role === 'owner') {
+            const id = delSrv.getAttribute('data-delete-service');
+            const srv = state.services.find(function (s) { return s.id === id; });
+            state.services = state.services.filter(function (s) { return s.id !== id; });
+            addLog('সেবা/পণ্য রিমুভ: ' + (srv ? srv.name : ''));
+            saveState(); renderSettings(); showToast('সেবা/পণ্য রিমুভ হয়েছে'); return;
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
