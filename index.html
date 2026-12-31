@@ -96,26 +96,31 @@
       width: 210px;
       height: 210px;
       object-fit: contain;
-      opacity: 0.18;
+      opacity: 0.22;
       pointer-events: none;
     }
     @media (max-width: 640px) {
-      .hero-watermark { width: 150px; height: 150px; right: -16px; opacity: 0.16; }
+      .hero-watermark { width: 150px; height: 150px; right: -16px; opacity: 0.2; }
     }
     .service-watermark {
       position: absolute;
-      right: -6px;
-      bottom: -6px;
-      width: 68px;
-      height: 68px;
+      right: 6px;
+      bottom: 4px;
+      width: 82px;
+      height: 82px;
       object-fit: contain;
-      opacity: 0.13;
+      opacity: 0.28;
       pointer-events: none;
-      filter: grayscale(15%);
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
-    .dark .service-watermark { opacity: 0.12; filter: brightness(1.3) grayscale(15%); }
-    .service-card:hover .service-watermark { transform: scale(1.08); opacity: 0.2; }
+    .dark .service-watermark {
+      opacity: 0.34;
+      filter: brightness(1.35) contrast(1.1);
+    }
+    .service-card:hover .service-watermark {
+      transform: scale(1.08);
+      opacity: 0.42;
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(142, 142, 147, 0.35); border-radius: 9999px; }
@@ -152,7 +157,7 @@
         </button>
       </div>
 
-      <!-- Login Form (Forgot Password Removed per User Request) -->
+      <!-- Login Form -->
       <form id="loginForm" class="flex flex-col gap-3.5">
         <div id="loginStaffSelectWrap" class="hidden flex flex-col gap-1">
           <label class="text-[11px] font-semibold text-cyan-100 px-1">নিবন্ধিত স্টাফ নির্বাচন করুন</label>
@@ -419,13 +424,13 @@
         </div>
       </section>
 
-      <!-- 2. POS VIEW -->
+      <!-- 2. POS VIEW (No Auto Rate on Buttons) -->
       <section id="view-pos" class="view-section hidden">
         <div class="flex flex-col gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-base">সেবা ও পণ্য নির্বাচন করুন</h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">কার্ডে ট্যাপ করলে ওই সেবার কাজসমূহ দেখাবে • <strong>+</strong> বাটনে নতুন বিল</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">কার্ডে ট্যাপ করলে ওই সেবার আয়-ব্যয় ও কাজসমূহ দেখাবে • <strong>+</strong> বাটনে নতুন বিল</p>
             </div>
             <button id="openNewBillBtn" type="button" class="px-4 py-2 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
               <i class="fa-solid fa-plus"></i> নতুন বিল
@@ -435,10 +440,25 @@
         </div>
       </section>
 
-      <!-- 2B. DEDICATED SERVICE DETAIL VIEW -->
+      <!-- 2B. DEDICATED SERVICE DETAIL VIEW (With Income, Expense, Count, Profit/Loss by Range) -->
       <section id="view-service-detail" class="view-section hidden">
         <div class="flex flex-col gap-4">
           <div id="serviceDetailHero" class="glass rounded-3xl p-5 ios-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden"></div>
+          
+          <!-- Service-specific Range Filter & Analytics -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="glass rounded-2xl p-1 inline-flex items-center gap-1 ios-shadow">
+              <button type="button" data-sd-range="today" class="sd-range-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">দৈনিক</button>
+              <button type="button" data-sd-range="week" class="sd-range-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">সাপ্তাহিক</button>
+              <button type="button" data-sd-range="month" class="sd-range-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">মাসিক</button>
+              <button type="button" data-sd-range="all" class="sd-range-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">সকল</button>
+            </div>
+            <button id="serviceDetailAddExpenseBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-minus-circle"></i> এই সেবার খরচ যোগ
+            </button>
+          </div>
+          <div id="serviceDetailStats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div id="serviceDetailTabs" class="flex overflow-x-auto gap-1.5 glass rounded-2xl p-1 ios-shadow"></div>
             <button id="serviceDetailAddBtn" type="button" class="px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
@@ -498,22 +518,50 @@
         </div>
       </section>
 
-      <!-- 6. STAFF & ATTENDANCE VIEW -->
+      <!-- 6. STAFF & ATTENDANCE VIEW (With Leave Application) -->
       <section id="view-staff" class="view-section hidden">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-4">
-            <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-fingerprint text-purple-500"></i> স্টাফ হাজিরা (Check-In / Out)</h3>
-            <div class="flex flex-col items-center justify-center py-5 px-4 rounded-3xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/20 text-center gap-3">
-              <button id="checkInCircleBtn" type="button" class="w-20 h-20 rounded-full bg-gradient-to-br from-[#0F2B6B] via-[#0066CC] to-[#00B4D8] text-white shadow-lg flex items-center justify-center text-3xl hover:scale-105 active:scale-95 transition-transform">
-                <i class="fa-solid fa-fingerprint"></i>
-              </button>
-              <p class="text-xs text-slate-600 dark:text-slate-300">ফিঙ্গারপ্রিন্ট বাটনে ট্যাপ করে হাজিরা দিন</p>
-              <div class="flex gap-2">
-                <button id="checkInBtn" type="button" class="px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm">চেক-ইন</button>
-                <button id="checkOutBtn" type="button" class="px-4 py-2 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm">চেক-আউট</button>
+          <div class="flex flex-col gap-4">
+            <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-4">
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-fingerprint text-purple-500"></i> স্টাফ হাজিরা (Check-In / Out)</h3>
+              <div class="flex flex-col items-center justify-center py-5 px-4 rounded-3xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/20 text-center gap-3">
+                <button id="checkInCircleBtn" type="button" class="w-20 h-20 rounded-full bg-gradient-to-br from-[#0F2B6B] via-[#0066CC] to-[#00B4D8] text-white shadow-lg flex items-center justify-center text-3xl hover:scale-105 active:scale-95 transition-transform">
+                  <i class="fa-solid fa-fingerprint"></i>
+                </button>
+                <p class="text-xs text-slate-600 dark:text-slate-300">ফিঙ্গারপ্রিন্ট বাটনে ট্যাপ করে হাজিরা দিন</p>
+                <div class="flex gap-2">
+                  <button id="checkInBtn" type="button" class="px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm">চেক-ইন</button>
+                  <button id="checkOutBtn" type="button" class="px-4 py-2 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm">চেক-আউট</button>
+                </div>
               </div>
+              <div id="attendanceList" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"></div>
             </div>
-            <div id="attendanceList" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"></div>
+
+            <!-- Leave Application Card (Fixed Format, Variable Reason/Subject) -->
+            <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3 border border-amber-500/25">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-envelope-open-text text-amber-500"></i> ছুটির আবেদন</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">নির্দিষ্ট ফরম্যাটে শুধু তারিখ ও কারণ লিখে আবেদন করুন</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10px] font-semibold text-slate-500 px-1">হতে (তারিখ)</label>
+                  <input id="leaveFromDate" type="date" class="w-full px-3 py-2 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold text-slate-500 px-1">পর্যন্ত (তারিখ)</label>
+                  <input id="leaveToDate" type="date" class="w-full px-3 py-2 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+              </div>
+              <input id="leaveSubjectInput" type="text" placeholder="আবেদনের বিষয় (যেমন: জরুরি পারিবারিক কাজে ছুটির আবেদন)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <textarea id="leaveReasonInput" rows="2" placeholder="ছুটির কারণ সংক্ষেপে লিখুন..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+              <button id="submitLeaveAppBtn" type="button" class="self-start px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm">
+                <i class="fa-solid fa-paper-plane mr-1"></i> আবেদন পাঠান
+              </button>
+              <div id="myLeaveAppsList" class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1 pt-2 border-t border-slate-200/60 dark:border-white/10"></div>
+            </div>
           </div>
 
           <div class="flex flex-col gap-4">
@@ -657,12 +705,22 @@
             <div id="serviceWatermarkGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
           </div>
 
+          <!-- Owner Staff HR Management with Editable Leave/Overtime/Bonus -->
           <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-4 border border-purple-500/25">
             <div>
               <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-user-clock text-purple-500"></i> স্টাফ হাজিরা, ছুটি, ওভার টাইম ও হাদিয়া/বোনাস (Owner Only)</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">প্রতিটি স্টাফের ছুটি, ওভারটাইম ও হাদিয়া/বোনাসের হিসাব এখান থেকে পরিচালনা করুন</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">প্রতিটি স্টাফের ছুটি, ওভারটাইম ও হাদিয়া/বোনাস সরাসরি বাড়ানো, কমানো বা এডিট করুন</p>
             </div>
             <div id="ownerStaffHrGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Owner Leave Applications Inbox -->
+          <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3 border border-amber-500/25">
+            <div>
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-envelope-open-text text-amber-500"></i> স্টাফের ছুটির আবেদনসমূহ (Owner Only)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">স্টাফদের পাঠানো ছুটির আবেদনগুলো দেখুন এবং অনুমোদন বা বাতিল করুন</p>
+            </div>
+            <div id="ownerLeaveAppsList" class="flex flex-col gap-2.5 max-h-80 overflow-y-auto pr-1"></div>
           </div>
 
           <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3 border border-emerald-500/25">
@@ -746,7 +804,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Customer Full Profile & Timeline (Running Orders First, Then Date-sorted History) -->
+  <!-- MODAL: Customer Full Profile & Timeline -->
   <div id="customerTimelineModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-md shadow-2xl flex flex-col gap-3 max-h-[85vh]">
       <div class="flex items-start justify-between gap-2">
@@ -761,7 +819,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Bangla QR Viewer (Visible to Owner & All Staff) -->
+  <!-- MODAL: Bangla QR Viewer -->
   <div id="qrViewerModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-xs shadow-2xl flex flex-col items-center gap-3 text-center">
       <div class="w-full flex items-center justify-between">
@@ -790,6 +848,47 @@
     </div>
   </div>
 
+  <!-- MODAL: Edit Staff HR (Leave, Overtime, Bonus) -->
+  <div id="editHrModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 id="editHrTitle" class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-user-pen text-purple-500"></i> ছুটি, ওভারটাইম ও বোনাস এডিট</h3>
+        <button type="button" data-close-modal="editHrModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input id="editHrStaffId" type="hidden" />
+      <p id="editHrStaffName" class="text-xs font-bold text-mfBlue"></p>
+      <div class="flex flex-col gap-2.5">
+        <div>
+          <label class="text-[11px] font-semibold text-slate-500 px-1">মোট ছুটি (দিন)</label>
+          <input id="editHrLeaves" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-500 px-1">মোট ওভারটাইম (ঘণ্টা)</label>
+          <input id="editHrOt" type="number" min="0" step="0.5" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-500 px-1">মোট হাদিয়া/বোনাস (৳)</label>
+          <input id="editHrBonus" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+      </div>
+      <button id="saveEditHrBtn" type="button" class="w-full py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Document Viewer (Preview JPEG/PNG or PDF directly inside the app) -->
+  <div id="docViewerModal" class="fixed inset-0 z-[85] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-4 w-full max-w-2xl shadow-2xl flex flex-col gap-3 max-h-[90vh]">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="docViewerTitle" class="font-bold text-sm truncate flex items-center gap-2"><i class="fa-solid fa-paperclip text-mfBlue"></i> ডকুমেন্ট প্রিভিউ</h3>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a id="docViewerDownload" href="#" download="document" class="px-3 py-1.5 rounded-xl bg-mfBlue text-white text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-download"></i> ডাউনলোড</a>
+          <button type="button" data-close-modal="docViewerModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div id="docViewerBody" class="flex-1 overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-900 rounded-2xl p-2 min-h-[300px]"></div>
+    </div>
+  </div>
+
   <!-- MODAL: Quick Add Menu -->
   <div id="quickAddModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-xs shadow-2xl flex flex-col gap-3">
@@ -811,18 +910,18 @@
       </div>
       <input id="npEditId" type="hidden" />
       <input id="npName" type="text" placeholder="সেবা বা পণ্যের নাম" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
-      <input id="npPrice" type="number" placeholder="এককমূল্য (৳)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
       <button id="saveNewProductBtn" type="button" class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm">সেভ করুন</button>
     </div>
   </div>
 
-  <!-- MODAL: New Job / Bill (মূল খরচ, গ্রাহক দিলো, বকেয়া রইলো + পেমেন্ট মাধ্যম) -->
+  <!-- MODAL: New / Edit Job / Bill (Manual Rate Entry + 600KB Document Attachment) -->
   <div id="newJobModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-md shadow-2xl flex flex-col gap-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-receipt text-mfBlue"></i> নতুন বিল / অর্ডার</h3>
+        <h3 id="njModalTitle" class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-receipt text-mfBlue"></i> নতুন বিল / অর্ডার</h3>
         <button type="button" data-close-modal="newJobModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
+      <input id="njEditId" type="hidden" />
       <select id="njService" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-mfBlue"></select>
       <div>
         <input id="njCustomer" list="njCustomerList" type="text" placeholder="গ্রাহকের নাম * (একই গ্রাহক বেছে নিতে পারেন)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
@@ -832,11 +931,11 @@
       <div class="grid grid-cols-3 gap-2">
         <div>
           <label class="text-[11px] font-semibold text-slate-500 px-1">মূল খরচ (৳)</label>
-          <input id="njAmount" type="number" min="0" value="0" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+          <input id="njAmount" type="number" min="0" placeholder="লিখুন" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-mfBlue" />
         </div>
         <div>
           <label class="text-[11px] font-semibold text-slate-500 px-1">গ্রাহক দিলো (৳)</label>
-          <input id="njPaid" type="number" min="0" value="0" class="w-full px-3 py-2.5 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input id="njPaid" type="number" min="0" placeholder="লিখুন" class="w-full px-3 py-2.5 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
         <div>
           <label class="text-[11px] font-semibold text-slate-500 px-1">বকেয়া রইলো</label>
@@ -860,18 +959,37 @@
         </div>
       </div>
       <input id="njNote" type="text" placeholder="নোট (ঐচ্ছিক)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+      
+      <!-- Document Attachment Section (JPEG/PNG Auto-resized to max 600KB & PDF) -->
+      <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 border border-dashed border-mfBlue/40 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-paperclip text-mfBlue mr-1"></i> ডকুমেন্টস অ্যাটাচ করুন (JPEG / PDF)</p>
+            <p class="text-[10px] text-slate-500">ছবি অটো রিসাইজ হবে (সর্বোচ্চ ৬০০ KB)</p>
+          </div>
+          <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-mfBlue text-white text-[10px] font-bold shrink-0 hover:bg-blue-700 transition-colors">
+            <i class="fa-solid fa-upload mr-1"></i> ফাইল যোগ
+            <input id="njDocInput" type="file" accept="image/jpeg,image/png,application/pdf" multiple class="hidden" />
+          </label>
+        </div>
+        <div id="njDocsPreview" class="flex flex-wrap gap-2"></div>
+      </div>
+
       <button id="saveNewJobBtn" type="button" class="w-full py-3 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white font-bold text-sm">বিল সেভ করুন</button>
     </div>
   </div>
 
-  <!-- MODAL: Expense -->
+  <!-- MODAL: Expense (Supports Optional Service Binding) -->
   <div id="expenseModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-minus-circle text-rose-500"></i> নতুন খরচ যোগ করুন</h3>
         <button type="button" data-close-modal="expenseModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <input id="expTitle" type="text" placeholder="খরচের বিবরণ (যেমন: কাগজ, কালি)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+      <select id="expServiceId" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500">
+        <option value="">সাধারণ দোকান খরচ (সকল সেবা)</option>
+      </select>
+      <input id="expTitle" type="text" placeholder="খরচের বিবরণ (যেমন: কাগজ, কালি, আবেদন ফি)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
       <input id="expAmount" type="number" placeholder="টাকার পরিমাণ (৳)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
       <button id="saveExpenseBtn" type="button" class="w-full py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm">খরচ সেভ করুন</button>
     </div>
@@ -933,7 +1051,7 @@
     </button>
   </div>
 
-  <!-- Fixed 5-Button Bottom Navigation Bar (Visible on ALL Pages & Devices) -->
+  <!-- Fixed 5-Button Bottom Navigation Bar -->
   <nav class="fixed bottom-0 left-0 right-0 z-20 glass border-t border-slate-200/70 dark:border-white/10 px-2 py-1.5 grid grid-cols-5 gap-1">
     <button type="button" data-nav="dashboard" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold">
       <i class="fa-solid fa-chart-pie text-sm"></i><span>ড্যাশবোর্ড</span>
@@ -956,7 +1074,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'mf_enterprise_clean_v7';
+      const STORAGE_KEY = 'mf_enterprise_clean_v8';
       const DEFAULT_SUPABASE_URL = 'https://txiviipavebsqrdsrvfv.supabase.co';
       const DEFAULT_SUPABASE_KEY = 'sb_publishable_FIWXDNMuL1Mkuv_vICpuYQ_Yw1tTS9Z';
       const WORK_STATUSES = ['পেন্ডিং', 'হাতে আছে', 'জমা দিয়েছি', 'রিজেক্ট', 'সম্পন্ন', 'ডেলিভারড'];
@@ -990,28 +1108,28 @@
       );
 
       const DEFAULT_SERVICES = [
-        { id: 's1', name: 'এনআইডি অনলাইন কপি', price: 150, icon: 'fa-id-card', color: 'bg-blue-500/15 text-blue-600', watermark: '' },
-        { id: 's2', name: 'এনআইডি সংশোধন', price: 300, icon: 'fa-user-pen', color: 'bg-indigo-500/15 text-indigo-600', watermark: '' },
-        { id: 's3', name: 'জন্ম নিবন্ধন আবেদন', price: 150, icon: 'fa-file-signature', color: 'bg-emerald-500/15 text-emerald-600', watermark: '' },
-        { id: 's4', name: 'ই-পাসপোর্ট আবেদন', price: 200, icon: 'fa-passport', color: 'bg-purple-500/15 text-purple-600', watermark: '' },
-        { id: 's5', name: 'ইউনিয়ন পরিষদ সনদ', price: 100, icon: 'fa-landmark', color: 'bg-amber-500/15 text-amber-600', watermark: '' },
-        { id: 's6', name: 'বিকাশ সার্ভিস চার্জ', price: 20, icon: 'fa-wallet', color: 'bg-pink-500/15 text-pink-600', watermark: '' },
-        { id: 's7', name: 'চাকরি/ভর্তি আবেদন', price: 80, icon: 'fa-laptop-file', color: 'bg-cyan-500/15 text-cyan-600', watermark: '' },
-        { id: 's8', name: 'ফটোকপি / প্রিন্ট', price: 5, icon: 'fa-print', color: 'bg-slate-500/15 text-slate-600', watermark: '' },
-        { id: 's9', name: 'কালার প্রিন্ট', price: 15, icon: 'fa-palette', color: 'bg-rose-500/15 text-rose-600', watermark: '' },
-        { id: 's10', name: 'স্টেশনারি সামগ্রী', price: 50, icon: 'fa-pen-ruler', color: 'bg-teal-500/15 text-teal-600', watermark: '' }
+        { id: 's1', name: 'এনআইডি অনলাইন কপি', price: 0, icon: 'fa-id-card', color: 'bg-blue-500/15 text-blue-600', watermark: '' },
+        { id: 's2', name: 'এনআইডি সংশোধন', price: 0, icon: 'fa-user-pen', color: 'bg-indigo-500/15 text-indigo-600', watermark: '' },
+        { id: 's3', name: 'জন্ম নিবন্ধন আবেদন', price: 0, icon: 'fa-file-signature', color: 'bg-emerald-500/15 text-emerald-600', watermark: '' },
+        { id: 's4', name: 'ই-পাসপোর্ট আবেদন', price: 0, icon: 'fa-passport', color: 'bg-purple-500/15 text-purple-600', watermark: '' },
+        { id: 's5', name: 'ইউনিয়ন পরিষদ সনদ', price: 0, icon: 'fa-landmark', color: 'bg-amber-500/15 text-amber-600', watermark: '' },
+        { id: 's6', name: 'বিকাশ সার্ভিস চার্জ', price: 0, icon: 'fa-wallet', color: 'bg-pink-500/15 text-pink-600', watermark: '' },
+        { id: 's7', name: 'চাকরি/ভর্তি আবেদন', price: 0, icon: 'fa-laptop-file', color: 'bg-cyan-500/15 text-cyan-600', watermark: '' },
+        { id: 's8', name: 'ফটোকপি / প্রিন্ট', price: 0, icon: 'fa-print', color: 'bg-slate-500/15 text-slate-600', watermark: '' },
+        { id: 's9', name: 'কালার প্রিন্ট', price: 0, icon: 'fa-palette', color: 'bg-rose-500/15 text-rose-600', watermark: '' },
+        { id: 's10', name: 'স্টেশনারি সামগ্রী', price: 0, icon: 'fa-pen-ruler', color: 'bg-teal-500/15 text-teal-600', watermark: '' }
       ];
 
       const VIEW_META = {
         dashboard: { title: 'ড্যাশবোর্ড', subtitle: 'MF ENTERPRISE — হিসাব-নিকাশ ও সার্বিক চিত্র' },
-        pos: { title: 'নতুন বিল (POS)', subtitle: 'সেবা নির্বাচন করুন বা নতুন বিল তৈরি করুন' },
-        'service-detail': { title: 'সেবার বিস্তারিত', subtitle: 'এই সেবার সকল কাজ ও স্ট্যাটাস' },
+        pos: { title: 'নতুন বিল (POS)', subtitle: 'সেবা নির্বাচন করুন বা ম্যানুয়াল রেটে বিল তৈরি করুন' },
+        'service-detail': { title: 'সেবার বিস্তারিত', subtitle: 'এই সেবার আয়, ব্যয়, লাভ-ক্ষতি ও কাজসমূহ' },
         jobs: { title: 'কাজের তালিকা', subtitle: 'পেন্ডিং, হাতে আছে, জমা দিয়েছি, রিজেক্ট ও সম্পন্ন' },
         customers: { title: 'গ্রাহক তালিকা', subtitle: 'একই গ্রাহকের একাধিক কাজ ধারাবাহিকভাবে দেখুন' },
         finance: { title: 'খরচ ও লাভ-ক্ষতি', subtitle: 'মোট বিক্রি, খরচ ও নিট লাভ/ক্ষতি হিসাব' },
-        staff: { title: 'স্টাফ ও হাজিরা', subtitle: 'চেক-ইন/আউট ও স্টাফ ডিরেক্টরি' },
+        staff: { title: 'স্টাফ ও হাজিরা', subtitle: 'চেক-ইন/আউট, ছুটির আবেদন ও স্টাফ ডিরেক্টরি' },
         messaging: { title: 'মেসেজিং', subtitle: 'মালিক ও স্টাফের অভ্যন্তরীণ যোগাযোগ' },
-        settings: { title: 'মালিক প্যানেল / সেটিংস', subtitle: 'হিরো জলচাপ লোগো, Bangla QR, ক্লাউড ও লগ' }
+        settings: { title: 'মালিক প্যানেল / সেটিংস', subtitle: 'হিরো জলচাপ লোগো, Bangla QR, HR ও লগ' }
       };
 
       let navHistory = [];
@@ -1020,6 +1138,7 @@
       let loginSelectedRole = 'owner';
       let pendingChatImage = '';
       let pendingStaffPhoto = '';
+      let pendingJobDocs = [];
       let mediaRecorder = null;
       let audioChunks = [];
       let voiceTimerInterval = null;
@@ -1032,6 +1151,7 @@
         themeMode: 'auto',
         hideFigures: false,
         dashRange: 'month',
+        serviceDetailRange: 'month',
         currentView: 'dashboard',
         selectedServiceId: 's1',
         serviceStatusFilter: 'সব',
@@ -1047,6 +1167,7 @@
         expenses: [],
         staff: [],
         attendance: [],
+        leaveApplications: [],
         messages: [],
         logs: []
       };
@@ -1054,24 +1175,23 @@
       function seedDefaults() {
         const now = Date.now();
         state.jobs = [
-          { id: 'j1', billNo: 'MF-1001', serviceId: 's2', serviceName: 'এনআইডি সংশোধন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 300, paidAmount: 0, paymentMethod: 'ক্যাশ', paymentStatus: 'বাকি', status: 'পেন্ডিং', note: 'নামের বানান সংশোধন', createdAt: new Date(now - 5 * 86400000).toISOString() },
-          { id: 'j2', billNo: 'MF-1002', serviceId: 's3', serviceName: 'জন্ম নিবন্ধন আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 150, paidAmount: 150, paymentMethod: 'বিকাশ', paymentStatus: 'পরিশোধিত', status: 'জমা দিয়েছি', note: 'ইউনিয়ন পরিষদে জমা', createdAt: new Date(now - 3 * 86400000).toISOString() },
-          { id: 'j3', billNo: 'MF-1003', serviceId: 's4', serviceName: 'ই-পাসপোর্ট আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 200, paidAmount: 200, paymentMethod: 'Bangla QR', paymentStatus: 'পরিশোধিত', status: 'সম্পন্ন', note: 'ফর্ম প্রিন্ট রেডি', createdAt: new Date(now - 1 * 86400000).toISOString() },
-          { id: 'j4', billNo: 'MF-1004', serviceId: 's1', serviceName: 'এনআইডি অনলাইন কপি', customer: 'সুমাইয়া আক্তার', phone: '01812-334455', qty: 2, amount: 300, paidAmount: 300, paymentMethod: 'নগদ', paymentStatus: 'পরিশোধিত', status: 'ডেলিভারড', note: '', createdAt: new Date(now).toISOString() },
-          { id: 'j5', billNo: 'MF-1005', serviceId: 's5', serviceName: 'ইউনিয়ন পরিষদ সনদ', customer: 'জাহিদুল ইসলাম', phone: '01722-556677', qty: 1, amount: 100, paidAmount: 100, paymentMethod: 'ক্যাশ', paymentStatus: 'পরিশোধিত', status: 'রিজেক্ট', note: 'কাগজপত্র অস্পষ্ট', createdAt: new Date(now - 4 * 86400000).toISOString() },
-          { id: 'j6', billNo: 'MF-1006', serviceId: 's7', serviceName: 'চাকরি/ভর্তি আবেদন', customer: 'মেহেদী হাসান', phone: '01777-445533', qty: 2, amount: 160, paidAmount: 60, paymentMethod: 'ব্যাংক', paymentStatus: 'বাকি', status: 'হাতে আছে', note: '', createdAt: new Date(now).toISOString() }
+          { id: 'j1', billNo: 'MF-1001', serviceId: 's2', serviceName: 'এনআইডি সংশোধন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 300, paidAmount: 0, paymentMethod: 'ক্যাশ', paymentStatus: 'বাকি', status: 'পেন্ডিং', note: 'নামের বানান সংশোধন', attachments: [], createdAt: new Date(now - 5 * 86400000).toISOString() },
+          { id: 'j2', billNo: 'MF-1002', serviceId: 's3', serviceName: 'জন্ম নিবন্ধন আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 150, paidAmount: 150, paymentMethod: 'বিকাশ', paymentStatus: 'পরিশোধিত', status: 'জমা দিয়েছি', note: 'ইউনিয়ন পরিষদে জমা', attachments: [], createdAt: new Date(now - 3 * 86400000).toISOString() },
+          { id: 'j3', billNo: 'MF-1003', serviceId: 's4', serviceName: 'ই-পাসপোর্ট আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 200, paidAmount: 200, paymentMethod: 'Bangla QR', paymentStatus: 'পরিশোধিত', status: 'সম্পন্ন', note: 'ফর্ম প্রিন্ট রেডি', attachments: [], createdAt: new Date(now - 1 * 86400000).toISOString() },
+          { id: 'j4', billNo: 'MF-1004', serviceId: 's1', serviceName: 'এনআইডি অনলাইন কপি', customer: 'সুমাইয়া আক্তার', phone: '01812-334455', qty: 2, amount: 300, paidAmount: 300, paymentMethod: 'নগদ', paymentStatus: 'পরিশোধিত', status: 'ডেলিভারড', note: '', attachments: [], createdAt: new Date(now).toISOString() }
         ];
         state.expenses = [
-          { id: 'e1', title: 'A4 কাগজ ও প্রিন্টার কালি', amount: 350, createdAt: new Date(now - 2 * 86400000).toISOString() },
-          { id: 'e2', title: 'দোকান বিদ্যুৎ বিল', amount: 200, createdAt: new Date(now).toISOString() }
+          { id: 'e1', serviceId: '', title: 'A4 কাগজ ও প্রিন্টার কালি', amount: 350, createdAt: new Date(now - 2 * 86400000).toISOString() },
+          { id: 'e2', serviceId: 's2', title: 'এনআইডি সংশোধন অনলাইন ফি', amount: 100, createdAt: new Date(now).toISOString() }
         ];
         state.staff = [
-          { id: 'st1', name: 'মোঃ আরিফ হোসেন', phone: '01712-345678', role: 'কম্পিউটার অপারেটর', pin: '1234' },
-          { id: 'st2', name: 'নাজমুল ইসলাম', phone: '01819-876543', role: 'অনলাইন সার্ভিস অ্যাসিস্ট্যান্ট', pin: '1234' }
+          { id: 'st1', name: 'মোঃ আরিফ হোসেন', phone: '01712-345678', role: 'কম্পিউটার অপারেটর', pin: '1234', leaves: 0, overtimeHours: 0, bonus: 0 },
+          { id: 'st2', name: 'নাজমুল ইসলাম', phone: '01819-876543', role: 'অনলাইন সার্ভিস অ্যাসিস্ট্যান্ট', pin: '1234', leaves: 0, overtimeHours: 0, bonus: 0 }
         ];
         state.attendance = [
           { id: 'a1', name: 'মোঃ আরিফ হোসেন', type: 'চেক-ইন', time: new Date(now - 3 * 3600000).toLocaleString('bn-BD') }
         ];
+        state.leaveApplications = [];
         state.messages = [
           { id: 'm1', threadId: 'group', senderId: 'owner', sender: 'মালিক (মোঃ ফারুক)', type: 'text', text: 'সবাইকে শুভ সকাল! আজকের পেন্ডিং ফাইলগুলো আগে শেষ করবেন।', time: '09:30 AM', read: false }
         ];
@@ -1093,6 +1213,12 @@
         }
         if (!Array.isArray(state.services) || state.services.length === 0) {
           state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+        }
+        if (!Array.isArray(state.leaveApplications)) {
+          state.leaveApplications = [];
+        }
+        if (!state.serviceDetailRange) {
+          state.serviceDetailRange = 'month';
         }
       }
 
@@ -1158,6 +1284,7 @@
             const wasLoggedIn = state.isLoggedIn;
             const currentRole = state.role;
             state = Object.assign({}, state, rows[0].data);
+            if (!Array.isArray(state.leaveApplications)) state.leaveApplications = [];
             state.supabaseUrl = state.supabaseUrl || DEFAULT_SUPABASE_URL;
             state.supabaseKey = state.supabaseKey || DEFAULT_SUPABASE_KEY;
             state.isLoggedIn = wasLoggedIn;
@@ -1234,6 +1361,71 @@
           img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
+      }
+
+      // Auto-resize JPEG/PNG images to <= 600KB for document attachments
+      function compressImageToTargetKB(file, maxKB, callback) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            let maxW = 1400;
+            let quality = 0.85;
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            let dataUrl = '';
+
+            function attempt() {
+              const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+              const sizeKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+              if (sizeKB > maxKB && (quality > 0.3 || maxW > 600)) {
+                if (quality > 0.4) quality -= 0.15;
+                else maxW = Math.round(maxW * 0.8);
+                attempt();
+              } else {
+                callback(dataUrl, sizeKB);
+              }
+            }
+            attempt();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderPendingDocsPreview() {
+        const wrap = document.getElementById('njDocsPreview');
+        if (!wrap) return;
+        wrap.innerHTML = pendingJobDocs.map(function (doc, idx) {
+          const isPdf = doc.type === 'pdf';
+          const thumb = isPdf
+            ? '<div class="w-14 h-14 rounded-xl bg-rose-500/15 text-rose-600 flex flex-col items-center justify-center"><i class="fa-solid fa-file-pdf text-lg"></i><span class="text-[8px] font-bold">PDF</span></div>'
+            : '<img src="' + doc.dataUrl + '" alt="" class="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-white/10" />';
+          return '<div class="relative group cursor-pointer" data-preview-pending-doc="' + idx + '">' +
+            thumb +
+            '<span class="block text-[9px] text-center text-slate-500 truncate w-14 mt-0.5">' + toBn(doc.sizeKB || 0) + ' KB</span>' +
+            '<button type="button" data-remove-pending-doc="' + idx + '" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] flex items-center justify-center shadow"><i class="fa-solid fa-xmark"></i></button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function openDocViewer(name, type, dataUrl) {
+        document.getElementById('docViewerTitle').innerHTML = '<i class="fa-solid ' + (type === 'pdf' ? 'fa-file-pdf text-rose-500' : 'fa-image text-mfBlue') + '"></i> ' + esc(name || 'ডকুমেন্ট প্রিভিউ');
+        const dl = document.getElementById('docViewerDownload');
+        dl.href = dataUrl;
+        dl.download = name || (type === 'pdf' ? 'document.pdf' : 'document.jpg');
+        const body = document.getElementById('docViewerBody');
+        if (type === 'pdf') {
+          body.innerHTML = '<iframe src="' + dataUrl + '" class="w-full h-[65vh] rounded-xl bg-white" title="PDF Preview"></iframe>';
+        } else {
+          body.innerHTML = '<img src="' + dataUrl + '" alt="' + esc(name || '') + '" class="max-w-full max-h-[65vh] rounded-xl object-contain" />';
+        }
+        openModal('docViewerModal');
       }
 
       function showToast(msg, type) {
@@ -1519,17 +1711,16 @@
       function renderPos() {
         document.getElementById('posServiceGrid').innerHTML = state.services.map(function (srv) {
           const count = state.jobs.filter(function (j) { return j.serviceId === srv.id; }).length;
-          return '<div data-open-service="' + esc(srv.id) + '" class="service-card relative overflow-hidden glass rounded-3xl p-4 ios-shadow cursor-pointer flex flex-col justify-between gap-3 hover:-translate-y-0.5 transition-all">' +
+          return '<div data-open-service="' + esc(srv.id) + '" class="service-card relative overflow-hidden glass rounded-3xl p-4 ios-shadow cursor-pointer flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-all">' +
             '<img src="' + getServiceWatermarkSrc(srv) + '" alt="" class="service-watermark" />' +
             '<div class="flex items-start justify-between relative z-10">' +
               '<span class="w-10 h-10 rounded-2xl flex items-center justify-center ' + srv.color + '"><i class="fa-solid ' + srv.icon + '"></i></span>' +
-              '<button type="button" data-quick-bill="' + esc(srv.id) + '" class="w-7 h-7 rounded-full bg-mfBlue text-white text-xs flex items-center justify-center shadow" title="নতুন বিল"><i class="fa-solid fa-plus"></i></button>' +
+              '<button type="button" data-quick-bill="' + esc(srv.id) + '" class="w-8 h-8 rounded-full bg-mfBlue text-white text-xs flex items-center justify-center shadow" title="নতুন বিল"><i class="fa-solid fa-plus"></i></button>' +
             '</div>' +
             '<div class="relative z-10">' +
               '<h4 class="font-bold text-xs sm:text-sm leading-snug">' + esc(srv.name) + '</h4>' +
-              '<div class="flex items-center justify-between mt-1">' +
-                '<span class="text-xs font-bold text-mfBlue">' + formatMoney(srv.price) + '</span>' +
-                '<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-white/10 font-semibold">' + toBn(count) + 'টি</span>' +
+              '<div class="flex items-center justify-between mt-1.5">' +
+                '<span class="text-[10px] px-2.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/15 font-bold">' + toBn(count) + 'টি কাজ</span>' +
               '</div></div></div>';
         }).join('');
       }
@@ -1541,6 +1732,9 @@
         const paid = getJobPaid(j);
         const due = Math.max(0, Number(j.amount || 0) - paid);
         const dAgo = daysAgo(j.createdAt);
+        const editBtn = state.role === 'owner'
+          ? '<button type="button" data-edit-job="' + esc(j.id) + '" class="w-7 h-7 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 flex items-center justify-center text-xs" title="অর্ডার এডিট (মালিক)"><i class="fa-solid fa-pen"></i></button>'
+          : '';
         const delBtn = state.role === 'owner'
           ? '<button type="button" data-delete-job="' + esc(j.id) + '" class="w-7 h-7 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 flex items-center justify-center text-xs" title="ডিলেট"><i class="fa-solid fa-trash"></i></button>'
           : '';
@@ -1551,13 +1745,23 @@
               '<button type="button" data-assign-job="' + esc(j.id) + '" class="px-2 py-0.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-300 font-bold shrink-0">' + (j.assignedTo ? 'এডিট' : 'সেট') + '</button>' +
             '</div>'
           : '';
+
+        const docsHtml = (Array.isArray(j.attachments) && j.attachments.length > 0)
+          ? '<div class="flex flex-wrap gap-1.5 pt-1">' + j.attachments.map(function (doc, idx) {
+              return '<button type="button" data-view-job-doc="' + esc(j.id) + '" data-doc-idx="' + idx + '" class="px-2 py-1 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-mfBlue/15 text-[10px] font-bold flex items-center gap-1 transition-colors">' +
+                '<i class="fa-solid ' + (doc.type === 'pdf' ? 'fa-file-pdf text-rose-500' : 'fa-image text-mfBlue') + '"></i>' +
+                '<span class="truncate max-w-[90px]">' + esc(doc.name || 'ডকুমেন্ট') + '</span>' +
+              '</button>';
+            }).join('') + '</div>'
+          : '';
+
         return '<div class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-2.5">' +
           '<div class="flex items-start justify-between gap-2">' +
             '<div class="min-w-0">' +
               '<button type="button" data-customer-timeline="' + esc(j.customer) + '" class="font-bold text-sm text-mfBlue hover:underline truncate block text-left">' + esc(j.customer) + '</button>' +
               '<p class="text-[11px] text-slate-500">' + esc(toBn(j.phone)) + ' • ' + esc(toBn(j.billNo)) + '</p>' +
             '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0">' + receiptBtn + delBtn + '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' + editBtn + receiptBtn + delBtn + '</div>' +
           '</div>' +
           '<div class="flex items-center justify-between text-xs">' +
             '<span class="font-semibold truncate">' + esc(j.serviceName) + '</span>' +
@@ -1568,6 +1772,7 @@
             '<div><span class="text-slate-500 block">দিলো</span><strong class="text-xs text-emerald-600">' + formatMoney(paid) + '</strong></div>' +
             '<div><span class="text-slate-500 block">বকেয়া</span><strong class="text-xs ' + (due > 0 ? 'text-rose-500' : 'text-emerald-600') + '">' + formatMoney(due) + '</strong></div>' +
           '</div>' +
+          docsHtml +
           assignRow +
           '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-white/10">' +
             '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (due === 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300') + '">' + (due === 0 ? 'পরিশোধিত' : 'বাকি') + (dAgo > 0 ? ' • ' + toBn(dAgo) + ' দিন' : ' • আজ') + '</span>' +
@@ -1679,11 +1884,30 @@
       function renderServiceDetail() {
         const srv = state.services.find(function (s) { return s.id === state.selectedServiceId; }) || state.services[0];
         const allSrvJobs = state.jobs.filter(function (j) { return j.serviceId === srv.id; });
+        const rangedJobs = allSrvJobs.filter(function (j) { return isInRange(j.createdAt, state.serviceDetailRange); });
+        const rangedExps = state.expenses.filter(function (e) { return e.serviceId === srv.id && isInRange(e.createdAt, state.serviceDetailRange); });
+
+        const srvIncome = rangedJobs.reduce(function (s, j) { return s + getJobPaid(j); }, 0);
+        const srvExpense = rangedExps.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+        const srvProfit = srvIncome - srvExpense;
+
         document.getElementById('serviceDetailHero').innerHTML =
-          '<img src="' + getServiceWatermarkSrc(srv) + '" alt="" class="service-watermark" style="width:110px;height:110px;right:8px;bottom:-10px;" />' +
+          '<img src="' + getServiceWatermarkSrc(srv) + '" alt="" class="service-watermark" style="width:120px;height:120px;right:10px;bottom:-6px;" />' +
           '<div class="flex items-center gap-3 relative z-10">' +
             '<span class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ' + srv.color + '"><i class="fa-solid ' + srv.icon + '"></i></span>' +
-            '<div><h3 class="font-bold text-lg">' + esc(srv.name) + '</h3><p class="text-xs text-slate-500">একক মূল্য: ' + formatMoney(srv.price) + ' • মোট কাজ: ' + toBn(allSrvJobs.length) + 'টি</p></div></div>';
+            '<div><h3 class="font-bold text-lg">' + esc(srv.name) + '</h3><p class="text-xs text-slate-500">মোট কাজ: ' + toBn(allSrvJobs.length) + 'টি • ম্যানুয়াল রেট সিস্টেম</p></div></div>';
+
+        document.querySelectorAll('.sd-range-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-sd-range') === state.serviceDetailRange;
+          btn.className = 'sd-range-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all ' + (active ? 'bg-mfBlue text-white shadow' : 'text-slate-600 dark:text-slate-300');
+        });
+
+        document.getElementById('serviceDetailStats').innerHTML =
+          '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">কাজের সংখ্যা</p><p class="text-lg font-bold mt-0.5 text-mfBlue">' + toBn(rangedJobs.length) + 'টি</p></div>' +
+          '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">মোট আয় (জমা)</p><p class="text-lg font-bold mt-0.5 text-emerald-600">' + formatMoney(srvIncome) + '</p></div>' +
+          '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">মোট ব্যয়</p><p class="text-lg font-bold mt-0.5 text-rose-600">' + formatMoney(srvExpense) + '</p></div>' +
+          '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">' + (srvProfit >= 0 ? 'লাভ' : 'ক্ষতি') + '</p><p class="text-lg font-bold mt-0.5 ' + (srvProfit >= 0 ? 'text-emerald-600' : 'text-rose-600') + '">' + formatMoney(srvProfit) + '</p></div>';
+
         const tabs = ['সব'].concat(WORK_STATUSES);
         document.getElementById('serviceDetailTabs').innerHTML = tabs.map(function (t) {
           const active = state.serviceStatusFilter === t;
@@ -1743,8 +1967,9 @@
           return '<div class="glass rounded-3xl p-4 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">' + c.label + '</p><p class="text-xl font-bold mt-1 ' + c.cls + '">' + c.val + '</p></div>';
         }).join('');
         document.getElementById('expensesList').innerHTML = state.expenses.map(function (e) {
+          const srv = e.serviceId ? state.services.find(function (s) { return s.id === e.serviceId; }) : null;
           const del = state.role === 'owner' ? '<button type="button" data-delete-expense="' + esc(e.id) + '" class="w-7 h-7 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>' : '';
-          return '<div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100/70 dark:bg-white/5"><div><p class="font-bold text-xs">' + esc(e.title) + '</p><p class="text-[10px] text-slate-500">' + new Date(e.createdAt).toLocaleDateString('bn-BD') + '</p></div><div class="flex items-center gap-2"><span class="font-bold text-xs text-rose-600">' + formatMoney(e.amount) + '</span>' + del + '</div></div>';
+          return '<div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100/70 dark:bg-white/5"><div><p class="font-bold text-xs">' + esc(e.title) + (srv ? ' <span class="text-[10px] text-mfBlue font-semibold">(' + esc(srv.name) + ')</span>' : '') + '</p><p class="text-[10px] text-slate-500">' + new Date(e.createdAt).toLocaleDateString('bn-BD') + '</p></div><div class="flex items-center gap-2"><span class="font-bold text-xs text-rose-600">' + formatMoney(e.amount) + '</span>' + del + '</div></div>';
         }).join('') || '<p class="text-xs text-slate-400 text-center py-4">কোনো খরচ নেই</p>';
       }
 
@@ -1752,6 +1977,19 @@
         document.getElementById('attendanceList').innerHTML = state.attendance.map(function (a) {
           return '<div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-100/70 dark:bg-white/5 text-xs"><span class="font-bold">' + esc(a.name) + '</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + (a.type === 'চেক-ইন' ? 'bg-emerald-500/15 text-emerald-700' : 'bg-orange-500/15 text-orange-700') + '">' + esc(a.type) + ' • ' + esc(a.time) + '</span></div>';
         }).join('') || '<p class="text-xs text-slate-400 text-center py-3">কোনো হাজিরা নেই</p>';
+
+        const myLeavesList = document.getElementById('myLeaveAppsList');
+        if (myLeavesList) {
+          const apps = state.leaveApplications.filter(function (l) {
+            return state.role === 'owner' || l.staffId === getCurrentActorId();
+          });
+          myLeavesList.innerHTML = apps.map(function (l) {
+            const stCls = l.status === 'অনুমোদিত' ? 'bg-emerald-500/15 text-emerald-700' : l.status === 'বাতিল' ? 'bg-rose-500/15 text-rose-700' : 'bg-amber-500/15 text-amber-700';
+            return '<div class="p-2.5 rounded-2xl bg-slate-100/70 dark:bg-white/5 text-xs flex flex-col gap-1">' +
+              '<div class="flex items-center justify-between gap-2"><strong class="truncate">' + esc(l.subject) + '</strong><span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ' + stCls + '">' + esc(l.status) + '</span></div>' +
+              '<p class="text-[10px] text-slate-500">' + esc(l.fromDate) + ' হতে ' + esc(l.toDate) + ' • ' + esc(l.reason) + '</p></div>';
+          }).join('') || '<p class="text-[11px] text-slate-400 text-center py-2">কোনো ছুটির আবেদন নেই</p>';
+        }
 
         document.getElementById('staffList').innerHTML = state.staff.map(function (st) {
           const actions = state.role === 'owner'
@@ -1769,7 +2007,7 @@
         document.getElementById('sbKeyInput').value = state.supabaseKey || '';
         document.getElementById('serviceWatermarkGrid').innerHTML = state.services.map(function (srv) {
           return '<div class="p-3 rounded-2xl bg-slate-100/70 dark:bg-white/5 flex flex-col gap-2">' +
-            '<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><img src="' + getServiceWatermarkSrc(srv) + '" alt="" class="w-8 h-8 rounded-lg object-contain bg-white/80 p-0.5 shrink-0" /><div class="min-w-0"><p class="text-xs font-bold truncate">' + esc(srv.name) + '</p><p class="text-[10px] text-mfBlue font-semibold">' + formatMoney(srv.price) + '</p></div></div>' +
+            '<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><img src="' + getServiceWatermarkSrc(srv) + '" alt="" class="w-9 h-9 rounded-lg object-contain bg-white/90 p-0.5 shrink-0" /><div class="min-w-0"><p class="text-xs font-bold truncate">' + esc(srv.name) + '</p></div></div>' +
             '<label class="cursor-pointer px-2.5 py-1 rounded-xl bg-mfBlue text-white text-[10px] font-bold shrink-0">আপলোড<input type="file" accept="image/*" data-service-wm-input="' + esc(srv.id) + '" class="hidden" /></label></div>' +
             '<div class="flex items-center gap-1.5 pt-1 border-t border-slate-200/60 dark:border-white/10">' +
               '<button type="button" data-edit-service="' + esc(srv.id) + '" class="flex-1 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 text-[10px] font-bold">এডিট</button>' +
@@ -1782,17 +2020,29 @@
             const leaves = Number(st.leaves || 0), otHours = Number(st.overtimeHours || 0), bonus = Number(st.bonus || 0);
             const attCount = state.attendance.filter(function (a) { return a.name === st.name && a.type === 'চেক-ইন'; }).length;
             return '<div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/5 flex flex-col gap-2.5">' +
-              '<div class="flex items-center justify-between"><div><p class="font-bold text-xs">' + esc(st.name) + '</p><p class="text-[10px] text-slate-500">' + esc(st.role || 'স্টাফ') + ' • হাজিরা: ' + toBn(attCount) + ' দিন</p></div>' +
-              '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-600">বোনাস: ' + formatMoney(bonus) + '</span></div>' +
+              '<div class="flex items-center justify-between gap-2"><div><p class="font-bold text-xs">' + esc(st.name) + '</p><p class="text-[10px] text-slate-500">' + esc(st.role || 'স্টাফ') + ' • হাজিরা: ' + toBn(attCount) + ' দিন</p></div>' +
+              '<button type="button" data-edit-hr="' + esc(st.id) + '" class="px-2.5 py-1 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-600 dark:text-purple-300 text-[10px] font-bold flex items-center gap-1"><i class="fa-solid fa-pen"></i> এডিট</button></div>' +
               '<div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">' +
                 '<div class="p-1.5 rounded-xl bg-white/70 dark:bg-slate-800/70"><p class="text-slate-500">ছুটি</p><p class="font-bold text-xs">' + toBn(leaves) + ' দিন</p></div>' +
                 '<div class="p-1.5 rounded-xl bg-white/70 dark:bg-slate-800/70"><p class="text-slate-500">ওভারটাইম</p><p class="font-bold text-xs">' + toBn(otHours) + ' ঘ.</p></div>' +
                 '<div class="p-1.5 rounded-xl bg-white/70 dark:bg-slate-800/70"><p class="text-slate-500">হাদিয়া/বোনাস</p><p class="font-bold text-xs">' + formatMoney(bonus) + '</p></div></div>' +
               '<div class="grid grid-cols-3 gap-1.5">' +
-                '<button type="button" data-hr-leave="' + esc(st.id) + '" class="py-1.5 rounded-xl bg-amber-500/15 text-amber-700 text-[10px] font-bold">+ ছুটি</button>' +
-                '<button type="button" data-hr-ot="' + esc(st.id) + '" class="py-1.5 rounded-xl bg-sky-500/15 text-sky-700 text-[10px] font-bold">+ ওভারটাইম</button>' +
-                '<button type="button" data-hr-bonus="' + esc(st.id) + '" class="py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 text-[10px] font-bold">+ বোনাস</button></div></div>';
+                '<div class="flex gap-1"><button type="button" data-hr-leave-dec="' + esc(st.id) + '" class="flex-1 py-1.5 rounded-xl bg-amber-500/15 text-amber-700 text-[10px] font-bold">-১</button><button type="button" data-hr-leave="' + esc(st.id) + '" class="flex-1 py-1.5 rounded-xl bg-amber-500/15 text-amber-700 text-[10px] font-bold">+১</button></div>' +
+                '<div class="flex gap-1"><button type="button" data-hr-ot-dec="' + esc(st.id) + '" class="flex-1 py-1.5 rounded-xl bg-sky-500/15 text-sky-700 text-[10px] font-bold">-১</button><button type="button" data-hr-ot="' + esc(st.id) + '" class="flex-1 py-1.5 rounded-xl bg-sky-500/15 text-sky-700 text-[10px] font-bold">+১</button></div>' +
+                '<div class="flex gap-1"><button type="button" data-hr-bonus-dec="' + esc(st.id) + '" class="flex-1 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 text-[10px] font-bold">-৫০০</button><button type="button" data-hr-bonus="' + esc(st.id) + '" class="flex-1 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 text-[10px] font-bold">+৫০০</button></div></div></div>';
           }).join('') || '<p class="text-xs text-slate-400">কোনো স্টাফ নেই</p>';
+        }
+
+        const ownerLeaveList = document.getElementById('ownerLeaveAppsList');
+        if (ownerLeaveList) {
+          ownerLeaveList.innerHTML = state.leaveApplications.map(function (l) {
+            const stCls = l.status === 'অনুমোদিত' ? 'bg-emerald-500/15 text-emerald-700' : l.status === 'বাতিল' ? 'bg-rose-500/15 text-rose-700' : 'bg-amber-500/15 text-amber-700';
+            return '<div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/5 flex flex-col gap-2">' +
+              '<div class="flex items-start justify-between gap-2"><div><p class="font-bold text-xs">' + esc(l.staffName) + ' — ' + esc(l.subject) + '</p><p class="text-[10px] text-slate-500">' + esc(l.fromDate) + ' হতে ' + esc(l.toDate) + ' • আবেদন: ' + esc(l.createdAt) + '</p></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ' + stCls + '">' + esc(l.status) + '</span></div>' +
+              '<p class="text-xs text-slate-600 dark:text-slate-300 bg-white/60 dark:bg-slate-800/60 p-2 rounded-xl">' + esc(l.reason) + '</p>' +
+              '<div class="flex gap-2"><button type="button" data-leave-action="approve" data-leave-id="' + esc(l.id) + '" class="flex-1 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold">অনুমোদন</button>' +
+              '<button type="button" data-leave-action="reject" data-leave-id="' + esc(l.id) + '" class="flex-1 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 text-[11px] font-bold">বাতিল</button></div></div>';
+          }).join('') || '<p class="text-xs text-slate-400 text-center py-4">কোনো ছুটির আবেদন জমা পড়েনি</p>';
         }
 
         document.getElementById('activityLogsList').innerHTML = state.logs.map(function (l) {
@@ -1817,10 +2067,10 @@
         if (dueEl) dueEl.value = formatMoney(Math.max(0, amt - paid));
       }
 
-      function openNewJobModal(defaultServiceId) {
+      function openNewJobModal(defaultServiceId, editJob) {
         const srvSel = document.getElementById('njService');
         srvSel.innerHTML = state.services.map(function (s) {
-          return '<option value="' + esc(s.id) + '"' + (s.id === defaultServiceId ? ' selected' : '') + '>' + esc(s.name) + ' (৳' + toBn(s.price) + ')</option>';
+          return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>';
         }).join('');
         document.getElementById('njStatus').innerHTML = WORK_STATUSES.map(function (st) {
           return '<option value="' + esc(st) + '">' + esc(st) + '</option>';
@@ -1830,14 +2080,48 @@
         const dl = document.getElementById('njCustomerList');
         if (dl) dl.innerHTML = Object.keys(uniqueNames).map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
 
-        const srv = state.services.find(function (s) { return s.id === defaultServiceId; }) || state.services[0];
-        document.getElementById('njAmount').value = srv ? srv.price : 0;
-        document.getElementById('njPaid').value = srv ? srv.price : 0;
-        document.getElementById('njCustomer').value = '';
-        document.getElementById('njPhone').value = '';
-        document.getElementById('njNote').value = '';
+        if (editJob) {
+          document.getElementById('njModalTitle').innerHTML = '<i class="fa-solid fa-pen text-mfBlue"></i> অর্ডার এডিট করুন (' + esc(toBn(editJob.billNo)) + ')';
+          document.getElementById('njEditId').value = editJob.id;
+          srvSel.value = editJob.serviceId || state.services[0].id;
+          document.getElementById('njCustomer').value = editJob.customer || '';
+          document.getElementById('njPhone').value = editJob.phone || '';
+          document.getElementById('njAmount').value = editJob.amount || '';
+          document.getElementById('njPaid').value = getJobPaid(editJob);
+          document.getElementById('njMethod').value = editJob.paymentMethod || 'ক্যাশ';
+          document.getElementById('njStatus').value = editJob.status || 'পেন্ডিং';
+          document.getElementById('njNote').value = editJob.note || '';
+          pendingJobDocs = Array.isArray(editJob.attachments) ? JSON.parse(JSON.stringify(editJob.attachments)) : [];
+          document.getElementById('saveNewJobBtn').textContent = 'পরিবর্তন সেভ করুন';
+        } else {
+          document.getElementById('njModalTitle').innerHTML = '<i class="fa-solid fa-receipt text-mfBlue"></i> নতুন বিল / অর্ডার';
+          document.getElementById('njEditId').value = '';
+          srvSel.value = defaultServiceId || state.services[0].id;
+          document.getElementById('njAmount').value = '';
+          document.getElementById('njPaid').value = '';
+          document.getElementById('njCustomer').value = '';
+          document.getElementById('njPhone').value = '';
+          document.getElementById('njMethod').value = 'ক্যাশ';
+          document.getElementById('njStatus').value = 'পেন্ডিং';
+          document.getElementById('njNote').value = '';
+          pendingJobDocs = [];
+          document.getElementById('saveNewJobBtn').textContent = 'বিল সেভ করুন';
+        }
+        renderPendingDocsPreview();
         updateJobDuePreview();
         openModal('newJobModal');
+      }
+
+      function openExpenseModal(defaultServiceId) {
+        const sel = document.getElementById('expServiceId');
+        if (sel) {
+          sel.innerHTML = '<option value="">সাধারণ দোকান খরচ (সকল সেবা)</option>' + state.services.map(function (s) {
+            return '<option value="' + esc(s.id) + '"' + (s.id === defaultServiceId ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+          }).join('');
+        }
+        document.getElementById('expTitle').value = '';
+        document.getElementById('expAmount').value = '';
+        openModal('expenseModal');
       }
 
       function showWarningPopup() {
@@ -2038,7 +2322,7 @@
           saveState(); showToast('পিন সফলভাবে পরিবর্তন হয়েছে!', 'success');
         });
 
-        // Self PIN change (Staff/Owner panel)
+        // Self PIN change
         onId('saveSelfPinBtn', 'click', function () {
           const cur = (document.getElementById('selfOldPinInput').value || '').trim();
           const nw = (document.getElementById('selfNewPinInput').value || '').trim();
@@ -2056,6 +2340,43 @@
           saveState(); showToast('আপনার পিন সফলভাবে আপডেট হয়েছে!', 'success');
         });
 
+        // Submit Leave Application
+        onId('submitLeaveAppBtn', 'click', function () {
+          const fromDate = (document.getElementById('leaveFromDate').value || '').trim();
+          const toDate = (document.getElementById('leaveToDate').value || '').trim();
+          const subject = (document.getElementById('leaveSubjectInput').value || '').trim();
+          const reason = (document.getElementById('leaveReasonInput').value || '').trim();
+          if (!fromDate || !toDate || !subject || !reason) {
+            showToast('অনুগ্রহ করে তারিখ, বিষয় ও কারণ পূরণ করুন', 'error'); return;
+          }
+          state.leaveApplications.unshift({
+            id: 'lv_' + Date.now(),
+            staffId: getCurrentActorId(),
+            staffName: getCurrentActorName(),
+            fromDate: fromDate, toDate: toDate,
+            subject: subject, reason: reason,
+            status: 'অপেক্ষমাণ',
+            createdAt: new Date().toLocaleDateString('bn-BD')
+          });
+          document.getElementById('leaveSubjectInput').value = '';
+          document.getElementById('leaveReasonInput').value = '';
+          addLog(getCurrentActorName() + ' ছুটির আবেদন করেছেন: ' + subject);
+          saveState(); renderStaff(); showToast('ছুটির আবেদন পাঠানো হয়েছে!', 'success');
+        });
+
+        // Save Manual Edit HR Modal
+        onId('saveEditHrBtn', 'click', function () {
+          if (state.role !== 'owner') return;
+          const sid = document.getElementById('editHrStaffId').value;
+          const st = state.staff.find(function (x) { return x.id === sid; });
+          if (!st) return;
+          st.leaves = Math.max(0, Number(document.getElementById('editHrLeaves').value || 0));
+          st.overtimeHours = Math.max(0, Number(document.getElementById('editHrOt').value || 0));
+          st.bonus = Math.max(0, Number(document.getElementById('editHrBonus').value || 0));
+          addLog(st.name + '-এর ছুটি/ওভারটাইম/বোনাস এডিট করা হয়েছে');
+          saveState(); closeModal('editHrModal'); renderSettings(); showToast('হিসাব সফলভাবে আপডেট হয়েছে!', 'success');
+        });
+
         function doLogout() {
           state.isLoggedIn = false; saveState(); applyLoginVisibility(); toggleSidebar(false); showToast('সফলভাবে লগআউট হয়েছে');
         }
@@ -2071,7 +2392,31 @@
           saveState(); applyTheme();
         });
 
-        // New Job Auto-fill & Save
+        // Document attachment upload (Auto-resize JPEG/PNG to <= 600KB & PDF)
+        onId('njDocInput', 'change', function (e) {
+          const files = Array.from(e.target.files || []);
+          files.forEach(function (file) {
+            if (file.type === 'application/pdf') {
+              const sizeKB = Math.round(file.size / 1024);
+              const reader = new FileReader();
+              reader.onload = function (ev) {
+                pendingJobDocs.push({ name: file.name, type: 'pdf', sizeKB: sizeKB, dataUrl: ev.target.result });
+                renderPendingDocsPreview();
+                showToast('PDF যুক্ত হয়েছে (' + toBn(sizeKB) + ' KB)', 'success');
+              };
+              reader.readAsDataURL(file);
+            } else if (file.type.indexOf('image/') === 0) {
+              compressImageToTargetKB(file, 600, function (dataUrl, sizeKB) {
+                pendingJobDocs.push({ name: file.name, type: 'image', sizeKB: sizeKB, dataUrl: dataUrl });
+                renderPendingDocsPreview();
+                showToast('ছবি অটো-রিসাইজ করে যুক্ত হয়েছে (' + toBn(sizeKB) + ' KB)', 'success');
+              });
+            }
+          });
+          e.target.value = '';
+        });
+
+        // New / Edit Job Auto-fill & Save
         onId('njCustomer', 'input', function (e) {
           const match = state.jobs.find(function (j) { return j.customer === e.target.value.trim(); });
           if (match) document.getElementById('njPhone').value = match.phone;
@@ -2079,6 +2424,7 @@
         onId('njAmount', 'input', updateJobDuePreview);
         onId('njPaid', 'input', updateJobDuePreview);
         onId('saveNewJobBtn', 'click', function () {
+          const editId = (document.getElementById('njEditId').value || '').trim();
           const srvId = document.getElementById('njService').value;
           const srv = state.services.find(function (s) { return s.id === srvId; }) || state.services[0];
           const customer = document.getElementById('njCustomer').value.trim();
@@ -2089,28 +2435,54 @@
           const status = document.getElementById('njStatus').value;
           const note = document.getElementById('njNote').value.trim();
           if (!customer) { showToast('গ্রাহকের নাম লিখুন!', 'error'); return; }
-          const newJob = {
-            id: 'j_' + Date.now(),
-            billNo: 'MF-' + (1001 + state.jobs.length),
-            serviceId: srv ? srv.id : 's1',
-            serviceName: srv ? srv.name : 'সেবা',
-            customer: customer, phone: phone, qty: 1,
-            amount: amount, paidAmount: paidAmount, paymentMethod: paymentMethod,
-            paymentStatus: paidAmount >= amount ? 'পরিশোধিত' : 'বাকি',
-            status: status, note: note, createdAt: new Date().toISOString()
-          };
-          state.jobs.unshift(newJob);
-          addLog('নতুন বিল: ' + customer + ' (' + newJob.serviceName + ')');
-          saveState(); updateBadges(); closeModal('newJobModal'); renderCurrentView();
-          showToast('নতুন বিল সেভ হয়েছে!', 'success');
+          if (amount <= 0) { showToast('সঠিক মূল খরচ (৳) লিখুন!', 'error'); return; }
+
+          if (editId) {
+            const job = state.jobs.find(function (j) { return j.id === editId; });
+            if (job) {
+              job.serviceId = srv ? srv.id : job.serviceId;
+              job.serviceName = srv ? srv.name : job.serviceName;
+              job.customer = customer;
+              job.phone = phone;
+              job.amount = amount;
+              job.paidAmount = paidAmount;
+              job.paymentMethod = paymentMethod;
+              job.paymentStatus = paidAmount >= amount ? 'পরিশোধিত' : 'বাকি';
+              job.status = status;
+              job.note = note;
+              job.attachments = JSON.parse(JSON.stringify(pendingJobDocs));
+              addLog('অর্ডার এডিট: ' + customer + ' (' + job.billNo + ')');
+            }
+            saveState(); updateBadges(); closeModal('newJobModal'); renderCurrentView();
+            showToast('অর্ডার সফলভাবে আপডেট হয়েছে!', 'success');
+          } else {
+            const newJob = {
+              id: 'j_' + Date.now(),
+              billNo: 'MF-' + (1001 + state.jobs.length),
+              serviceId: srv ? srv.id : 's1',
+              serviceName: srv ? srv.name : 'সেবা',
+              customer: customer, phone: phone, qty: 1,
+              amount: amount, paidAmount: paidAmount, paymentMethod: paymentMethod,
+              paymentStatus: paidAmount >= amount ? 'পরিশোধিত' : 'বাকি',
+              status: status, note: note,
+              attachments: JSON.parse(JSON.stringify(pendingJobDocs)),
+              createdAt: new Date().toISOString()
+            };
+            state.jobs.unshift(newJob);
+            addLog('নতুন বিল: ' + customer + ' (' + newJob.serviceName + ')');
+            saveState(); updateBadges(); closeModal('newJobModal'); renderCurrentView();
+            showToast('নতুন বিল সেভ হয়েছে!', 'success');
+          }
+          pendingJobDocs = [];
         });
 
-        // Expense Save
+        // Expense Save (Supports Service Binding)
         onId('saveExpenseBtn', 'click', function () {
+          const serviceId = (document.getElementById('expServiceId') || {}).value || '';
           const title = document.getElementById('expTitle').value.trim();
           const amount = Number(document.getElementById('expAmount').value || 0);
           if (!title || amount <= 0) { showToast('সঠিক বিবরণ ও টাকা দিন', 'error'); return; }
-          state.expenses.unshift({ id: 'e_' + Date.now(), title: title, amount: amount, createdAt: new Date().toISOString() });
+          state.expenses.unshift({ id: 'e_' + Date.now(), serviceId: serviceId, title: title, amount: amount, createdAt: new Date().toISOString() });
           addLog('নতুন খরচ: ' + title + ' (৳' + amount + ')');
           saveState(); closeModal('expenseModal'); renderCurrentView(); showToast('খরচ সেভ হয়েছে!', 'success');
         });
@@ -2233,19 +2605,17 @@
           closeModal('quickAddModal');
           document.getElementById('npEditId').value = '';
           document.getElementById('npName').value = '';
-          document.getElementById('npPrice').value = '';
           openModal('newProductModal');
         });
         onId('saveNewProductBtn', 'click', function () {
           const editId = document.getElementById('npEditId').value || '';
           const name = document.getElementById('npName').value.trim();
-          const price = Number(document.getElementById('npPrice').value);
-          if (!name || isNaN(price) || price < 0) { showToast('সঠিক নাম ও মূল্য দিন', 'error'); return; }
+          if (!name) { showToast('সঠিক নাম লিখুন', 'error'); return; }
           if (editId) {
             const srv = state.services.find(function (s) { return s.id === editId; });
-            if (srv) { srv.name = name; srv.price = price; }
+            if (srv) { srv.name = name; }
           } else {
-            state.services.push({ id: 's_' + Date.now(), name: name, price: price, icon: 'fa-box', color: 'bg-emerald-500/15 text-emerald-600', watermark: '' });
+            state.services.push({ id: 's_' + Date.now(), name: name, price: 0, icon: 'fa-box', color: 'bg-emerald-500/15 text-emerald-600', watermark: '' });
           }
           saveState(); closeModal('newProductModal'); renderCurrentView(); showToast('সংরক্ষিত হয়েছে!', 'success');
         });
@@ -2258,8 +2628,9 @@
         onId('openNewBillBtn', 'click', function () { openNewJobModal(state.services[0].id); });
         onId('jobsAddBtn', 'click', function () { openNewJobModal(state.services[0].id); });
         onId('serviceDetailAddBtn', 'click', function () { openNewJobModal(state.selectedServiceId); });
-        onId('openAddExpenseBtn', 'click', function () { openModal('expenseModal'); });
-        onId('financeAddExpenseBtn', 'click', function () { openModal('expenseModal'); });
+        onId('serviceDetailAddExpenseBtn', 'click', function () { openExpenseModal(state.selectedServiceId); });
+        onId('openAddExpenseBtn', 'click', function () { openExpenseModal(''); });
+        onId('financeAddExpenseBtn', 'click', function () { openExpenseModal(''); });
         onId('openAddStaffBtn', 'click', function () {
           document.getElementById('stEditId').value = '';
           document.getElementById('stName').value = '';
@@ -2289,7 +2660,7 @@
             const st = state.staff.find(function (x) { return x.id === editId; });
             if (st) { st.name = name; st.phone = phone; st.role = role; st.pin = pin; if (pendingStaffPhoto) st.photo = pendingStaffPhoto; }
           } else {
-            state.staff.push({ id: 'st_' + Date.now(), name: name, phone: phone, role: role, pin: pin, photo: pendingStaffPhoto });
+            state.staff.push({ id: 'st_' + Date.now(), name: name, phone: phone, role: role, pin: pin, photo: pendingStaffPhoto, leaves: 0, overtimeHours: 0, bonus: 0 });
           }
           pendingStaffPhoto = ''; saveState(); populateLoginStaff(); closeModal('staffModal'); renderStaff(); showToast('স্টাফ তথ্য সংরক্ষিত হয়েছে', 'success');
         });
@@ -2361,6 +2732,8 @@
           if (themeBtn) { state.themeMode = themeBtn.getAttribute('data-theme'); saveState(); applyTheme(); return; }
           const rangeBtn = e.target.closest('[data-range]');
           if (rangeBtn) { state.dashRange = rangeBtn.getAttribute('data-range'); saveState(); renderDashboard(); return; }
+          const sdRangeBtn = e.target.closest('[data-sd-range]');
+          if (sdRangeBtn) { state.serviceDetailRange = sdRangeBtn.getAttribute('data-sd-range'); renderServiceDetail(); return; }
           const kpiBtn = e.target.closest('[data-kpi-detail]');
           if (kpiBtn) { openKpiDetail(kpiBtn.getAttribute('data-kpi-detail')); return; }
           const jumpStatus = e.target.closest('[data-jump-status]');
@@ -2377,6 +2750,39 @@
           if (ctBtn) { closeModal('kpiDetailModal'); closeModal('warningModal'); openCustomerTimeline(ctBtn.getAttribute('data-customer-timeline')); return; }
           const recBtn = e.target.closest('[data-receipt-job]');
           if (recBtn) { openReceiptPopup(recBtn.getAttribute('data-receipt-job')); return; }
+
+          const removePendingDocBtn = e.target.closest('[data-remove-pending-doc]');
+          if (removePendingDocBtn) {
+            e.stopPropagation();
+            const idx = Number(removePendingDocBtn.getAttribute('data-remove-pending-doc'));
+            pendingJobDocs.splice(idx, 1);
+            renderPendingDocsPreview();
+            return;
+          }
+          const previewPendingDoc = e.target.closest('[data-preview-pending-doc]');
+          if (previewPendingDoc) {
+            const idx = Number(previewPendingDoc.getAttribute('data-preview-pending-doc'));
+            const doc = pendingJobDocs[idx];
+            if (doc) openDocViewer(doc.name, doc.type, doc.dataUrl);
+            return;
+          }
+          const viewJobDoc = e.target.closest('[data-view-job-doc]');
+          if (viewJobDoc) {
+            const jid = viewJobDoc.getAttribute('data-view-job-doc');
+            const idx = Number(viewJobDoc.getAttribute('data-doc-idx'));
+            const job = state.jobs.find(function (j) { return j.id === jid; });
+            if (job && job.attachments && job.attachments[idx]) {
+              const doc = job.attachments[idx];
+              openDocViewer(doc.name, doc.type, doc.dataUrl);
+            }
+            return;
+          }
+          const editJob = e.target.closest('[data-edit-job]');
+          if (editJob && state.role === 'owner') {
+            const job = state.jobs.find(function (j) { return j.id === editJob.getAttribute('data-edit-job'); });
+            if (job) openNewJobModal(job.serviceId, job);
+            return;
+          }
           const delJob = e.target.closest('[data-delete-job]');
           if (delJob && state.role === 'owner') {
             state.jobs = state.jobs.filter(function (j) { return j.id !== delJob.getAttribute('data-delete-job'); });
@@ -2398,22 +2804,64 @@
             }
             return;
           }
+          const editHrBtn = e.target.closest('[data-edit-hr]');
+          if (editHrBtn && state.role === 'owner') {
+            const st = state.staff.find(function (x) { return x.id === editHrBtn.getAttribute('data-edit-hr'); });
+            if (st) {
+              document.getElementById('editHrStaffId').value = st.id;
+              document.getElementById('editHrStaffName').textContent = st.name;
+              document.getElementById('editHrLeaves').value = Number(st.leaves || 0);
+              document.getElementById('editHrOt').value = Number(st.overtimeHours || 0);
+              document.getElementById('editHrBonus').value = Number(st.bonus || 0);
+              openModal('editHrModal');
+            }
+            return;
+          }
           const hrLeave = e.target.closest('[data-hr-leave]');
           if (hrLeave && state.role === 'owner') {
             const st = state.staff.find(function (x) { return x.id === hrLeave.getAttribute('data-hr-leave'); });
-            if (st) { st.leaves = Number(st.leaves || 0) + 1; saveState(); renderSettings(); showToast(st.name + '-এর ছুটি আপডেট হয়েছে', 'success'); }
+            if (st) { st.leaves = Number(st.leaves || 0) + 1; saveState(); renderSettings(); showToast(st.name + '-এর ছুটি +১ দিন', 'success'); }
+            return;
+          }
+          const hrLeaveDec = e.target.closest('[data-hr-leave-dec]');
+          if (hrLeaveDec && state.role === 'owner') {
+            const st = state.staff.find(function (x) { return x.id === hrLeaveDec.getAttribute('data-hr-leave-dec'); });
+            if (st) { st.leaves = Math.max(0, Number(st.leaves || 0) - 1); saveState(); renderSettings(); showToast(st.name + '-এর ছুটি -১ দিন'); }
             return;
           }
           const hrOt = e.target.closest('[data-hr-ot]');
           if (hrOt && state.role === 'owner') {
             const st = state.staff.find(function (x) { return x.id === hrOt.getAttribute('data-hr-ot'); });
-            if (st) { st.overtimeHours = Number(st.overtimeHours || 0) + 1; saveState(); renderSettings(); showToast(st.name + '-এর ওভারটাইম যোগ হয়েছে', 'success'); }
+            if (st) { st.overtimeHours = Number(st.overtimeHours || 0) + 1; saveState(); renderSettings(); showToast(st.name + '-এর ওভারটাইম +১ ঘ.', 'success'); }
+            return;
+          }
+          const hrOtDec = e.target.closest('[data-hr-ot-dec]');
+          if (hrOtDec && state.role === 'owner') {
+            const st = state.staff.find(function (x) { return x.id === hrOtDec.getAttribute('data-hr-ot-dec'); });
+            if (st) { st.overtimeHours = Math.max(0, Number(st.overtimeHours || 0) - 1); saveState(); renderSettings(); showToast(st.name + '-এর ওভারটাইম -১ ঘ.'); }
             return;
           }
           const hrBonus = e.target.closest('[data-hr-bonus]');
           if (hrBonus && state.role === 'owner') {
             const st = state.staff.find(function (x) { return x.id === hrBonus.getAttribute('data-hr-bonus'); });
-            if (st) { st.bonus = Number(st.bonus || 0) + 500; saveState(); renderSettings(); showToast(st.name + '-কে ৳৫০০ বোনাস যোগ হয়েছে', 'success'); }
+            if (st) { st.bonus = Number(st.bonus || 0) + 500; saveState(); renderSettings(); showToast(st.name + '-কে +৳৫০০ বোনাস', 'success'); }
+            return;
+          }
+          const hrBonusDec = e.target.closest('[data-hr-bonus-dec]');
+          if (hrBonusDec && state.role === 'owner') {
+            const st = state.staff.find(function (x) { return x.id === hrBonusDec.getAttribute('data-hr-bonus-dec'); });
+            if (st) { st.bonus = Math.max(0, Number(st.bonus || 0) - 500); saveState(); renderSettings(); showToast(st.name + '-এর বোনাস -৳৫০০'); }
+            return;
+          }
+          const leaveActionBtn = e.target.closest('[data-leave-action]');
+          if (leaveActionBtn && state.role === 'owner') {
+            const lid = leaveActionBtn.getAttribute('data-leave-id');
+            const act = leaveActionBtn.getAttribute('data-leave-action');
+            const app = state.leaveApplications.find(function (l) { return l.id === lid; });
+            if (app) {
+              app.status = act === 'approve' ? 'অনুমোদিত' : 'বাতিল';
+              saveState(); renderSettings(); showToast('আবেদন ' + app.status + ' হয়েছে', act === 'approve' ? 'success' : 'info');
+            }
             return;
           }
           const threadBtn = e.target.closest('[data-thread-id]');
@@ -2445,7 +2893,6 @@
             if (srv) {
               document.getElementById('npEditId').value = srv.id;
               document.getElementById('npName').value = srv.name;
-              document.getElementById('npPrice').value = srv.price;
               openModal('newProductModal');
             }
             return;
