@@ -148,7 +148,7 @@
           <label class="text-[11px] font-semibold text-cyan-100 px-1">মোবাইল নম্বর / ইউজারনেম</label>
           <div class="relative">
             <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-cyan-200 text-xs"></i>
-            <input id="loginUsername" type="text" value="01621861631" placeholder="মোবাইল নম্বর লিখুন" class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/15 border border-white/25 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-300" />
+            <input id="loginUsername" type="text" value="" placeholder="মোবাইল নম্বর লিখুন" class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/15 border border-white/25 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-300" />
           </div>
         </div>
 
@@ -1183,8 +1183,8 @@
       'use strict';
 
       const STORAGE_KEY = 'mf_enterprise_clean_v10';
-      const DEFAULT_SUPABASE_URL = 'https://txiviipavebsqrdsrvfv.supabase.co';
-      const DEFAULT_SUPABASE_KEY = 'sb_publishable_FIWXDNMuL1Mkuv_vICpuYQ_Yw1tTS9Z';
+      const DEFAULT_SUPABASE_URL = '';
+      const DEFAULT_SUPABASE_KEY = '';
       const WORK_STATUSES = ['পেন্ডিং', 'হাতে আছে', 'জমা দিয়েছি', 'রিজেক্ট', 'সম্পন্ন', 'ডেলিভারড'];
       const STATUS_STYLES = {
         'পেন্ডিং': 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
@@ -1275,37 +1275,9 @@
       function seedDefaults() {
         state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
         state.staff = [
-          { id: 'staff_1', name: 'সুমন আহমেদ', phone: '01700000001', role: 'অপারেটর', pin: '1234', leaves: 0, overtimeHours: 0, bonus: 0 }
+          { id: 'staff_1', name: 'সুমন আহমেদ', phone: '', role: 'অপারেটর', pin: '1234', leaves: 0, overtimeHours: 0, bonus: 0 }
         ];
-        const importedDocs = [
-          { title: 'আয়েশা নূর', note: '', tags: [], serviceId: 'birth_reg', status: 'সম্পন্ন' },
-          { title: 'ফরহাদ ইসলাম', note: '', tags: [], serviceId: 'birth_reg', status: 'পেন্ডিং' },
-          { title: 'মনির হোসেন', note: '', tags: [], serviceId: 'birth_reg', status: 'ডেলিভারড' },
-          { title: 'মোঃ ইউসুফ মিয়া', note: '', tags: [], serviceId: 'birth_reg', status: 'ডেলিভারড' },
-          { title: 'আফসানা আক্তার জুঁই', note: '', tags: [], serviceId: 'birth_reg', status: 'ডেলিভারড' },
-          { title: 'শফিক', note: 'শুধুমাত্র ফাইল জমার ডেট ও ডেলিভারি দ্রুত দিতে হবে।', tags: [], serviceId: 'nid_new', status: 'জমা দিয়েছি' },
-          { title: 'মারিয়া ইসলাম লামহা', note: 'ঢাকা থেকে নিবন্ধন বানিয়ে দিয়েছি।', tags: [], serviceId: 'birth_reg', status: 'ডেলিভারড' },
-          { title: 'রেজাউল করিম', note: 'কাজ সম্পন্ন করে দিয়েছি। আলহামদুলিল্লাহ। এটা ছিল ডাবল ভোটার কাজ। খুলনা থেকে করিয়েছি।', tags: [], serviceId: 'nid_new', status: 'ডেলিভারড' },
-          { title: 'শরিফুল ইসলাম', note: 'আগে নিবন্ধনের কাজ চলতেসে। নিবন্ধন সংশোধন হইলে তারপর এনআইডি কার্ড করতে হবে।', tags: [], serviceId: 'birth_reg', status: 'হাতে আছে' },
-          { title: 'সাব্বির খান', note: 'আমিরুলের ভাইয়ের দেওয়া কাজ সাব্বির হোসেন নামের নিবন্ধন ডিজিটাল করে দিলাম।', tags: [], serviceId: 'birth_reg', status: 'ডেলিভারড' },
-          { title: 'মোঃ রাকিব', note: 'মুরাদনগরের ফাইল: নাম মোঃ রাকিব দিয়ে নিবন্ধন সংশোধন বয়স ২২ বছর বানাতে হবে, তারপর এনআইডি, পাসপোর্ট।', tags: [], serviceId: 'birth_reg', status: 'হাতে আছে' },
-          { title: 'মোহাম্মদ জাকির হোসেন', note: 'পূর্বের পাসপোর্টের তুলনায় 22 বছর কমানো কাজ এটা।', tags: [], serviceId: 'passport', status: 'হাতে আছে' },
-          { title: 'রিফাত আহমেদ', note: '', tags: [], serviceId: 'birth_reg', status: 'পেন্ডিং' },
-          { title: 'জান্নাতুল ফেরদৌসী', note: 'মুরাদনগরের সুমন ভাইয়ের কাজ এটা। এই সপ্তাহে ডেলিভারি দেওয়ার কথা।', tags: [], serviceId: 'birth_reg', status: 'জমা দিয়েছি' },
-          { title: 'রিফাত আহমেদ', note: '', tags: [], serviceId: 'birth_reg', status: 'পেন্ডিং' },
-          { title: 'মোঃ মেহরাজ মিয়া', note: 'ঢাকা দক্ষিণ সিটি করপোরেশন থেকে জোন-২ থেকে নিবন্ধন করে দিয়েছি।', tags: [], serviceId: 'birth_reg', status: 'ডেলিভারড' },
-          { title: 'মোঃ জাকির হোসাইন', note: 'ঢাকার নিবন্ধন + আইডি কার্ড + পাসপোর্ট করে দিতে হবে।', tags: [], serviceId: 'passport', status: 'হাতে আছে' },
-          { title: 'আলামিন', note: 'যাত্রাপুর ইউনিয়নের কাজ: নিবন্ধন + nid + পাসপোর্ট', tags: [], serviceId: 'union_cert', status: 'হাতে আছে' },
-          { title: 'নাসির উদ্দীন মোল্লা', note: 'যাত্রাপুর ইউনিয়নের কাজ।', tags: [], serviceId: 'union_cert', status: 'হাতে আছে' },
-          { title: 'মোসাঃ সেলিনা বেগম', note: 'পাসপোর্ট রিনিউ করে তারপর কাবিননামা + e Appostile', tags: [], serviceId: 'passport', status: 'হাতে আছে' },
-          { title: 'মনির হোসেন', note: '', tags: ['Passport', 'পাসপোর্ট', 'মনির'], serviceId: 'passport', status: 'হাতে আছে' },
-          { title: 'নাছিমা বেগম', note: 'নিবন্ধন করার পর এনআইডি করতে হবে।', tags: [], serviceId: 'birth_reg', status: 'হাতে আছে' },
-          { title: 'বিল্লাল হোসেন ভূইয়া', note: '', tags: [], serviceId: 'birth_reg', status: 'পেন্ডিং' },
-          { title: 'কার্তিক চন্দ্র দাস', note: '', tags: [], serviceId: 'birth_reg', status: 'পেন্ডিং' },
-          { title: 'মোঃ আলামিন', note: 'চৈনপুর, সুমাইয়ার বাবার নিবন্ধনে বয়স সংশোধন হবে।', tags: [], serviceId: 'birth_reg', status: 'হাতে আছে' },
-          { title: 'ইয়ামিন সরকার', note: 'ফ্রিতেই করে দিলাম।', tags: ['NEW NID', 'MURADNAGAR'], serviceId: 'nid_new', status: 'ডেলিভারড' },
-          { title: 'মোঃ তারেক', note: 'ফাইল উপজেলায় জমা আছে। এখন শুধু ছবি তোলার ডেট টা আসার বাকি।', tags: [], serviceId: 'nid_new', status: 'জমা দিয়েছি' }
-        ];
+        const importedDocs = [];
         const baseTime = new Date('2026-12-29T10:00:00Z').getTime();
         state.jobs = importedDocs.map(function (d, idx) {
           const srv = state.services.find(function (s) { return s.id === d.serviceId; }) || state.services[0];
@@ -1380,51 +1352,143 @@
         scheduleSupabaseSync();
       }
 
-      let syncTimer = null;
+      /* ---- Cloud sync: merge first, then save, so devices don't erase each other ---- */
+      const LOCAL_KEYS = ['isLoggedIn', 'role', 'themeMode', 'hideFigures', 'currentView', 'jobFilter', 'selectedServiceId', 'serviceStatusFilter', 'serviceDetailRange', 'dashRange', 'supabaseUrl', 'supabaseKey'];
+      let syncTimer = null, syncBusy = false, syncAgain = false, seenStamp = '';
+
+      function setBadge(text, color) {
+        const b = document.getElementById('sbBadge');
+        if (!b) return;
+        b.textContent = text;
+        b.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full';
+        b.style.cssText = 'color:' + color + ';border:1px solid ' + color;
+      }
+      function hashOf(v) {
+        const stable = function (x) {
+          if (Array.isArray(x)) return '[' + x.map(stable).join(',') + ']';
+          if (x && typeof x === 'object') return '{' + Object.keys(x).sort().filter(function (k) { return x[k] !== undefined; }).map(function (k) { return JSON.stringify(k) + ':' + stable(x[k]); }).join(',') + '}';
+          return JSON.stringify(x === undefined ? null : x);
+        };
+        const s = stable(v);
+        let h = 5381;
+        for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+        return h + '_' + s.length;
+      }
+      function itemKey(listName, x) {
+        if (!x || !x.id) return hashOf(x);
+        return listName === 'attendance' ? x.id + '|' + x.time + '|' + x.type : x.id;
+      }
+      function makeBase(data) {
+        const base = {};
+        Object.keys(data).forEach(function (k) {
+          if (LOCAL_KEYS.indexOf(k) > -1) return;
+          if (!Array.isArray(data[k])) { base[k] = hashOf(data[k]); return; }
+          base[k] = {};
+          data[k].forEach(function (x) { base[k][itemKey(k, x)] = hashOf(x); });
+        });
+        return base;
+      }
+      /* base = what this device last synced; it tells us who changed or deleted what */
+      function mergeData(local, remote, base) {
+        const preferLocalFirst = !base && (local.jobs || []).length > 0;
+        const out = {};
+        Object.keys(Object.assign({}, remote, local)).forEach(function (k) {
+          if (LOCAL_KEYS.indexOf(k) > -1) return;
+          const l = local[k], r = remote[k];
+          if (l === undefined || r === undefined) { out[k] = l === undefined ? r : l; return; }
+          if (!Array.isArray(l) || !Array.isArray(r)) {
+            const changedHere = base ? hashOf(l) !== base[k] : preferLocalFirst;
+            out[k] = changedHere ? l : r;
+            return;
+          }
+          const was = (base && base[k]) || {};
+          const mine = new Map(l.map(function (x) { return [itemKey(k, x), x]; }));
+          const theirs = new Set();
+          const list = [];
+          r.forEach(function (x) {
+            const id = itemKey(k, x);
+            theirs.add(id);
+            if (mine.has(id)) {
+              const m = mine.get(id);
+              const changedHere = base ? hashOf(m) !== was[id] : preferLocalFirst;
+              list.push(changedHere ? m : x);
+            } else if (!(was[id] && was[id] === hashOf(x))) list.push(x); /* else: deleted here */
+          });
+          const front = [];
+          l.forEach(function (x, i) {
+            const id = itemKey(k, x);
+            if (theirs.has(id)) return;
+            if (was[id] && was[id] === hashOf(x)) return; /* deleted on another device */
+            (i < l.length / 2 ? front : list).push(x);
+          });
+          out[k] = front.concat(list);
+        });
+        return out;
+      }
+
       function scheduleSupabaseSync() {
-        if (!state.supabaseUrl || !state.supabaseKey) return;
         if (syncTimer) clearTimeout(syncTimer);
-        syncTimer = setTimeout(function () { pushToSupabase(); }, 1000);
+        syncTimer = setTimeout(syncNow, 300);
       }
+      function pushToSupabase() { seenStamp = ''; syncNow(); }
+      function pullFromSupabase() { syncNow(); }
 
-      function pushToSupabase() {
+      async function syncNow() {
         const url = (state.supabaseUrl || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
         const key = state.supabaseKey || DEFAULT_SUPABASE_KEY;
         if (!url || !key) return;
-        const badge = document.getElementById('sbBadge');
-        fetch(url + '/rest/v1/mf_app_state', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-          body: JSON.stringify({ id: 'main_state', data: state, updated_at: new Date().toISOString() })
-        }).then(function (res) {
-          if (badge) {
-            badge.textContent = res.ok ? 'ক্লাউড সিঙ্কড' : 'সিঙ্ক এরর';
-            badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full ' + (res.ok ? 'bg-emerald-500/15 text-emerald-700' : 'bg-rose-500/15 text-rose-700');
+        if (syncBusy) { syncAgain = true; return; }
+        syncBusy = true;
+        const table = url + '/rest/v1/mf_app_state';
+        const headers = { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key };
+        const call = async function (query, options) {
+          const res = await fetch(table + query, Object.assign({ cache: 'no-store' }, options, { headers: Object.assign({}, headers, options && options.headers) }));
+          if (!res.ok) { const err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
+          return res.status === 204 || res.status === 201 ? null : res.json();
+        };
+        try {
+          const baseKey = STORAGE_KEY + '_syncbase:' + url;
+          let base = null;
+          try { base = localStorage.getItem(STORAGE_KEY) ? JSON.parse(localStorage.getItem(baseKey)) : null; } catch (e) {}
+          const head = await call('?id=eq.main_state&select=updated_at');
+          const stamp = head.length ? head[0].updated_at : '';
+          /* nothing new on either side */
+          if (base && stamp && stamp === seenStamp && hashOf(makeBase(state)) === hashOf(base)) { setBadge('ক্লাউড সিঙ্কড', '#10b981'); return; }
+          setBadge('সিঙ্ক হচ্ছে…', '#0ea5e9');
+          const rows = head.length ? await call('?id=eq.main_state&select=data,updated_at') : [];
+          const remote = (rows.length && rows[0].data) || {};
+          const merged = mergeData(state, remote, base);
+          const changedHere = Object.keys(merged).some(function (k) { return hashOf(merged[k]) !== hashOf(state[k]); });
+          const changedThere = !rows.length || Object.keys(merged).some(function (k) { return hashOf(merged[k]) !== hashOf(remote[k]); });
+          Object.assign(state, merged);
+          let newStamp = rows.length ? rows[0].updated_at : '';
+          if (changedThere) {
+            const body = JSON.stringify({ id: 'main_state', data: Object.assign({}, remote, merged), updated_at: new Date().toISOString() });
+            if (rows.length) {
+              /* save only if nobody else saved in between */
+              const done = await call('?id=eq.main_state&updated_at=' + (newStamp ? 'eq.' + encodeURIComponent(newStamp) : 'is.null') + '&select=updated_at', { method: 'PATCH', body: body, headers: { 'Prefer': 'return=representation' } });
+              if (!done.length) { const err = new Error('busy'); err.status = rows.length ? 409 : 0; throw err; }
+              newStamp = done[0].updated_at;
+            } else {
+              await call('', { method: 'POST', body: body, headers: { 'Prefer': 'return=minimal' } });
+              newStamp = '';
+            }
           }
-        }).catch(function () {});
-      }
-
-      function pullFromSupabase() {
-        const url = (state.supabaseUrl || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
-        const key = state.supabaseKey || DEFAULT_SUPABASE_KEY;
-        if (!url || !key) return;
-        fetch(url + '/rest/v1/mf_app_state?id=eq.main_state&select=data', {
-          headers: { 'apikey': key, 'Authorization': 'Bearer ' + key }
-        }).then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (rows) {
-          if (rows && rows.length > 0 && rows[0].data) {
-            const wasLoggedIn = state.isLoggedIn;
-            const currentRole = state.role;
-            state = Object.assign({}, state, rows[0].data);
-            if (!Array.isArray(state.leaveApplications)) state.leaveApplications = [];
-            state.supabaseUrl = state.supabaseUrl || DEFAULT_SUPABASE_URL;
-            state.supabaseKey = state.supabaseKey || DEFAULT_SUPABASE_KEY;
-            state.isLoggedIn = wasLoggedIn;
-            state.role = currentRole;
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-            applyLogos(); applyPrivacyUI(); updateBadges(); renderCurrentView();
-          }
-        }).catch(function () {});
+          seenStamp = newStamp;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            localStorage.setItem(baseKey, JSON.stringify(makeBase(merged)));
+          } catch (e) { try { localStorage.removeItem(baseKey); } catch (x) {} }
+          if (changedHere) { applyLogos(); applyPrivacyUI(); updateBadges(); renderCurrentView(); }
+          setBadge('ক্লাউড সিঙ্কড', '#10b981');
+        } catch (e) {
+          if (e.status === 409) { syncAgain = true; }
+          else if (e.status) setBadge('সিঙ্ক এরর (' + e.status + ')', '#f43f5e');
+          else setBadge('অফলাইন, পরে সেভ হবে', '#f59e0b');
+        } finally {
+          syncBusy = false;
+          if (syncAgain) { syncAgain = false; scheduleSupabaseSync(); }
+        }
       }
 
       function esc(str) {
@@ -2100,11 +2164,13 @@
       }
 
       function agentRowHtml(j) {
-        const line = function (label, val) {
-          return '<span class="flex justify-between gap-2"><span class="text-slate-400 shrink-0">' + label + '</span><span class="font-bold truncate">' + (val ? esc(val) : 'যোগ করুন') + '</span></span>';
+        const line = function (label, val, rgb) {
+          return '<span style="display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:12px;background:rgba(' + rgb + ',.14);border-left:4px solid rgb(' + rgb + ')">' +
+            '<span style="font-size:11px;flex-shrink:0;opacity:.75">' + label + ':</span>' +
+            '<span style="font-size:13px;font-weight:700;min-width:0;overflow-wrap:anywhere;color:rgb(' + rgb + ')">' + (val ? esc(val) : '+ নাম দিন') + '</span></span>';
         };
-        return '<button type="button" data-agent-job="' + esc(j.id) + '" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 border border-dashed border-mfBlue/40 text-left text-[11px]">' +
-          '<i class="fa-solid fa-user-tie text-mfBlue text-sm"></i><span class="flex-1 min-w-0 flex flex-col gap-1">' + line('কাজ দিলো', j.agentFrom) + line('করাচ্ছি', j.agentTo) + '</span></button>';
+        return '<button type="button" data-agent-job="' + esc(j.id) + '" style="width:100%;display:flex;flex-direction:column;gap:5px;text-align:left">' +
+          line('কাজ দিলো', j.agentFrom, '59,130,246') + line('করাচ্ছি যাকে দিয়ে', j.agentTo, '219,39,119') + '</button>';
       }
 
       function openAgentModal(jobId) {
@@ -2622,6 +2688,9 @@
         onId('headerBackBtn', 'click', goBack);
         window.addEventListener('popstate', handlePop);
         setupModals();
+        window.addEventListener('online', syncNow);
+        document.addEventListener('visibilitychange', syncNow);
+        setInterval(function () { if (!document.hidden) syncNow(); }, 10000);
         onId('saveAgentBtn', 'click', function () {
           const j = state.jobs.find(function (x) { return x.id === document.getElementById('agJobId').value; });
           if (!j) return;
@@ -2646,7 +2715,7 @@
           document.getElementById('loginTabOwner').className = 'py-2.5 rounded-xl text-xs font-bold bg-white text-[#0F2B6B] shadow flex items-center justify-center gap-1.5';
           document.getElementById('loginTabStaff').className = 'py-2.5 rounded-xl text-xs font-bold text-white/85 flex items-center justify-center gap-1.5';
           document.getElementById('loginStaffSelectWrap').classList.add('hidden');
-          document.getElementById('loginUsername').value = '01621861631';
+          document.getElementById('loginUsername').value = '';
         });
         onId('loginTabStaff', 'click', function () {
           loginSelectedRole = 'staff';
@@ -2748,7 +2817,7 @@
             }
           } else {
             state.jobs.unshift({
-              id: 'j_' + Date.now(), billNo: 'MF-' + (1001 + state.jobs.length),
+              id: 'j_' + Date.now(), billNo: 'MF-' + (state.jobs.reduce(function (m, x) { return Math.max(m, parseInt(String(x.billNo).replace(/\D/g, ''), 10) || 0); }, 1000) + 1),
               serviceId: srv.id, serviceName: srv.name, customer: customer, customerPhoto: pendingCustomerPhoto, phone: phone, qty: 1,
               baseCost: baseCost, amount: amount, paidAmount: paidAmount, paymentMethod: paymentMethod,
               paymentStatus: paidAmount >= amount ? 'পরিশোধিত' : 'বাকি', status: status, deliveryDate: deliveryDate, note: note,
@@ -2900,7 +2969,7 @@
                   const srv = state.services.find(function (s) { return s.id === srvId; }) || state.services[0];
                   const noteParts = [d.note || ''].concat(d.tags && d.tags.length ? ['ট্যাগ: ' + d.tags.join(', ')] : []).filter(Boolean).join(' | ');
                   state.jobs.unshift({
-                    id: 'json_' + Date.now() + '_' + idx, billNo: 'MF-' + (1001 + state.jobs.length),
+                    id: 'json_' + Date.now() + '_' + idx, billNo: 'MF-' + (state.jobs.reduce(function (m, x) { return Math.max(m, parseInt(String(x.billNo).replace(/\D/g, ''), 10) || 0); }, 1000) + 1),
                     serviceId: srv.id, serviceName: srv.name, customer: d.title || 'অজানা গ্রাহক', customerPhoto: '', phone: '', qty: 1,
                     baseCost: 0, amount: 0, paidAmount: 0, paymentMethod: 'ক্যাশ', paymentStatus: 'বাকি',
                     status: (noteParts.indexOf('সম্পন্ন') !== -1 || noteParts.indexOf('করে দিয়েছি') !== -1 || noteParts.indexOf('দিলাম') !== -1) ? 'ডেলিভারড' : 'হাতে আছে',
