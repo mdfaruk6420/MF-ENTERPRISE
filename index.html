@@ -311,6 +311,9 @@
     <!-- Global Sticky Header -->
     <header class="sticky top-0 z-20 glass border-b border-slate-200/60 dark:border-white/10 px-4 lg:px-6 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
+        <button id="headerBackBtn" type="button" class="hidden w-9 h-9 rounded-2xl bg-slate-200/70 dark:bg-white/10 hover:bg-slate-300/60 dark:hover:bg-white/20 flex items-center justify-center shrink-0 transition-all" title="পূর্বের পেজে ফিরে যান">
+          <i class="fa-solid fa-arrow-left text-sm"></i>
+        </button>
         <button id="openSidebarBtn" type="button" class="lg:hidden w-9 h-9 rounded-2xl bg-slate-200/70 dark:bg-white/10 flex items-center justify-center shrink-0" title="মেনু">
           <i class="fa-solid fa-bars text-sm"></i>
         </button>
@@ -375,8 +378,8 @@
             </div>
           </div>
 
-          <!-- KPI Cards Grid -->
-          <div id="dashboardKpis" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+          <!-- KPI Cards Grid (Clean & Modern Redesign) -->
+          <div id="dashboardKpis" class="flex flex-col gap-3"></div>
 
           <!-- Quick Action Row -->
           <div class="flex flex-wrap items-center gap-2.5">
@@ -537,7 +540,7 @@
               <div id="attendanceList" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- Leave Application Card (Fixed Format, Variable Reason/Subject) -->
+            <!-- Leave Application Card -->
             <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3 border border-amber-500/25">
               <div class="flex items-center justify-between gap-2">
                 <div>
@@ -575,7 +578,7 @@
               <div id="staffList" class="flex flex-col gap-2.5"></div>
             </div>
 
-            <!-- Self Password / PIN Change (For Staff / Current User Panel) -->
+            <!-- Self Password / PIN Change -->
             <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3 border border-cyan-500/20">
               <h4 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-key text-cyan-500"></i> নিজের পাসওয়ার্ড / পিন পরিবর্তন</h4>
               <input id="selfOldPinInput" type="password" placeholder="বর্তমান পিন" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500" />
@@ -638,7 +641,7 @@
       <!-- 8. OWNER PANEL / SETTINGS VIEW -->
       <section id="view-settings" class="view-section hidden">
         <div id="settingsOwnerPanel" class="flex flex-col gap-5">
-          <!-- Bangla QR Upload Card (Visible to ALL users after upload) -->
+          <!-- Bangla QR Upload Card -->
           <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3 border border-fuchsia-500/25">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -679,7 +682,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-3">
               <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-shop text-emerald-500"></i> গ্লোবাল শপ লোগো</h3>
-              <p class="text-xs text-slate-500">লগইন স্ক্রিন, সাইডবার ও সকল সেবার ডিফল্ট জলচাপ হিসেবে ব্যবহৃত হবে</p>
+              <p class="text-xs text-slate-500">লগইন স্ক্রিন, সাইডবার, রসিদ ও সকল সেবার ডিফল্ট জলচাপ হিসেবে ব্যবহৃত হবে</p>
               <div class="flex flex-wrap items-center gap-2.5">
                 <label class="cursor-pointer px-4 py-2.5 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold">
                   <i class="fa-solid fa-upload mr-1"></i> গ্লোবাল লোগো আপলোড
@@ -705,7 +708,7 @@
             <div id="serviceWatermarkGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
           </div>
 
-          <!-- Owner Staff HR Management with Editable Leave/Overtime/Bonus -->
+          <!-- Owner Staff HR Management -->
           <div class="glass rounded-3xl p-5 ios-shadow flex flex-col gap-4 border border-purple-500/25">
             <div>
               <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-user-clock text-purple-500"></i> স্টাফ হাজিরা, ছুটি, ওভার টাইম ও হাদিয়া/বোনাস (Owner Only)</h3>
@@ -875,7 +878,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Document Viewer (Preview JPEG/PNG or PDF directly inside the app) -->
+  <!-- MODAL: Document Viewer -->
   <div id="docViewerModal" class="fixed inset-0 z-[85] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-4 w-full max-w-2xl shadow-2xl flex flex-col gap-3 max-h-[90vh]">
       <div class="flex items-center justify-between gap-2">
@@ -914,7 +917,7 @@
     </div>
   </div>
 
-  <!-- MODAL: New / Edit Job / Bill (Manual Rate Entry + 600KB Document Attachment) -->
+  <!-- MODAL: New / Edit Job / Bill (4 Fields: কাজের মূল খরচ [Owner Only], আমার বিল, পেলাম, বকেয়া) -->
   <div id="newJobModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-md shadow-2xl flex flex-col gap-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -928,20 +931,27 @@
         <datalist id="njCustomerList"></datalist>
       </div>
       <input id="njPhone" type="tel" placeholder="মোবাইল নম্বর" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
-      <div class="grid grid-cols-3 gap-2">
-        <div>
-          <label class="text-[11px] font-semibold text-slate-500 px-1">মূল খরচ (৳)</label>
-          <input id="njAmount" type="number" min="0" placeholder="লিখুন" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+      
+      <!-- Money Fields: কাজের মূল খরচ (Owner Only), আমার বিল, পেলাম, বকেয়া -->
+      <div id="njMoneyGrid" class="grid grid-cols-2 gap-2">
+        <div id="njCostWrap">
+          <label class="text-[11px] font-semibold text-slate-500 px-1">কাজের মূল খরচ (৳)</label>
+          <input id="njCost" type="number" min="0" placeholder="যেমন: ৩০০" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-slate-400" />
         </div>
         <div>
-          <label class="text-[11px] font-semibold text-slate-500 px-1">গ্রাহক দিলো (৳)</label>
+          <label class="text-[11px] font-semibold text-mfBlue px-1">আমার বিল (৳)</label>
+          <input id="njAmount" type="number" min="0" placeholder="যেমন: ১৫০০" class="w-full px-3 py-2.5 rounded-2xl bg-blue-500/10 text-mfBlue text-sm font-bold focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-emerald-600 px-1">পেলাম (৳)</label>
           <input id="njPaid" type="number" min="0" placeholder="লিখুন" class="w-full px-3 py-2.5 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
         <div>
-          <label class="text-[11px] font-semibold text-slate-500 px-1">বকেয়া রইলো</label>
+          <label class="text-[11px] font-semibold text-rose-500 px-1">বকেয়া রইলো</label>
           <input id="njDue" type="text" readonly value="৳০" class="w-full px-3 py-2.5 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-300 text-sm font-bold focus:outline-none" />
         </div>
       </div>
+
       <div class="grid grid-cols-2 gap-2.5">
         <div>
           <label class="text-[11px] font-semibold text-slate-500 px-1">পেমেন্ট মাধ্যম</label>
@@ -960,7 +970,7 @@
       </div>
       <input id="njNote" type="text" placeholder="নোট (ঐচ্ছিক)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
       
-      <!-- Document Attachment Section (JPEG/PNG Auto-resized to max 600KB & PDF) -->
+      <!-- Document Attachment Section -->
       <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 border border-dashed border-mfBlue/40 flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -979,7 +989,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Expense (Supports Optional Service Binding) -->
+  <!-- MODAL: Expense -->
   <div id="expenseModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
       <div class="flex items-center justify-between">
@@ -995,7 +1005,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Staff Add/Edit with Photo & PIN -->
+  <!-- MODAL: Staff Add/Edit -->
   <div id="staffModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
       <div class="flex items-center justify-between">
@@ -1074,7 +1084,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'mf_enterprise_clean_v8';
+      const STORAGE_KEY = 'mf_enterprise_clean_v9';
       const DEFAULT_SUPABASE_URL = 'https://txiviipavebsqrdsrvfv.supabase.co';
       const DEFAULT_SUPABASE_KEY = 'sb_publishable_FIWXDNMuL1Mkuv_vICpuYQ_Yw1tTS9Z';
       const WORK_STATUSES = ['পেন্ডিং', 'হাতে আছে', 'জমা দিয়েছি', 'রিজেক্ট', 'সম্পন্ন', 'ডেলিভারড'];
@@ -1175,10 +1185,10 @@
       function seedDefaults() {
         const now = Date.now();
         state.jobs = [
-          { id: 'j1', billNo: 'MF-1001', serviceId: 's2', serviceName: 'এনআইডি সংশোধন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 300, paidAmount: 0, paymentMethod: 'ক্যাশ', paymentStatus: 'বাকি', status: 'পেন্ডিং', note: 'নামের বানান সংশোধন', attachments: [], createdAt: new Date(now - 5 * 86400000).toISOString() },
-          { id: 'j2', billNo: 'MF-1002', serviceId: 's3', serviceName: 'জন্ম নিবন্ধন আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 150, paidAmount: 150, paymentMethod: 'বিকাশ', paymentStatus: 'পরিশোধিত', status: 'জমা দিয়েছি', note: 'ইউনিয়ন পরিষদে জমা', attachments: [], createdAt: new Date(now - 3 * 86400000).toISOString() },
-          { id: 'j3', billNo: 'MF-1003', serviceId: 's4', serviceName: 'ই-পাসপোর্ট আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, amount: 200, paidAmount: 200, paymentMethod: 'Bangla QR', paymentStatus: 'পরিশোধিত', status: 'সম্পন্ন', note: 'ফর্ম প্রিন্ট রেডি', attachments: [], createdAt: new Date(now - 1 * 86400000).toISOString() },
-          { id: 'j4', billNo: 'MF-1004', serviceId: 's1', serviceName: 'এনআইডি অনলাইন কপি', customer: 'সুমাইয়া আক্তার', phone: '01812-334455', qty: 2, amount: 300, paidAmount: 300, paymentMethod: 'নগদ', paymentStatus: 'পরিশোধিত', status: 'ডেলিভারড', note: '', attachments: [], createdAt: new Date(now).toISOString() }
+          { id: 'j1', billNo: 'MF-1001', serviceId: 's2', serviceName: 'এনআইডি সংশোধন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, baseCost: 100, amount: 300, paidAmount: 0, paymentMethod: 'ক্যাশ', paymentStatus: 'বাকি', status: 'পেন্ডিং', note: 'নামের বানান সংশোধন', attachments: [], createdAt: new Date(now - 5 * 86400000).toISOString() },
+          { id: 'j2', billNo: 'MF-1002', serviceId: 's3', serviceName: 'জন্ম নিবন্ধন আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, baseCost: 50, amount: 150, paidAmount: 150, paymentMethod: 'বিকাশ', paymentStatus: 'পরিশোধিত', status: 'জমা দিয়েছি', note: 'ইউনিয়ন পরিষদে জমা', attachments: [], createdAt: new Date(now - 3 * 86400000).toISOString() },
+          { id: 'j3', billNo: 'MF-1003', serviceId: 's4', serviceName: 'ই-পাসপোর্ট আবেদন', customer: 'রফিকুল ইসলাম', phone: '01711-223344', qty: 1, baseCost: 0, amount: 200, paidAmount: 200, paymentMethod: 'Bangla QR', paymentStatus: 'পরিশোধিত', status: 'সম্পন্ন', note: 'ফর্ম প্রিন্ট রেডি', attachments: [], createdAt: new Date(now - 1 * 86400000).toISOString() },
+          { id: 'j4', billNo: 'MF-1004', serviceId: 's1', serviceName: 'এনআইডি অনলাইন কপি', customer: 'সুমাইয়া আক্তার', phone: '01812-334455', qty: 2, baseCost: 50, amount: 300, paidAmount: 300, paymentMethod: 'নগদ', paymentStatus: 'পরিশোধিত', status: 'ডেলিভারড', note: '', attachments: [], createdAt: new Date(now).toISOString() }
         ];
         state.expenses = [
           { id: 'e1', serviceId: '', title: 'A4 কাগজ ও প্রিন্টার কালি', amount: 350, createdAt: new Date(now - 2 * 86400000).toISOString() },
@@ -1325,6 +1335,10 @@
         return j.paymentStatus === 'পরিশোধিত' ? Number(j.amount || 0) : 0;
       }
 
+      function getJobBaseCost(j) {
+        return Number(j.baseCost || 0);
+      }
+
       function daysAgo(iso) {
         if (!iso) return 0;
         return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
@@ -1363,7 +1377,6 @@
         reader.readAsDataURL(file);
       }
 
-      // Auto-resize JPEG/PNG images to <= 600KB for document attachments
       function compressImageToTargetKB(file, maxKB, callback) {
         const reader = new FileReader();
         reader.onload = function (ev) {
@@ -1517,7 +1530,7 @@
         const badge = document.getElementById('roleStatusBadge');
         if (badge) {
           badge.className = 'rounded-2xl px-3 py-2 text-xs font-medium flex items-center gap-2 border ' + (isOwner ? 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-300' : 'bg-blue-500/10 border-blue-500/25 text-blue-700 dark:text-blue-300');
-          badge.innerHTML = isOwner ? '<i class="fa-solid fa-shield-halved"></i> মালিক মোড: পূর্ণ নিয়ন্ত্রণ' : '<i class="fa-solid fa-user-check"></i> স্টাফ মোড: ডিলেট ও সেটিংস লকড';
+          badge.innerHTML = isOwner ? '<i class="fa-solid fa-shield-halved"></i> মালিক মোড: পূর্ণ নিয়ন্ত্রণ' : '<i class="fa-solid fa-user-check"></i> স্টাফ মোড: মূল খরচ ও সেটিংস লকড';
         }
         const financeNav = document.querySelector('[data-nav="finance"]');
         if (financeNav) financeNav.classList.toggle('hidden', !isOwner);
@@ -1606,6 +1619,16 @@
         else { sb.classList.add('-translate-x-full'); ov.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
       }
 
+      function updateBackBtn() {
+        const backBtn = document.getElementById('headerBackBtn');
+        if (!backBtn) return;
+        if (navHistory.length > 0 && state.currentView !== 'dashboard') {
+          backBtn.classList.remove('hidden');
+        } else {
+          backBtn.classList.add('hidden');
+        }
+      }
+
       function navigate(view, skipHistory) {
         if (!VIEW_META[view]) view = 'dashboard';
         if (!skipHistory && state.currentView && state.currentView !== view) {
@@ -1627,8 +1650,18 @@
         const meta = VIEW_META[view];
         document.getElementById('pageTitle').textContent = meta.title;
         document.getElementById('pageSubtitle').textContent = meta.subtitle;
+        updateBackBtn();
         toggleSidebar(false);
         renderCurrentView();
+      }
+
+      function goBack() {
+        if (navHistory.length > 0) {
+          const prev = navHistory.pop();
+          navigate(prev, true);
+        } else if (state.currentView !== 'dashboard') {
+          navigate('dashboard', true);
+        }
       }
 
       function renderCurrentView() {
@@ -1661,31 +1694,72 @@
           const jobs = state.jobs.filter(function (j) { return isInRange(j.createdAt, state.dashRange); });
           const exps = state.expenses.filter(function (e) { return isInRange(e.createdAt, state.dashRange); });
           const totalSales = jobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+          const totalBaseCost = jobs.reduce(function (s, j) { return s + getJobBaseCost(j); }, 0);
           const totalPaid = jobs.reduce(function (s, j) { return s + getJobPaid(j); }, 0);
           const totalDue = Math.max(0, totalSales - totalPaid);
-          const totalExp = exps.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+          const totalExp = exps.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0) + totalBaseCost;
           const netProfit = totalPaid - totalExp;
 
-          const kpis = [
-            { key: 'sales', label: 'মোট বিক্রি', val: formatMoney(totalSales), icon: 'fa-sack-dollar', color: 'text-mfBlue bg-blue-500/15' },
-            { key: 'paid', label: 'পরিশোধিত', val: formatMoney(totalPaid), icon: 'fa-circle-check', color: 'text-emerald-600 bg-emerald-500/15' },
-            { key: 'due', label: 'মোট বাকি', val: formatMoney(totalDue), icon: 'fa-clock', color: 'text-amber-600 bg-amber-500/15' },
-            { key: 'expense', label: 'মোট খরচ', val: formatMoney(totalExp), icon: 'fa-receipt', color: 'text-rose-600 bg-rose-500/15' },
-            { key: 'profit', label: netProfit >= 0 ? 'নিট লাভ' : 'নিট ক্ষতি', val: formatMoney(netProfit), icon: 'fa-chart-line', color: netProfit >= 0 ? 'text-emerald-600 bg-emerald-500/15' : 'text-rose-600 bg-rose-500/15' }
-          ];
-          document.getElementById('dashboardKpis').innerHTML = kpis.map(function (k) {
-            return '<button type="button" data-kpi-detail="' + k.key + '" class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-2 text-left hover:-translate-y-0.5 active:scale-[0.98] transition-all">' +
-              '<span class="w-9 h-9 rounded-2xl flex items-center justify-center ' + k.color + '"><i class="fa-solid ' + k.icon + '"></i></span>' +
-              '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">' + k.label + '</p>' +
-              '<p class="text-lg font-bold tracking-tight">' + k.val + '</p>' +
-            '</button>';
-          }).join('');
+          const profitBg = netProfit >= 0
+            ? 'from-emerald-600 via-emerald-500 to-teal-500 shadow-emerald-500/20'
+            : 'from-rose-600 via-rose-500 to-red-500 shadow-rose-500/20';
+
+          document.getElementById('dashboardKpis').innerHTML =
+            /* Top Highlighted Net Profit / Loss Card */
+            '<button type="button" data-kpi-detail="profit" class="w-full rounded-3xl p-4 sm:p-5 bg-gradient-to-r ' + profitBg + ' text-white shadow-lg flex items-center justify-between gap-3 hover:brightness-105 active:scale-[0.99] transition-all text-left">' +
+              '<div class="flex items-center gap-3.5">' +
+                '<div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl shrink-0">' +
+                  '<i class="fa-solid ' + (netProfit >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down') + '"></i>' +
+                '</div>' +
+                '<div>' +
+                  '<p class="text-xs font-semibold text-white/90">' + (netProfit >= 0 ? 'নিট লাভ (Net Profit)' : 'নিট ক্ষতি (Net Loss)') + '</p>' +
+                  '<p class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mt-0.5">' + formatMoney(netProfit) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="hidden sm:flex items-center gap-1.5 text-[11px] font-bold bg-white/20 px-3 py-1.5 rounded-full">' +
+                '<span>বিস্তারিত</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>' +
+              '</div>' +
+            '</button>' +
+
+            /* Clean 2x2 / 4-column Grid for the 4 Core KPIs */
+            '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
+              '<button type="button" data-kpi-detail="sales" class="glass rounded-3xl p-4 ios-shadow flex items-center gap-3 text-left hover:-translate-y-0.5 active:scale-[0.98] transition-all border-l-4 border-mfBlue">' +
+                '<span class="w-10 h-10 rounded-2xl flex items-center justify-center text-mfBlue bg-blue-500/15 shrink-0"><i class="fa-solid fa-sack-dollar"></i></span>' +
+                '<div class="min-w-0">' +
+                  '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">মোট বিল</p>' +
+                  '<p class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">' + formatMoney(totalSales) + '</p>' +
+                '</div>' +
+              '</button>' +
+              '<button type="button" data-kpi-detail="paid" class="glass rounded-3xl p-4 ios-shadow flex items-center gap-3 text-left hover:-translate-y-0.5 active:scale-[0.98] transition-all border-l-4 border-emerald-500">' +
+                '<span class="w-10 h-10 rounded-2xl flex items-center justify-center text-emerald-600 bg-emerald-500/15 shrink-0"><i class="fa-solid fa-circle-check"></i></span>' +
+                '<div class="min-w-0">' +
+                  '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">পেলাম</p>' +
+                  '<p class="text-base sm:text-lg font-bold tracking-tight text-emerald-600 truncate">' + formatMoney(totalPaid) + '</p>' +
+                '</div>' +
+              '</button>' +
+              '<button type="button" data-kpi-detail="due" class="glass rounded-3xl p-4 ios-shadow flex items-center gap-3 text-left hover:-translate-y-0.5 active:scale-[0.98] transition-all border-l-4 border-amber-500">' +
+                '<span class="w-10 h-10 rounded-2xl flex items-center justify-center text-amber-600 bg-amber-500/15 shrink-0"><i class="fa-solid fa-clock"></i></span>' +
+                '<div class="min-w-0">' +
+                  '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">মোট বাকি</p>' +
+                  '<p class="text-base sm:text-lg font-bold tracking-tight text-amber-600 truncate">' + formatMoney(totalDue) + '</p>' +
+                '</div>' +
+              '</button>' +
+              '<button type="button" data-kpi-detail="expense" class="glass rounded-3xl p-4 ios-shadow flex items-center gap-3 text-left hover:-translate-y-0.5 active:scale-[0.98] transition-all border-l-4 border-rose-500">' +
+                '<span class="w-10 h-10 rounded-2xl flex items-center justify-center text-rose-600 bg-rose-500/15 shrink-0"><i class="fa-solid fa-receipt"></i></span>' +
+                '<div class="min-w-0">' +
+                  '<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">মোট খরচ</p>' +
+                  '<p class="text-base sm:text-lg font-bold tracking-tight text-rose-600 truncate">' + formatMoney(totalExp) + '</p>' +
+                '</div>' +
+              '</button>' +
+            '</div>';
         } else {
           const todayJobs = state.jobs.filter(function (j) { return isInRange(j.createdAt, 'today'); });
           const todaySales = todayJobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
           document.getElementById('dashboardKpis').innerHTML =
-            '<div class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-2"><span class="w-9 h-9 rounded-2xl flex items-center justify-center text-mfBlue bg-blue-500/15"><i class="fa-solid fa-box-archive"></i></span><p class="text-[11px] font-semibold text-slate-500">আজকের অর্ডার রিসিভ</p><p class="text-lg font-bold">' + toBn(todayJobs.length) + 'টি</p></div>' +
-            '<div class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-2"><span class="w-9 h-9 rounded-2xl flex items-center justify-center text-emerald-600 bg-emerald-500/15"><i class="fa-solid fa-sack-dollar"></i></span><p class="text-[11px] font-semibold text-slate-500">আজকের বিক্রির পরিমাণ</p><p class="text-lg font-bold">' + formatMoney(todaySales) + '</p></div>';
+            '<div class="grid grid-cols-2 gap-3">' +
+              '<div class="glass rounded-3xl p-4 ios-shadow flex items-center gap-3 border-l-4 border-mfBlue"><span class="w-10 h-10 rounded-2xl flex items-center justify-center text-mfBlue bg-blue-500/15 shrink-0"><i class="fa-solid fa-box-archive"></i></span><div><p class="text-[11px] font-semibold text-slate-500">আজকের অর্ডার রিসিভ</p><p class="text-lg font-bold">' + toBn(todayJobs.length) + 'টি</p></div></div>' +
+              '<div class="glass rounded-3xl p-4 ios-shadow flex items-center gap-3 border-l-4 border-emerald-500"><span class="w-10 h-10 rounded-2xl flex items-center justify-center text-emerald-600 bg-emerald-500/15 shrink-0"><i class="fa-solid fa-sack-dollar"></i></span><div><p class="text-[11px] font-semibold text-slate-500">আজকের বিলের পরিমাণ</p><p class="text-lg font-bold">' + formatMoney(todaySales) + '</p></div></div>' +
+            '</div>';
         }
 
         document.getElementById('dashStatusSummary').innerHTML = WORK_STATUSES.map(function (st) {
@@ -1726,25 +1800,40 @@
       }
 
       function renderJobCard(j) {
+        const isOwner = state.role === 'owner';
         const opts = WORK_STATUSES.map(function (st) {
           return '<option value="' + esc(st) + '"' + (j.status === st ? ' selected' : '') + '>' + esc(st) + '</option>';
         }).join('');
         const paid = getJobPaid(j);
+        const baseCost = getJobBaseCost(j);
         const due = Math.max(0, Number(j.amount || 0) - paid);
         const dAgo = daysAgo(j.createdAt);
-        const editBtn = state.role === 'owner'
+        const editBtn = isOwner
           ? '<button type="button" data-edit-job="' + esc(j.id) + '" class="w-7 h-7 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 flex items-center justify-center text-xs" title="অর্ডার এডিট (মালিক)"><i class="fa-solid fa-pen"></i></button>'
           : '';
-        const delBtn = state.role === 'owner'
+        const delBtn = isOwner
           ? '<button type="button" data-delete-job="' + esc(j.id) + '" class="w-7 h-7 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 flex items-center justify-center text-xs" title="ডিলেট"><i class="fa-solid fa-trash"></i></button>'
           : '';
         const receiptBtn = '<button type="button" data-receipt-job="' + esc(j.id) + '" class="w-7 h-7 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 flex items-center justify-center text-xs" title="প্রিমিয়াম রসিদ"><i class="fa-solid fa-receipt"></i></button>';
-        const assignRow = state.role === 'owner'
+        const assignRow = isOwner
           ? '<div class="flex items-center justify-between gap-2 text-[11px] pt-1">' +
               '<span class="text-slate-500 truncate"><i class="fa-solid fa-user-check text-purple-500 mr-1"></i>' + (j.assignedTo ? 'দায়িত্ব: <strong class="text-purple-600 dark:text-purple-300">' + esc(j.assignedTo) + '</strong>' : 'কাউকে অ্যাসাইন করা হয়নি') + '</span>' +
               '<button type="button" data-assign-job="' + esc(j.id) + '" class="px-2 py-0.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-300 font-bold shrink-0">' + (j.assignedTo ? 'এডিট' : 'সেট') + '</button>' +
             '</div>'
           : '';
+
+        const moneyGridHtml = isOwner
+          ? '<div class="grid grid-cols-4 gap-1 text-[9px] text-center bg-slate-100/80 dark:bg-white/5 rounded-2xl p-2">' +
+              '<div><span class="text-slate-500 block">মূল খরচ</span><strong class="text-[11px]">' + formatMoney(baseCost) + '</strong></div>' +
+              '<div><span class="text-mfBlue block">আমার বিল</span><strong class="text-[11px] text-mfBlue">' + formatMoney(j.amount) + '</strong></div>' +
+              '<div><span class="text-emerald-600 block">পেলাম</span><strong class="text-[11px] text-emerald-600">' + formatMoney(paid) + '</strong></div>' +
+              '<div><span class="text-rose-500 block">বকেয়া</span><strong class="text-[11px] ' + (due > 0 ? 'text-rose-500' : 'text-emerald-600') + '">' + formatMoney(due) + '</strong></div>' +
+            '</div>'
+          : '<div class="grid grid-cols-3 gap-1 text-[9px] text-center bg-slate-100/80 dark:bg-white/5 rounded-2xl p-2">' +
+              '<div><span class="text-mfBlue block">আমার বিল</span><strong class="text-[11px] text-mfBlue">' + formatMoney(j.amount) + '</strong></div>' +
+              '<div><span class="text-emerald-600 block">পেলাম</span><strong class="text-[11px] text-emerald-600">' + formatMoney(paid) + '</strong></div>' +
+              '<div><span class="text-rose-500 block">বকেয়া</span><strong class="text-[11px] ' + (due > 0 ? 'text-rose-500' : 'text-emerald-600') + '">' + formatMoney(due) + '</strong></div>' +
+            '</div>';
 
         const docsHtml = (Array.isArray(j.attachments) && j.attachments.length > 0)
           ? '<div class="flex flex-wrap gap-1.5 pt-1">' + j.attachments.map(function (doc, idx) {
@@ -1767,11 +1856,7 @@
             '<span class="font-semibold truncate">' + esc(j.serviceName) + '</span>' +
             '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">' + esc(j.paymentMethod || 'ক্যাশ') + '</span>' +
           '</div>' +
-          '<div class="grid grid-cols-3 gap-1.5 text-[10px] text-center bg-slate-100/80 dark:bg-white/5 rounded-2xl p-2">' +
-            '<div><span class="text-slate-500 block">মূল খরচ</span><strong class="text-xs">' + formatMoney(j.amount) + '</strong></div>' +
-            '<div><span class="text-slate-500 block">দিলো</span><strong class="text-xs text-emerald-600">' + formatMoney(paid) + '</strong></div>' +
-            '<div><span class="text-slate-500 block">বকেয়া</span><strong class="text-xs ' + (due > 0 ? 'text-rose-500' : 'text-emerald-600') + '">' + formatMoney(due) + '</strong></div>' +
-          '</div>' +
+          moneyGridHtml +
           docsHtml +
           assignRow +
           '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-white/10">' +
@@ -1786,30 +1871,68 @@
         const paid = getJobPaid(j);
         const due = Math.max(0, Number(j.amount || 0) - paid);
         const logo = state.globalLogoDataUrl || state.heroWatermarkDataUrl || DEFAULT_BRAND_SVG;
-        const win = window.open('', '_blank', 'width=420,height=660');
+        const dateStr = j.createdAt ? new Date(j.createdAt).toLocaleDateString('bn-BD') : new Date().toLocaleDateString('bn-BD');
+        const win = window.open('', '_blank', 'width=460,height=740');
         if (!win) { showToast('পপআপ ব্লক করা আছে, অনুগ্রহ করে Allow করুন', 'error'); return; }
-        win.document.write('<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>রসিদ - ' + esc(j.billNo) + '</title>' +
-          '<style>body{font-family:sans-serif;background:#f4f7fb;padding:20px;color:#111}' +
-          '.card{background:#fff;border-radius:18px;padding:22px;max-width:360px;margin:auto;box-shadow:0 10px 30px rgba(0,0,0,.08);border-top:5px solid #0066CC}' +
-          '.head{text-align:center;border-bottom:1px dashed #cbd5e1;padding-bottom:14px;margin-bottom:14px}' +
-          '.head img{max-height:58px;margin-bottom:6px;object-fit:contain}' +
-          '.row{display:flex;justify-content:space-between;font-size:13px;margin:8px 0}' +
-          '.total{font-size:15px;font-weight:bold;border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px;color:#0F2B6B}' +
-          '.btn{width:100%;margin-top:16px;padding:10px;border:none;border-radius:10px;background:#0066CC;color:#fff;font-weight:bold;cursor:pointer}' +
-          '@media print{.btn{display:none}body{background:#fff;padding:0}.card{box-shadow:none}}</style></head><body>' +
-          '<div class="card"><div class="head"><img src="' + logo + '" alt="MF"><h2 style="margin:0;font-size:18px">MF ENTERPRISE</h2>' +
-          '<p style="margin:2px 0;font-size:11px;color:#475569">IT SERVICES • TRAVELS • DIGITAL SOLUTIONS</p>' +
-          '<p style="margin:2px 0;font-size:10px;color:#64748b">চৈনপুর, টনকী, বাঙ্গরা, কুমিল্লা। | ০১৬২১-৮৬১৬৩১</p></div>' +
-          '<div class="row"><span>বিল নং:</span><strong>' + esc(toBn(j.billNo)) + '</strong></div>' +
-          '<div class="row"><span>গ্রাহক:</span><strong>' + esc(j.customer) + '</strong></div>' +
-          '<div class="row"><span>মোবাইল:</span><span>' + esc(toBn(j.phone)) + '</span></div>' +
-          '<div class="row"><span>সেবা:</span><span>' + esc(j.serviceName) + '</span></div>' +
-          '<div class="row"><span>পেমেন্ট মাধ্যম:</span><span>' + esc(j.paymentMethod || 'ক্যাশ') + '</span></div>' +
-          '<div class="row total"><span>মূল খরচ:</span><span>৳' + toBn(j.amount) + '</span></div>' +
-          '<div class="row"><span>গ্রাহক দিলো:</span><strong style="color:#059669">৳' + toBn(paid) + '</strong></div>' +
-          '<div class="row"><span>বকেয়া রইলো:</span><strong style="color:#e11d48">৳' + toBn(due) + '</strong></div>' +
-          '<p style="text-align:center;font-size:11px;color:#64748b;margin-top:14px">আমাদের সাথে থাকার জন্য ধন্যবাদ!</p>' +
-          '<button class="btn" onclick="window.print()">প্রিন্ট করুন</button></div></body></html>');
+        win.document.write(
+          '<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>রসিদ - ' + esc(j.billNo) + '</title>' +
+          '<style>' +
+            '*{box-sizing:border-box}' +
+            'body{font-family:"Hind Siliguri",sans-serif;background:#eef2f7;padding:20px;color:#0f172a;margin:0}' +
+            '.receipt{position:relative;overflow:hidden;background:#fff;border-radius:18px;padding:24px;max-width:400px;margin:auto;box-shadow:0 12px 32px rgba(15,43,107,.12);border-top:6px solid #0066CC}' +
+            '.watermark{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);width:230px;height:230px;object-fit:contain;opacity:0.08;pointer-events:none;z-index:0}' +
+            '.content{position:relative;z-index:1}' +
+            '.head{text-align:center;border-bottom:2px dashed #cbd5e1;padding-bottom:14px;margin-bottom:14px}' +
+            '.head img{max-height:54px;margin-bottom:6px;object-fit:contain}' +
+            '.head h2{margin:0;font-size:20px;color:#0F2B6B;letter-spacing:0.5px}' +
+            '.head p{margin:2px 0;font-size:11px;color:#475569}' +
+            '.meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px;background:#f8fafc;padding:8px 10px;border-radius:10px}' +
+            '.row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #f1f5f9}' +
+            '.row.last{border-bottom:none}' +
+            '.summary{background:#f1f5f9;border-radius:12px;padding:10px 12px;margin-top:12px}' +
+            '.sum-row{display:flex;justify-content:space-between;font-size:13px;margin:5px 0}' +
+            '.sum-total{font-size:15px;font-weight:bold;color:#0F2B6B;border-bottom:1px dashed #cbd5e1;padding-bottom:6px;margin-bottom:6px}' +
+            '.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:bold;background:' + (due === 0 ? '#dcfce7;color:#15803d' : '#fee2e2;color:#b91c1c') + '}' +
+            '.sigs{display:flex;justify-content:space-between;gap:24px;margin-top:44px;text-align:center}' +
+            '.sig-box{flex:1;border-top:1.5px solid #475569;padding-top:6px;font-size:11px;font-weight:600;color:#334155}' +
+            '.foot{text-align:center;font-size:10px;color:#64748b;margin-top:18px;border-top:1px dashed #cbd5e1;padding-top:10px}' +
+            '.btn{width:100%;margin-top:16px;padding:11px;border:none;border-radius:12px;background:#0066CC;color:#fff;font-weight:bold;font-size:13px;cursor:pointer}' +
+            '@media print{.btn{display:none}body{background:#fff;padding:0}.receipt{box-shadow:none;border-radius:0;max-width:100%}}' +
+          '</style></head><body>' +
+          '<div class="receipt">' +
+            '<img class="watermark" src="' + logo + '" alt="MF Watermark" />' +
+            '<div class="content">' +
+              '<div class="head">' +
+                '<img src="' + logo + '" alt="MF" />' +
+                '<h2>MF ENTERPRISE</h2>' +
+                '<p style="font-weight:600;color:#0066CC">IT SERVICES • TRAVELS • DIGITAL SOLUTIONS</p>' +
+                '<p>চৈনপুর, টনকী, বাঙ্গরা, কুমিল্লা। • ০১৬২১-৮৬১৬৩১, ০১৩২৫-৯৫৮৪৮৪</p>' +
+              '</div>' +
+              '<div class="meta">' +
+                '<span>বিল নং: <strong>' + esc(toBn(j.billNo)) + '</strong></span>' +
+                '<span>তারিখ: <strong>' + esc(dateStr) + '</strong></span>' +
+              '</div>' +
+              '<div class="row"><span>গ্রাহকের নাম:</span><strong>' + esc(j.customer) + '</strong></div>' +
+              '<div class="row"><span>মোবাইল নম্বর:</span><span>' + esc(toBn(j.phone)) + '</span></div>' +
+              '<div class="row"><span>সেবার বিবরণ:</span><strong>' + esc(j.serviceName) + '</strong></div>' +
+              '<div class="row"><span>পেমেন্ট মাধ্যম:</span><span>' + esc(j.paymentMethod || 'ক্যাশ') + '</span></div>' +
+              '<div class="row last"><span>কাজের স্ট্যাটাস:</span><span>' + esc(j.status) + '</span></div>' +
+              '<div class="summary">' +
+                '<div class="sum-row sum-total"><span>মোট বিল:</span><span>৳' + toBn(j.amount) + '</span></div>' +
+                '<div class="sum-row"><span>পরিশোধিত (পেলাম):</span><strong style="color:#059669">৳' + toBn(paid) + '</strong></div>' +
+                '<div class="sum-row"><span>বকেয়া রইলো:</span><strong style="color:#e11d48">৳' + toBn(due) + '</strong></div>' +
+                '<div class="sum-row" style="margin-top:8px;align-items:center"><span>পেমেন্ট অবস্থা:</span><span class="badge">' + (due === 0 ? 'পরিশোধিত' : 'বাকি আছে') + '</span></div>' +
+              '</div>' +
+              '<div class="sigs">' +
+                '<div class="sig-box">গ্রাহকের স্বাক্ষর</div>' +
+                '<div class="sig-box">কর্তৃপক্ষের স্বাক্ষর</div>' +
+              '</div>' +
+              '<div class="foot">আমাদের সেবা গ্রহণ করার জন্য আপনাকে আন্তরিক ধন্যবাদ!<br/>সফটওয়্যার: MF ENTERPRISE Digital POS</div>' +
+            '</div>' +
+          '</div>' +
+          '<button class="btn" onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button>' +
+          '</body></html>'
+        );
         win.document.close();
       }
 
@@ -1822,14 +1945,14 @@
 
         if (key === 'expense') {
           titleEl.textContent = 'মোট খরচের তালিকা';
-          subEl.textContent = 'মোট ' + toBn(exps.length) + 'টি খরচ';
+          subEl.textContent = 'দোকান খরচ (' + toBn(exps.length) + 'টি) + কাজের মূল খরচ';
           listEl.innerHTML = exps.map(function (e) {
             return '<div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 flex items-center justify-between gap-2"><div><p class="font-bold text-xs">' + esc(e.title) + '</p><p class="text-[10px] text-slate-500">' + new Date(e.createdAt).toLocaleDateString('bn-BD') + '</p></div><span class="font-bold text-xs text-rose-600">' + formatMoney(e.amount) + '</span></div>';
           }).join('') || '<p class="text-xs text-slate-400 text-center py-4">কোনো খরচ নেই</p>';
         } else {
           let filtered = jobs;
-          let title = 'মোট বিক্রির তালিকা';
-          if (key === 'paid') { filtered = jobs.filter(function (j) { return getJobPaid(j) > 0; }); title = 'পরিশোধিত কাজের তালিকা'; }
+          let title = 'মোট বিলের তালিকা';
+          if (key === 'paid') { filtered = jobs.filter(function (j) { return getJobPaid(j) > 0; }); title = 'পেলাম (পরিশোধিত) তালিকা'; }
           if (key === 'due') { filtered = jobs.filter(function (j) { return getJobPaid(j) < Number(j.amount || 0); }); title = 'বাকি কাজের তালিকা'; }
           if (key === 'profit') { title = 'আয়-ব্যয় ও নিট লাভ/ক্ষতি সারসংক্ষেপ'; }
           titleEl.textContent = title;
@@ -1857,8 +1980,8 @@
         document.getElementById('ctTitle').textContent = customerName;
         document.getElementById('ctSubtitle').textContent = 'মোট ' + toBn(jobs.length) + 'টি কাজ (প্রথমে চলমান, তারপর পূর্বের ইতিহাস)';
         document.getElementById('ctSummary').innerHTML =
-          '<div class="p-2 rounded-2xl bg-slate-100/80 dark:bg-white/5"><p class="text-[10px] text-slate-500">মূল খরচ</p><p class="text-xs font-bold">' + formatMoney(total) + '</p></div>' +
-          '<div class="p-2 rounded-2xl bg-emerald-500/10"><p class="text-[10px] text-emerald-600">পরিশোধিত</p><p class="text-xs font-bold text-emerald-600">' + formatMoney(paid) + '</p></div>' +
+          '<div class="p-2 rounded-2xl bg-slate-100/80 dark:bg-white/5"><p class="text-[10px] text-slate-500">আমার বিল</p><p class="text-xs font-bold">' + formatMoney(total) + '</p></div>' +
+          '<div class="p-2 rounded-2xl bg-emerald-500/10"><p class="text-[10px] text-emerald-600">পেলাম</p><p class="text-xs font-bold text-emerald-600">' + formatMoney(paid) + '</p></div>' +
           '<div class="p-2 rounded-2xl bg-rose-500/10"><p class="text-[10px] text-rose-500">বকেয়া</p><p class="text-xs font-bold text-rose-500">' + formatMoney(due) + '</p></div>';
 
         const renderRow = function (j) {
@@ -1868,7 +1991,7 @@
           const p = getJobPaid(j);
           return '<div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 flex flex-col gap-1.5">' +
             '<div class="flex items-center justify-between gap-2"><span class="font-bold text-xs">' + esc(j.serviceName) + '</span><span class="text-xs font-bold text-mfBlue">' + formatMoney(j.amount) + '</span></div>' +
-            '<div class="flex items-center justify-between gap-2 text-[10px] text-slate-500"><span>' + new Date(j.createdAt).toLocaleDateString('bn-BD') + ' • ' + esc(j.paymentMethod || 'ক্যাশ') + ' • দিলো ' + formatMoney(p) + '</span>' +
+            '<div class="flex items-center justify-between gap-2 text-[10px] text-slate-500"><span>' + new Date(j.createdAt).toLocaleDateString('bn-BD') + ' • ' + esc(j.paymentMethod || 'ক্যাশ') + ' • পেলাম ' + formatMoney(p) + '</span>' +
             '<select data-job-status-id="' + esc(j.id) + '" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800">' + opts + '</select></div></div>';
         };
 
@@ -1882,13 +2005,15 @@
       }
 
       function renderServiceDetail() {
+        const isOwner = state.role === 'owner';
         const srv = state.services.find(function (s) { return s.id === state.selectedServiceId; }) || state.services[0];
         const allSrvJobs = state.jobs.filter(function (j) { return j.serviceId === srv.id; });
         const rangedJobs = allSrvJobs.filter(function (j) { return isInRange(j.createdAt, state.serviceDetailRange); });
         const rangedExps = state.expenses.filter(function (e) { return e.serviceId === srv.id && isInRange(e.createdAt, state.serviceDetailRange); });
 
         const srvIncome = rangedJobs.reduce(function (s, j) { return s + getJobPaid(j); }, 0);
-        const srvExpense = rangedExps.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+        const srvBaseCost = rangedJobs.reduce(function (s, j) { return s + getJobBaseCost(j); }, 0);
+        const srvExpense = rangedExps.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0) + srvBaseCost;
         const srvProfit = srvIncome - srvExpense;
 
         document.getElementById('serviceDetailHero').innerHTML =
@@ -1897,16 +2022,25 @@
             '<span class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ' + srv.color + '"><i class="fa-solid ' + srv.icon + '"></i></span>' +
             '<div><h3 class="font-bold text-lg">' + esc(srv.name) + '</h3><p class="text-xs text-slate-500">মোট কাজ: ' + toBn(allSrvJobs.length) + 'টি • ম্যানুয়াল রেট সিস্টেম</p></div></div>';
 
+        const addExpBtn = document.getElementById('serviceDetailAddExpenseBtn');
+        if (addExpBtn) addExpBtn.classList.toggle('hidden', !isOwner);
+
         document.querySelectorAll('.sd-range-btn').forEach(function (btn) {
           const active = btn.getAttribute('data-sd-range') === state.serviceDetailRange;
           btn.className = 'sd-range-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all ' + (active ? 'bg-mfBlue text-white shadow' : 'text-slate-600 dark:text-slate-300');
         });
 
-        document.getElementById('serviceDetailStats').innerHTML =
-          '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">কাজের সংখ্যা</p><p class="text-lg font-bold mt-0.5 text-mfBlue">' + toBn(rangedJobs.length) + 'টি</p></div>' +
-          '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">মোট আয় (জমা)</p><p class="text-lg font-bold mt-0.5 text-emerald-600">' + formatMoney(srvIncome) + '</p></div>' +
-          '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">মোট ব্যয়</p><p class="text-lg font-bold mt-0.5 text-rose-600">' + formatMoney(srvExpense) + '</p></div>' +
-          '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">' + (srvProfit >= 0 ? 'লাভ' : 'ক্ষতি') + '</p><p class="text-lg font-bold mt-0.5 ' + (srvProfit >= 0 ? 'text-emerald-600' : 'text-rose-600') + '">' + formatMoney(srvProfit) + '</p></div>';
+        if (isOwner) {
+          document.getElementById('serviceDetailStats').innerHTML =
+            '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">কাজের সংখ্যা</p><p class="text-lg font-bold mt-0.5 text-mfBlue">' + toBn(rangedJobs.length) + 'টি</p></div>' +
+            '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">মোট আয় (পেলাম)</p><p class="text-lg font-bold mt-0.5 text-emerald-600">' + formatMoney(srvIncome) + '</p></div>' +
+            '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">মোট ব্যয়</p><p class="text-lg font-bold mt-0.5 text-rose-600">' + formatMoney(srvExpense) + '</p></div>' +
+            '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">' + (srvProfit >= 0 ? 'লাভ' : 'ক্ষতি') + '</p><p class="text-lg font-bold mt-0.5 ' + (srvProfit >= 0 ? 'text-emerald-600' : 'text-rose-600') + '">' + formatMoney(srvProfit) + '</p></div>';
+        } else {
+          document.getElementById('serviceDetailStats').innerHTML =
+            '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">কাজের সংখ্যা</p><p class="text-lg font-bold mt-0.5 text-mfBlue">' + toBn(rangedJobs.length) + 'টি</p></div>' +
+            '<div class="glass rounded-2xl p-3.5 ios-shadow"><p class="text-[11px] text-slate-500 font-semibold">মোট আয় (পেলাম)</p><p class="text-lg font-bold mt-0.5 text-emerald-600">' + formatMoney(srvIncome) + '</p></div>';
+        }
 
         const tabs = ['সব'].concat(WORK_STATUSES);
         document.getElementById('serviceDetailTabs').innerHTML = tabs.map(function (t) {
@@ -1955,11 +2089,12 @@
       function renderFinance() {
         const totalSales = state.jobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
         const totalPaid = state.jobs.reduce(function (s, j) { return s + getJobPaid(j); }, 0);
-        const totalExp = state.expenses.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+        const totalBaseCost = state.jobs.reduce(function (s, j) { return s + getJobBaseCost(j); }, 0);
+        const totalExp = state.expenses.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0) + totalBaseCost;
         const net = totalPaid - totalExp;
         const cards = [
-          { label: 'মোট বিক্রি', val: formatMoney(totalSales), cls: 'text-mfBlue' },
-          { label: 'মোট পরিশোধিত', val: formatMoney(totalPaid), cls: 'text-emerald-600' },
+          { label: 'মোট বিল', val: formatMoney(totalSales), cls: 'text-mfBlue' },
+          { label: 'মোট পেলাম', val: formatMoney(totalPaid), cls: 'text-emerald-600' },
           { label: 'মোট খরচ', val: formatMoney(totalExp), cls: 'text-rose-600' },
           { label: net >= 0 ? 'নিট লাভ' : 'নিট ক্ষতি', val: formatMoney(net), cls: net >= 0 ? 'text-emerald-600' : 'text-rose-600' }
         ];
@@ -2068,6 +2203,10 @@
       }
 
       function openNewJobModal(defaultServiceId, editJob) {
+        const isOwner = state.role === 'owner';
+        const costWrap = document.getElementById('njCostWrap');
+        if (costWrap) costWrap.classList.toggle('hidden', !isOwner);
+
         const srvSel = document.getElementById('njService');
         srvSel.innerHTML = state.services.map(function (s) {
           return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>';
@@ -2086,6 +2225,7 @@
           srvSel.value = editJob.serviceId || state.services[0].id;
           document.getElementById('njCustomer').value = editJob.customer || '';
           document.getElementById('njPhone').value = editJob.phone || '';
+          document.getElementById('njCost').value = getJobBaseCost(editJob) || '';
           document.getElementById('njAmount').value = editJob.amount || '';
           document.getElementById('njPaid').value = getJobPaid(editJob);
           document.getElementById('njMethod').value = editJob.paymentMethod || 'ক্যাশ';
@@ -2097,6 +2237,7 @@
           document.getElementById('njModalTitle').innerHTML = '<i class="fa-solid fa-receipt text-mfBlue"></i> নতুন বিল / অর্ডার';
           document.getElementById('njEditId').value = '';
           srvSel.value = defaultServiceId || state.services[0].id;
+          document.getElementById('njCost').value = '';
           document.getElementById('njAmount').value = '';
           document.getElementById('njPaid').value = '';
           document.getElementById('njCustomer').value = '';
@@ -2207,14 +2348,15 @@
       function generateReportText(type) {
         const nowStr = new Date().toLocaleString('bn-BD');
         const totalSales = state.jobs.reduce(function (s, j) { return s + Number(j.amount || 0); }, 0);
+        const totalBaseCost = state.jobs.reduce(function (s, j) { return s + getJobBaseCost(j); }, 0);
         const totalPaid = state.jobs.reduce(function (s, j) { return s + getJobPaid(j); }, 0);
         const totalDue = Math.max(0, totalSales - totalPaid);
-        const totalExp = state.expenses.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+        const totalExp = state.expenses.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0) + totalBaseCost;
         const net = totalPaid - totalExp;
         const lines = ['==============================', 'MF ENTERPRISE — রিপোর্ট', 'তারিখ: ' + nowStr, '=============================='];
         if (type === 'finance' || type === 'all') {
-          lines.push('মোট বিক্রি: ৳' + toBn(totalSales));
-          lines.push('মোট পরিশোধিত: ৳' + toBn(totalPaid));
+          lines.push('মোট বিল: ৳' + toBn(totalSales));
+          lines.push('মোট পেলাম: ৳' + toBn(totalPaid));
           lines.push('মোট বাকি: ৳' + toBn(totalDue));
           lines.push('মোট খরচ: ৳' + toBn(totalExp));
           lines.push((net >= 0 ? 'নিট লাভ: ৳' : 'নিট ক্ষতি: ৳') + toBn(net));
@@ -2252,6 +2394,17 @@
         updateBadges();
         navigate(state.currentView || 'dashboard', true);
         pullFromSupabase();
+
+        // Hardware / Browser Back Button Support
+        onId('headerBackBtn', 'click', goBack);
+        window.addEventListener('popstate', function () {
+          if (navHistory.length > 0) {
+            const prev = navHistory.pop();
+            navigate(prev, true);
+          } else if (state.currentView !== 'dashboard') {
+            navigate('dashboard', true);
+          }
+        });
 
         window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstallPrompt = e; });
         onId('loginInstallAppBtn', 'click', handleInstallAppClick);
@@ -2392,7 +2545,7 @@
           saveState(); applyTheme();
         });
 
-        // Document attachment upload (Auto-resize JPEG/PNG to <= 600KB & PDF)
+        // Document attachment upload
         onId('njDocInput', 'change', function (e) {
           const files = Array.from(e.target.files || []);
           files.forEach(function (file) {
@@ -2429,13 +2582,14 @@
           const srv = state.services.find(function (s) { return s.id === srvId; }) || state.services[0];
           const customer = document.getElementById('njCustomer').value.trim();
           const phone = document.getElementById('njPhone').value.trim();
+          const baseCost = state.role === 'owner' ? Number(document.getElementById('njCost').value || 0) : 0;
           const amount = Number(document.getElementById('njAmount').value || 0);
           const paidAmount = Number(document.getElementById('njPaid').value || 0);
           const paymentMethod = document.getElementById('njMethod').value;
           const status = document.getElementById('njStatus').value;
           const note = document.getElementById('njNote').value.trim();
           if (!customer) { showToast('গ্রাহকের নাম লিখুন!', 'error'); return; }
-          if (amount <= 0) { showToast('সঠিক মূল খরচ (৳) লিখুন!', 'error'); return; }
+          if (amount <= 0) { showToast('সঠিক আমার বিল (৳) লিখুন!', 'error'); return; }
 
           if (editId) {
             const job = state.jobs.find(function (j) { return j.id === editId; });
@@ -2444,6 +2598,7 @@
               job.serviceName = srv ? srv.name : job.serviceName;
               job.customer = customer;
               job.phone = phone;
+              if (state.role === 'owner') job.baseCost = baseCost;
               job.amount = amount;
               job.paidAmount = paidAmount;
               job.paymentMethod = paymentMethod;
@@ -2462,7 +2617,7 @@
               serviceId: srv ? srv.id : 's1',
               serviceName: srv ? srv.name : 'সেবা',
               customer: customer, phone: phone, qty: 1,
-              amount: amount, paidAmount: paidAmount, paymentMethod: paymentMethod,
+              baseCost: baseCost, amount: amount, paidAmount: paidAmount, paymentMethod: paymentMethod,
               paymentStatus: paidAmount >= amount ? 'পরিশোধিত' : 'বাকি',
               status: status, note: note,
               attachments: JSON.parse(JSON.stringify(pendingJobDocs)),
@@ -2476,7 +2631,7 @@
           pendingJobDocs = [];
         });
 
-        // Expense Save (Supports Service Binding)
+        // Expense Save
         onId('saveExpenseBtn', 'click', function () {
           const serviceId = (document.getElementById('expServiceId') || {}).value || '';
           const title = document.getElementById('expTitle').value.trim();
