@@ -312,13 +312,30 @@
         <div class="flex flex-col gap-5">
           <!-- Compact Greeting Hero Card + Right-Aligned Calendar Toggle Pills -->
           <div class="flex flex-col gap-2.5">
-            <div class="glass rounded-3xl p-4 sm:p-5 ios-shadow bg-gradient-to-br from-[#0F2B6B] via-[#0066CC] to-[#00B4D8] text-white border-0 flex items-center justify-between gap-3 relative overflow-hidden">
-              <div class="min-w-0 relative z-10 flex-1">
-                <p class="text-[11px] text-cyan-100 font-semibold leading-none">আসসালামু আলাইকুম,</p>
-                <h2 id="dashGreetingTitle" class="text-lg sm:text-xl font-extrabold leading-snug mt-0.5 break-words">মোঃ ফারুক</h2>
-                <p id="dashGreetingDay" class="text-xs text-cyan-100/90 font-semibold mt-0.5"></p>
+            <div class="glass rounded-3xl p-4 sm:p-5 ios-shadow bg-gradient-to-br from-[#0F2B6B] via-[#0066CC] to-[#00B4D8] text-white border-0 flex flex-col gap-3 relative overflow-hidden">
+              <div class="flex items-center justify-between gap-3 relative z-10">
+                <div class="min-w-0 flex-1">
+                  <p class="text-[11px] text-cyan-100 font-semibold leading-none">আসসালামু আলাইকুম,</p>
+                  <h2 id="dashGreetingTitle" class="text-lg sm:text-xl font-extrabold leading-snug mt-0.5 break-words">মোঃ ফারুক</h2>
+                  <p id="dashGreetingDay" class="text-xs text-cyan-100/90 font-semibold mt-0.5"></p>
+                </div>
+                <div class="flex flex-col items-end gap-1.5 shrink-0">
+                  <span id="dashMonthBadge" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-white whitespace-nowrap"></span>
+                  <button id="heroFinToggleBtn" type="button" class="hidden text-[11px] font-bold px-3 py-1 rounded-full bg-white text-[#0F2B6B] hover:bg-cyan-50 shadow-sm flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-eye text-[10px]"></i> <span>দেখবো</span>
+                  </button>
+                </div>
               </div>
-              <span id="dashMonthBadge" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-white shrink-0 relative z-10 whitespace-nowrap"></span>
+              <!-- Owner Only Private Finance Summary Drawer -->
+              <div id="heroFinPanel" class="hidden relative z-10 pt-3 border-t border-white/20 flex flex-col gap-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-hf-range="today" class="hf-range-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-white text-[#0F2B6B]">দৈনিক</button>
+                  <button type="button" data-hf-range="week" class="hf-range-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-white/15 text-white hover:bg-white/25">সাপ্তাহিক</button>
+                  <button type="button" data-hf-range="month" class="hf-range-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-white/15 text-white hover:bg-white/25">মাসিক</button>
+                  <button type="button" data-hf-range="all" class="hf-range-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-white/15 text-white hover:bg-white/25">এপর্যন্ত</button>
+                </div>
+                <div id="heroFinStats" class="grid grid-cols-3 gap-2 text-center"></div>
+              </div>
             </div>
 
             <!-- 3 Round Calendar Toggle Buttons (Right Aligned) -->
@@ -1199,6 +1216,8 @@
       let pendingChatImage = '';
       let deferredInstallPrompt = null;
       let activeCalendarType = '';
+      let heroFinVisible = false;
+      let heroFinRange = 'today';
       function seedDefaults() {
         state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
         state.staff = [
@@ -1754,6 +1773,7 @@
         document.getElementById('dashGreetingTitle').textContent = getCurrentActorName();
         document.getElementById('dashGreetingDay').textContent = 'আজকে ' + cal.dayName;
         renderCalendarToggle();
+        renderHeroFinance();
 
         const allJobs = state.jobs;
         const totalFiles = allJobs.length;
@@ -1977,6 +1997,44 @@
       }
 
       /* =========================================================
+         1B. OWNER-ONLY HERO PRIVATE FINANCE SUMMARY
+      ========================================================== */
+      function renderHeroFinance() {
+        const isOwner = state.role === 'owner';
+        const toggleBtn = document.getElementById('heroFinToggleBtn');
+        const panel = document.getElementById('heroFinPanel');
+        if (!toggleBtn || !panel) return;
+        toggleBtn.classList.toggle('hidden', !isOwner);
+        if (!isOwner) {
+          heroFinVisible = false;
+          panel.classList.add('hidden');
+          return;
+        }
+        toggleBtn.innerHTML = heroFinVisible
+          ? '<i class="fa-solid fa-eye-slash text-[10px]"></i> <span>লুকান</span>'
+          : '<i class="fa-solid fa-eye text-[10px]"></i> <span>দেখবো</span>';
+        panel.classList.toggle('hidden', !heroFinVisible);
+        if (!heroFinVisible) return;
+
+        document.querySelectorAll('.hf-range-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-hf-range') === heroFinRange;
+          btn.className = 'hf-range-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all ' +
+            (active ? 'bg-white text-[#0F2B6B] shadow-sm' : 'bg-white/15 text-white hover:bg-white/25');
+        });
+
+        const rJobs = state.jobs.filter(function (j) { return isInRange(j.createdAt, heroFinRange); });
+        const rExps = state.expenses.filter(function (e) { return isInRange(e.createdAt, heroFinRange); });
+        const income = rJobs.reduce(function (s, j) { return s + getJobPaid(j); }, 0);
+        const expense = rJobs.reduce(function (s, j) { return s + getJobBaseCost(j); }, 0) + rExps.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+        const profit = income - expense;
+
+        document.getElementById('heroFinStats').innerHTML =
+          '<div class="rounded-2xl bg-white/15 backdrop-blur-sm p-2"><p class="text-[10px] text-cyan-100">মোট আয়</p><p class="text-xs sm:text-sm font-extrabold mt-0.5">' + formatMoney(income) + '</p></div>' +
+          '<div class="rounded-2xl bg-white/15 backdrop-blur-sm p-2"><p class="text-[10px] text-cyan-100">মোট ব্যয়</p><p class="text-xs sm:text-sm font-extrabold mt-0.5">' + formatMoney(expense) + '</p></div>' +
+          '<div class="rounded-2xl bg-white/15 backdrop-blur-sm p-2"><p class="text-[10px] text-cyan-100">' + (profit >= 0 ? 'মোট লাভ' : 'মোট ক্ষতি') + '</p><p class="text-xs sm:text-sm font-extrabold mt-0.5 ' + (profit >= 0 ? 'text-emerald-200' : 'text-rose-200') + '">' + formatMoney(profit) + '</p></div>';
+      }
+
+      /* =========================================================
          2. ORDER / JOB CARD (Screenshot Redesign with 4-Step Progress Bar)
       ========================================================== */
       function renderJobCard(j) {
@@ -1985,6 +2043,16 @@
         const due = Math.max(0, Number(j.amount || 0) - paid);
         const step = getStatusStep(j.status);
         const dStr = j.createdAt ? new Date(j.createdAt).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+        const CARD_BORDER_STYLES = {
+          'সম্পন্ন': 'border-2 border-emerald-400 shadow-[0_0_18px_rgba(16,185,129,0.28)]',
+          'ডেলিভারড': 'border-2 border-emerald-400 shadow-[0_0_18px_rgba(16,185,129,0.28)]',
+          'পেন্ডিং': 'border-2 border-amber-400/80 shadow-[0_0_14px_rgba(245,158,11,0.18)]',
+          'হাতে আছে': 'border-2 border-sky-400/80 shadow-[0_0_14px_rgba(14,165,233,0.18)]',
+          'জমা দিয়েছি': 'border-2 border-purple-400/80 shadow-[0_0_14px_rgba(168,85,247,0.18)]',
+          'রিজেক্ট': 'border-2 border-rose-400/90 shadow-[0_0_14px_rgba(244,63,94,0.2)]'
+        };
+        const cardBorderCls = CARD_BORDER_STYLES[j.status] || '';
 
         const segColor = function (n) {
           if (j.status === 'রিজেক্ট') return 'bg-rose-500';
@@ -2008,7 +2076,7 @@
           ? '<button type="button" data-delete-job="' + esc(j.id) + '" class="w-9 h-9 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 flex items-center justify-center text-xs" title="ডিলেট"><i class="fa-solid fa-trash"></i></button>'
           : '';
 
-        return '<div class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-3">' +
+        return '<div class="glass rounded-3xl p-4 ios-shadow flex flex-col gap-3 transition-all ' + cardBorderCls + '">' +
           '<div class="flex items-start gap-3">' +
             '<span class="w-11 h-11 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 font-bold text-sm flex items-center justify-center shrink-0">' + esc(getInitials(j.customer)) + '</span>' +
             '<div class="min-w-0 flex-1">' +
@@ -2395,6 +2463,11 @@
 
         onId('headerBackBtn', 'click', goBack);
         window.addEventListener('popstate', goBack);
+        onId('heroFinToggleBtn', 'click', function () {
+          if (state.role !== 'owner') return;
+          heroFinVisible = !heroFinVisible;
+          renderHeroFinance();
+        });
         onId('dashSearchInput', 'keydown', function (e) {
           if (e.key === 'Enter') {
             document.getElementById('jobSearchInput').value = e.target.value;
@@ -2439,6 +2512,37 @@
         onId('openSidebarBtn', 'click', function () { toggleSidebar(true); });
         onId('closeSidebarBtn', 'click', function () { toggleSidebar(false); });
         onId('sidebarOverlay', 'click', function () { toggleSidebar(false); });
+
+        /* Touch Swipe Gesture: বামদিক থেকে ডানদিকে স্লাইড করলে সাইডবার খুলবে, বামদিকে স্লাইড করলে বন্ধ হবে */
+        (function initSidebarSwipe() {
+          let touchStartX = 0;
+          let touchStartY = 0;
+          let isEdgeSwipe = false;
+
+          document.addEventListener('touchstart', function (e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            const sb = document.getElementById('sidebar');
+            const isOpen = sb && !sb.classList.contains('-translate-x-full');
+            isEdgeSwipe = (!isOpen && touchStartX <= 40) || isOpen;
+          }, { passive: true });
+
+          document.addEventListener('touchend', function (e) {
+            if (!isEdgeSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dy) > Math.abs(dx)) return;
+            const sb = document.getElementById('sidebar');
+            const isOpen = sb && !sb.classList.contains('-translate-x-full');
+            if (!isOpen && dx > 60) {
+              toggleSidebar(true);
+            } else if (isOpen && dx < -60) {
+              toggleSidebar(false);
+            }
+            isEdgeSwipe = false;
+          }, { passive: true });
+        })();
         onId('warningBellBtn', 'click', function () { openWarningPopupIfNeeded(false); });
         onId('headerThemeBtn', 'click', function () {
           const order = ['light', 'dark', 'auto'];
@@ -2583,6 +2687,7 @@
 
         document.body.addEventListener('click', function (e) {
           const calBtn = e.target.closest('[data-cal-toggle]'); if (calBtn) { const t = calBtn.getAttribute('data-cal-toggle'); activeCalendarType = (activeCalendarType === t) ? '' : t; renderCalendarToggle(); return; }
+          const hfBtn = e.target.closest('[data-hf-range]'); if (hfBtn) { heroFinRange = hfBtn.getAttribute('data-hf-range'); renderHeroFinance(); return; }
           const closeBtn = e.target.closest('[data-close-modal]'); if (closeBtn) { closeModal(closeBtn.getAttribute('data-close-modal')); return; }
           const navBtn = e.target.closest('[data-nav]'); if (navBtn) { navigate(navBtn.getAttribute('data-nav')); return; }
           const themeBtn = e.target.closest('[data-theme]'); if (themeBtn) { state.themeMode = themeBtn.getAttribute('data-theme'); saveState(); applyTheme(); return; }
