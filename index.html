@@ -1072,6 +1072,24 @@
     </div>
   </div>
 
+  <!-- MODAL: Agent -->
+  <div id="agentModal" class="fixed inset-0 z-[60] hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-md shadow-2xl flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base"><i class="fa-solid fa-user-tie text-mfBlue mr-1"></i> এজেন্ট তথ্য</h3>
+        <button type="button" data-close-modal="agentModal" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input id="agJobId" type="hidden" />
+      <label class="text-[11px] font-semibold text-slate-500">কে কাজ দিলো (এজেন্ট)</label>
+      <input id="agFrom" list="agFromList" type="text" placeholder="এজেন্টের নাম" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+      <datalist id="agFromList"></datalist>
+      <label class="text-[11px] font-semibold text-slate-500">কাকে দিয়ে করাচ্ছি</label>
+      <input id="agTo" list="agToList" type="text" placeholder="যিনি কাজটি করছেন তার নাম" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-mfBlue" />
+      <datalist id="agToList"></datalist>
+      <button id="saveAgentBtn" type="button" class="w-full py-3 rounded-2xl bg-mfBlue text-white font-bold text-sm">সেভ করুন</button>
+    </div>
+  </div>
+
   <!-- MODAL: Expense -->
   <div id="expenseModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-5 w-full max-w-sm shadow-2xl flex flex-col gap-3">
@@ -2081,6 +2099,65 @@
           '<div class="rounded-2xl bg-white/15 backdrop-blur-sm p-2"><p class="text-[10px] text-cyan-100">' + (profit >= 0 ? 'মোট লাভ' : 'মোট ক্ষতি') + '</p><p class="text-xs sm:text-sm font-extrabold mt-0.5 ' + (profit >= 0 ? 'text-emerald-200' : 'text-rose-200') + '">' + formatMoney(profit) + '</p></div>';
       }
 
+      function agentRowHtml(j) {
+        const line = function (label, val) {
+          return '<span class="flex justify-between gap-2"><span class="text-slate-400 shrink-0">' + label + '</span><span class="font-bold truncate">' + (val ? esc(val) : 'যোগ করুন') + '</span></span>';
+        };
+        return '<button type="button" data-agent-job="' + esc(j.id) + '" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5 border border-dashed border-mfBlue/40 text-left text-[11px]">' +
+          '<i class="fa-solid fa-user-tie text-mfBlue text-sm"></i><span class="flex-1 min-w-0 flex flex-col gap-1">' + line('কাজ দিলো', j.agentFrom) + line('করাচ্ছি', j.agentTo) + '</span></button>';
+      }
+
+      function openAgentModal(jobId) {
+        const j = state.jobs.find(function (x) { return x.id === jobId; });
+        if (!j) return;
+        document.getElementById('agJobId').value = j.id;
+        ['From', 'To'].forEach(function (k) {
+          const names = Array.from(new Set(state.jobs.map(function (x) { return x['agent' + k]; }).filter(Boolean)));
+          document.getElementById('ag' + k).value = j['agent' + k] || '';
+          document.getElementById('ag' + k + 'List').innerHTML = names.map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
+        });
+        openModal('agentModal');
+      }
+
+      /* Back button closes the top window; every window gets a bottom close button */
+      let skipNextPop = false;
+      function openModalList() {
+        return Array.from(document.querySelectorAll('[id$="Modal"]:not(.hidden)'));
+      }
+      function pushModalState() {
+        try { if (!(window.history.state && window.history.state.mfModal)) window.history.pushState({ mfModal: true }, ''); } catch (e) {}
+      }
+      function setupModals() {
+        document.querySelectorAll('[id$="Modal"]').forEach(function (m) {
+          const card = m.firstElementChild;
+          if (!card) return;
+          card.style.maxHeight = '90vh';
+          card.style.overflowY = 'auto';
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('data-close-modal', m.id);
+          b.className = 'w-full py-2.5 mt-3 shrink-0 rounded-2xl bg-slate-200 dark:bg-slate-700 text-sm font-bold';
+          b.style.cssText = 'position:sticky;bottom:0;z-index:20';
+          b.innerHTML = '<i class="fa-solid fa-xmark mr-1"></i> বন্ধ করুন';
+          const old = card.querySelector(':scope > button[data-close-modal]');
+          if (old) old.remove();
+          card.appendChild(b);
+          new MutationObserver(function () {
+            if (openModalList().length) pushModalState();
+            else if (!skipNextPop && window.history.state && window.history.state.mfModal) { skipNextPop = true; window.history.back(); }
+          }).observe(m, { attributes: true, attributeFilter: ['class'] });
+        });
+      }
+      function handlePop() {
+        if (skipNextPop) { skipNextPop = false; if (openModalList().length) pushModalState(); return; }
+        const open = openModalList();
+        if (!open.length) { goBack(); return; }
+        const z = function (el) { return Number(getComputedStyle(el).zIndex) || 0; };
+        const top = open.sort(function (a, b) { return z(a) - z(b); }).pop();
+        closeModal(top.id);
+        if (open.length) pushModalState();
+      }
+
       function renderJobCard(j) {
         const isOwner = state.role === 'owner';
         const paid = getJobPaid(j);
@@ -2125,6 +2202,7 @@
           '</div>' +
           '<div class="flex items-center justify-between text-xs px-0.5"><span class="text-slate-400 text-[11px]">' + esc(dStr) + (isOwner ? ' · খরচ ' + formatMoney(getJobBaseCost(j)) : '') + '</span><div class="flex items-center gap-2"><span class="font-bold">চার্জ ' + formatMoney(j.amount) + '</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + (due > 0 ? 'bg-rose-500/12 text-rose-500' : 'bg-emerald-500/12 text-emerald-600') + '">' + (due > 0 ? 'বাকি ' + formatMoney(due) : 'পরিশোধিত') + '</span></div></div>' +
           '<div class="flex items-center justify-between gap-2 pt-1"><button type="button" data-quick-pay="' + esc(j.id) + '" class="flex-1 py-2.5 rounded-2xl bg-mfBlue hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"><i class="fa-solid fa-money-bill-wave"></i> বিল পেমেন্ট</button>' + editBtn + '<button type="button" data-receipt-job="' + esc(j.id) + '" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-emerald-500/15 text-slate-600 dark:text-slate-200 hover:text-emerald-600 flex items-center justify-center text-xs" title="রসিদ প্রিন্ট"><i class="fa-solid fa-print"></i></button>' + delBtn + '</div>' +
+        agentRowHtml(j) +
         '</div>';
       }
 
@@ -2139,7 +2217,7 @@
         const isPaidFull = due === 0;
         const win = window.open('', '_blank', 'width=440,height=700');
         if (!win) { showToast('পপআপ ব্লক করা আছে, Allow করুন', 'error'); return; }
-        win.document.write('<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>রসিদ - ' + esc(j.billNo) + '</title><style>*{box-sizing:border-box}body{font-family:"Hind Siliguri",sans-serif;background:#f4f6fa;padding:20px;color:#0f172a;margin:0}.receipt{position:relative;overflow:hidden;background:#fff;border-radius:20px;padding:26px 24px;max-width:380px;margin:auto;border:1px solid #e2e8f0}.wm{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);width:210px;height:210px;object-fit:contain;opacity:0.065;pointer-events:none;z-index:0}.inner{position:relative;z-index:1}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #f1f5f9;padding-bottom:14px;margin-bottom:14px}.brand{font-size:15px;font-weight:800;color:#0066CC;margin:0}.addr{font-size:10px;color:#94a3b8;margin:3px 0 0}.badge{font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;background:' + (isPaidFull ? '#dcfce7;color:#15803d' : '#ffe4e6;color:#e11d48') + '}.meta{display:flex;justify-content:space-between;font-size:11px;color:#64748b;background:#f8fafc;padding:8px 12px;border-radius:10px;margin-bottom:14px}.row{display:flex;justify-content:space-between;font-size:12px;padding:6px 0}.row span{color:#64748b}.divider{border-top:1px dashed #cbd5e1;margin:10px 0}.total-box{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:800;margin-top:8px;background:' + (isPaidFull ? '#ecfdf5;color:#047857' : '#fff1f2;color:#e11d48') + '}.sigs{display:flex;justify-content:space-between;gap:28px;margin-top:46px;text-align:center}.sig{flex:1;border-top:1px solid #cbd5e1;padding-top:6px;font-size:10px;color:#64748b}.btn{display:block;width:100%;max-width:380px;margin:14px auto 0;padding:11px;border:none;border-radius:12px;background:#0066CC;color:#fff;font-weight:700;cursor:pointer}@media print{.btn{display:none}body{background:#fff;padding:0}.receipt{border:none}}</style></head><body><div class="receipt"><img class="wm" src="' + logo + '" /><div class="inner"><div class="top"><div><p class="brand">MF ENTERPRISE</p><p class="addr">চৈনপুর, টনকী, বাঙ্গরা, কুমিল্লা</p></div><span class="badge">' + (isPaidFull ? 'পরিশোধিত' : 'বকেয়া') + '</span></div><div class="meta"><span>রসিদ: <strong>' + esc(j.billNo) + '</strong></span><span>' + esc(dateStr) + '</span></div><div class="row"><span>গ্রাহক</span><strong>' + esc(j.customer) + '</strong></div><div class="row"><span>মোবাইল</span><span>' + esc(toBn(j.phone || '—')) + '</span></div><div class="row"><span>সেবা</span><strong>' + esc(j.serviceName) + '</strong></div><div class="row"><span>পেমেন্ট মাধ্যম</span><span>' + esc(j.paymentMethod || 'ক্যাশ') + '</span></div><div class="divider"></div><div class="row"><span>মোট বিল</span><strong>৳' + toBn(j.amount) + '</strong></div><div class="row"><span>পরিশোধিত</span><strong style="color:#059669">৳' + toBn(paid) + '</strong></div><div class="total-box"><span>' + (isPaidFull ? 'মোট পরিশোধিত' : 'বকেয়া রইলো') + '</span><span>৳' + toBn(isPaidFull ? paid : due) + '</span></div><div class="sigs"><div class="sig">গ্রাহকের স্বাক্ষর</div><div class="sig">কর্তৃপক্ষের স্বাক্ষর</div></div></div></div><button class="btn" onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button></body></html>');
+        win.document.write('<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>রসিদ - ' + esc(j.billNo) + '</title><style>*{box-sizing:border-box}body{font-family:"Hind Siliguri",sans-serif;background:#f4f6fa;padding:20px;color:#0f172a;margin:0}.receipt{position:relative;overflow:hidden;background:#fff;border-radius:20px;padding:26px 24px;max-width:380px;margin:auto;border:1px solid #e2e8f0}.wm{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);width:210px;height:210px;object-fit:contain;opacity:0.065;pointer-events:none;z-index:0}.inner{position:relative;z-index:1}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #f1f5f9;padding-bottom:14px;margin-bottom:14px}.brand{font-size:15px;font-weight:800;color:#0066CC;margin:0}.addr{font-size:10px;color:#94a3b8;margin:3px 0 0}.badge{font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;background:' + (isPaidFull ? '#dcfce7;color:#15803d' : '#ffe4e6;color:#e11d48') + '}.meta{display:flex;justify-content:space-between;font-size:11px;color:#64748b;background:#f8fafc;padding:8px 12px;border-radius:10px;margin-bottom:14px}.row{display:flex;justify-content:space-between;font-size:12px;padding:6px 0}.row span{color:#64748b}.divider{border-top:1px dashed #cbd5e1;margin:10px 0}.total-box{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:800;margin-top:8px;background:' + (isPaidFull ? '#ecfdf5;color:#047857' : '#fff1f2;color:#e11d48') + '}.sigs{display:flex;justify-content:space-between;gap:28px;margin-top:46px;text-align:center}.sig{flex:1;border-top:1px solid #cbd5e1;padding-top:6px;font-size:10px;color:#64748b}.btn{display:block;width:100%;max-width:380px;margin:14px auto 0;padding:11px;border:none;border-radius:12px;background:#0066CC;color:#fff;font-weight:700;cursor:pointer}@media print{.btn{display:none}body{background:#fff;padding:0}.receipt{border:none}}</style></head><body><div class="receipt"><img class="wm" src="' + logo + '" /><div class="inner"><div class="top"><div><p class="brand">MF ENTERPRISE</p><p class="addr">চৈনপুর, টনকী, বাঙ্গরা, কুমিল্লা</p></div><span class="badge">' + (isPaidFull ? 'পরিশোধিত' : 'বকেয়া') + '</span></div><div class="meta"><span>রসিদ: <strong>' + esc(j.billNo) + '</strong></span><span>' + esc(dateStr) + '</span></div><div class="row"><span>গ্রাহক</span><strong>' + esc(j.customer) + '</strong></div><div class="row"><span>মোবাইল</span><span>' + esc(toBn(j.phone || '—')) + '</span></div><div class="row"><span>সেবা</span><strong>' + esc(j.serviceName) + '</strong></div><div class="row"><span>পেমেন্ট মাধ্যম</span><span>' + esc(j.paymentMethod || 'ক্যাশ') + '</span></div><div class="divider"></div><div class="row"><span>মোট বিল</span><strong>৳' + toBn(j.amount) + '</strong></div><div class="row"><span>পরিশোধিত</span><strong style="color:#059669">৳' + toBn(paid) + '</strong></div><div class="total-box"><span>' + (isPaidFull ? 'মোট পরিশোধিত' : 'বকেয়া রইলো') + '</span><span>৳' + toBn(isPaidFull ? paid : due) + '</span></div><div class="sigs"><div class="sig">গ্রাহকের স্বাক্ষর</div><div class="sig">কর্তৃপক্ষের স্বাক্ষর</div></div></div></div><button class="btn" onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button><button class="btn" onclick="window.close()" style="display:block;width:100%;max-width:380px;margin:12px auto;padding:12px;border:0;border-radius:12px;background:#e2e8f0;color:#0f172a;font-weight:700">✕ বন্ধ করুন</button><style>@media print{.btn{display:none!important}}</style></body></html>');
         win.document.close();
       }
 
@@ -2174,7 +2252,7 @@
             '<div class="box"><small>' + (net >= 0 ? 'নিট লাভ' : 'নিট ক্ষতি') + '</small><strong style="color:' + (net >= 0 ? '#059669' : '#e11d48') + '">৳' + toBn(net) + '</strong></div>' +
           '</div>' +
           '<h3>অফিস খরচের বিস্তারিত</h3><table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th style="text-align:right">পরিমাণ</th></tr></thead><tbody>' + expRows + '</tbody></table>' +
-          '<button class="btn" onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button></body></html>'
+          '<button class="btn" onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button><button class="btn" onclick="window.close()" style="display:block;width:100%;max-width:380px;margin:12px auto;padding:12px;border:0;border-radius:12px;background:#e2e8f0;color:#0f172a;font-weight:700">✕ বন্ধ করুন</button><style>@media print{.btn{display:none!important}}</style></body></html>'
         );
         win.document.close();
       }
@@ -2542,7 +2620,17 @@
         if (state.isLoggedIn) setTimeout(function () { openWarningPopupIfNeeded(true); }, 600);
 
         onId('headerBackBtn', 'click', goBack);
-        window.addEventListener('popstate', goBack);
+        window.addEventListener('popstate', handlePop);
+        setupModals();
+        onId('saveAgentBtn', 'click', function () {
+          const j = state.jobs.find(function (x) { return x.id === document.getElementById('agJobId').value; });
+          if (!j) return;
+          j.agentFrom = document.getElementById('agFrom').value.trim();
+          j.agentTo = document.getElementById('agTo').value.trim();
+          addLog('এজেন্ট তথ্য আপডেট: ' + j.customer);
+          saveState(); closeModal('agentModal'); renderCurrentView();
+          showToast('এজেন্ট তথ্য সেভ হয়েছে!', 'success');
+        });
         onId('heroFinToggleBtn', 'click', function () { if (state.role !== 'owner') return; heroFinVisible = !heroFinVisible; renderHeroFinance(); });
         onId('dashSearchInput', 'keydown', function (e) {
           if (e.key === 'Enter') { document.getElementById('jobSearchInput').value = e.target.value; state.jobFilter = 'সব'; navigate('jobs'); }
@@ -2867,6 +2955,7 @@
           const sdTab = e.target.closest('[data-sd-tab]'); if (sdTab) { state.serviceStatusFilter = sdTab.getAttribute('data-sd-tab'); renderServiceDetail(); return; }
           const jobTab = e.target.closest('[data-job-tab]'); if (jobTab) { state.jobFilter = jobTab.getAttribute('data-job-tab'); renderJobs(); return; }
           const ctBtn = e.target.closest('[data-customer-timeline]'); if (ctBtn) { closeModal('warningModal'); openCustomerTimeline(ctBtn.getAttribute('data-customer-timeline')); return; }
+          const agBtn = e.target.closest('[data-agent-job]'); if (agBtn) { openAgentModal(agBtn.getAttribute('data-agent-job')); return; }
           const recBtn = e.target.closest('[data-receipt-job]'); if (recBtn) { openReceiptModal(recBtn.getAttribute('data-receipt-job')); return; }
           const qPay = e.target.closest('[data-quick-pay]'); if (qPay) { openBillPaymentModal(qPay.getAttribute('data-quick-pay')); return; }
           const bpMethod = e.target.closest('[data-bp-method]'); if (bpMethod) { bpSelectedMethod = bpMethod.getAttribute('data-bp-method'); renderBpMethodPills(); return; }
